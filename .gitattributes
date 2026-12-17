@@ -1,0 +1,5 @@
+# Preserve the original line endings and bytes of recovered material.
+graph/releases/* -text -diff
+graph/source/** -text
+pilot/** -text
+graph/index/** text eol=lf

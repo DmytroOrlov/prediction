@@ -1,0 +1,200 @@
+{
+  "version": "v0.4.4.1",
+  "base_version": "v0.4.3.3.b.4",
+  "nodes": 15136,
+  "edges": 15437,
+  "scope_labels": 1578,
+  "geo_entities": 454,
+  "geo_types": {
+    "WORLD": 1,
+    "STAT_REGION": 29,
+    "COUNTRY_OR_AREA": 249,
+    "ECONOMIC_GROUP": 10,
+    "PHYSICAL_REGION": 16,
+    "WATER_BODY": 11,
+    "MARITIME_PASSAGE": 9,
+    "ROUTE_SYSTEM": 1,
+    "ADMIN_AREA": 14,
+    "ECONOMIC_OR_RESOURCE_REGION": 26,
+    "ECONOMIC_REGION": 5,
+    "RIVER_BASIN": 7,
+    "RIVER": 9,
+    "PORT_AREA": 19,
+    "STORAGE_HUB": 1,
+    "RESOURCE_FIELD": 2,
+    "MARKET_LOCATION": 1,
+    "NAMED_PIPELINE_SYSTEM": 8,
+    "CORRIDOR_SCOPE": 36
+  },
+  "relations": 478,
+  "relation_types": {
+    "STATISTICAL_PART_OF": 277,
+    "REFERENCE_PART_OF": 1,
+    "MEMBER_OF_SNAPSHOT": 48,
+    "LOCATED_IN_REFERENCE": 79,
+    "COMPONENT_OF_REFERENCE": 1,
+    "CORRIDOR_ENDPOINT_REGION": 72
+  },
+  "coverage": [
+    {
+      "Binding_status": "CONTEXT_ANCHOR",
+      "Scope_labels": 472,
+      "Graph_nodes": 3917
+    },
+    {
+      "Binding_status": "DIRECT_REFERENCE",
+      "Scope_labels": 236,
+      "Graph_nodes": 4249
+    },
+    {
+      "Binding_status": "MISSING_LABEL",
+      "Scope_labels": 1,
+      "Graph_nodes": 50
+    },
+    {
+      "Binding_status": "MULTI_ANCHOR",
+      "Scope_labels": 23,
+      "Graph_nodes": 83
+    },
+    {
+      "Binding_status": "NEEDS_ENTITY_BINDING",
+      "Scope_labels": 30,
+      "Graph_nodes": 208
+    },
+    {
+      "Binding_status": "NEEDS_RUNTIME_SCOPE",
+      "Scope_labels": 57,
+      "Graph_nodes": 462
+    },
+    {
+      "Binding_status": "NEEDS_SITE_BINDING",
+      "Scope_labels": 33,
+      "Graph_nodes": 214
+    },
+    {
+      "Binding_status": "NON_GEOGRAPHIC",
+      "Scope_labels": 125,
+      "Graph_nodes": 925
+    },
+    {
+      "Binding_status": "UNRESOLVED_OR_NON_GEO",
+      "Scope_labels": 601,
+      "Graph_nodes": 5028
+    }
+  ],
+  "geo_anchored_labels": 731,
+  "geo_anchored_nodes": 8249,
+  "distinct_country_areas": 83,
+  "edge_contexts": {
+    "SAME_ANCHOR_SET": 7606,
+    "UNRESOLVED_ENDPOINT": 7757,
+    "DISTINCT_ANCHORS": 74
+  },
+  "geography_tasks": 4,
+  "unassigned_iso": [],
+  "source_input_sha256": "fd4c5beffa7c5d1ceb2ef9257ad01d1dcdc3d25bcabc2c38da63db05dfe138f3",
+  "next_stage": "4.4.2",
+  "smoke_tests": 22,
+  "integrity_checks": 10,
+  "query_examples": [
+    {
+      "Query": "Япония",
+      "Include_children": "NO",
+      "Include_members": "NO",
+      "As_of": "REFERENCE",
+      "Direct_only": "YES",
+      "Event_count": 212,
+      "Policy": "REFERENCE_SCOPE_ONLY; NOT_EXPOSURE; HYPOTHESIS_ONLY"
+    },
+    {
+      "Query": "США",
+      "Include_children": "NO",
+      "Include_members": "NO",
+      "As_of": "REFERENCE",
+      "Direct_only": "YES",
+      "Event_count": 187,
+      "Policy": "REFERENCE_SCOPE_ONLY; NOT_EXPOSURE; HYPOTHESIS_ONLY"
+    },
+    {
+      "Query": "США",
+      "Include_children": "NO",
+      "Include_members": "NO",
+      "As_of": "REFERENCE",
+      "Direct_only": "NO",
+      "Event_count": 1015,
+      "Policy": "REFERENCE_SCOPE_ONLY; NOT_EXPOSURE; HYPOTHESIS_ONLY"
+    },
+    {
+      "Query": "США",
+      "Include_children": "YES",
+      "Include_members": "NO",
+      "As_of": "REFERENCE",
+      "Direct_only": "NO",
+      "Event_count": 1252,
+      "Policy": "REFERENCE_SCOPE_ONLY; NOT_EXPOSURE; HYPOTHESIS_ONLY"
+    },
+    {
+      "Query": "ЕС",
+      "Include_children": "NO",
+      "Include_members": "NO",
+      "As_of": "REFERENCE",
+      "Direct_only": "NO",
+      "Event_count": 224,
+      "Policy": "REFERENCE_SCOPE_ONLY; NOT_EXPOSURE; HYPOTHESIS_ONLY"
+    },
+    {
+      "Query": "ЕС",
+      "Include_children": "YES",
+      "Include_members": "YES",
+      "As_of": "2026-12-12",
+      "Direct_only": "NO",
+      "Event_count": 1816,
+      "Policy": "REFERENCE_SCOPE_ONLY; NOT_EXPOSURE; HYPOTHESIS_ONLY"
+    },
+    {
+      "Query": "Еврозона",
+      "Include_children": "NO",
+      "Include_members": "NO",
+      "As_of": "REFERENCE",
+      "Direct_only": "NO",
+      "Event_count": 214,
+      "Policy": "REFERENCE_SCOPE_ONLY; NOT_EXPOSURE; HYPOTHESIS_ONLY"
+    },
+    {
+      "Query": "Еврозона",
+      "Include_children": "YES",
+      "Include_members": "YES",
+      "As_of": "2026-12-12",
+      "Direct_only": "NO",
+      "Event_count": 1435,
+      "Policy": "REFERENCE_SCOPE_ONLY; NOT_EXPOSURE; HYPOTHESIS_ONLY"
+    },
+    {
+      "Query": "Суэцкий канал",
+      "Include_children": "NO",
+      "Include_members": "NO",
+      "As_of": "REFERENCE",
+      "Direct_only": "NO",
+      "Event_count": 19,
+      "Policy": "REFERENCE_SCOPE_ONLY; NOT_EXPOSURE; HYPOTHESIS_ONLY"
+    },
+    {
+      "Query": "Германия",
+      "Include_children": "YES",
+      "Include_members": "NO",
+      "As_of": "REFERENCE",
+      "Direct_only": "NO",
+      "Event_count": 301,
+      "Policy": "REFERENCE_SCOPE_ONLY; NOT_EXPOSURE; HYPOTHESIS_ONLY"
+    },
+    {
+      "Query": "Панамский канал",
+      "Include_children": "NO",
+      "Include_members": "NO",
+      "As_of": "REFERENCE",
+      "Direct_only": "NO",
+      "Event_count": 19,
+      "Policy": "REFERENCE_SCOPE_ONLY; NOT_EXPOSURE; HYPOTHESIS_ONLY"
+    }
+  ]
+}

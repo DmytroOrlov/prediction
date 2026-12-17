@@ -1,0 +1,36 @@
+{
+  "version": "v0.4.3.3.b.4",
+  "parent": "v0.4.3.3.b.3.3.3",
+  "nodes": 15136,
+  "edges": 15437,
+  "families": 195,
+  "mirror_pairs": 945,
+  "mirror_edges": 1890,
+  "module_links": 1900,
+  "module_overlap_edges": 10,
+  "production_allowed_edges": 0,
+  "regression_tests": 2702,
+  "integration_tests": 16,
+  "route_counts": {
+    "DEFER_CALCULATOR": 7,
+    "METRIC": 32,
+    "CALCULATOR": 74,
+    "CAUSAL": 36,
+    "DIRECTION": 7,
+    "COMMON_FACTOR": 13,
+    "FORECAST": 17,
+    "DEFER_METRIC": 3,
+    "DEFER_CALCULATOR_REROUTE": 6
+  },
+  "followup_count": 68,
+  "followup_stage_counts": {
+    "LATER_MODEL_DESIGN": 12,
+    "LATER_DATA_AND_VALIDATION": 52,
+    "4.4_GEOGRAPHY": 4
+  },
+  "nonempty_raw_scope_labels": 1577,
+  "missing_scope_nodes": 50,
+  "historical_validation": "NOT_RUN",
+  "gate": "READY_FOR_4_4_GEOGRAPHY_NOT_PRODUCTION",
+  "audit_checks": 30
+}
