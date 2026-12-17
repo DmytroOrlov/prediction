@@ -11,7 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 GRAPH = ROOT / "graph"
 FILE = "market_events_v0441_graph.zip"
-SHA = "d35ff606e695709c3f3325cf6bfcdba786cb2ef91def92624933200d435173be"
+SHA = "39275d4287878315e8c7f72bcaba5c1b6fba1a96e6ff97f84693fe8db9bf437e"
 NAME = "Событие / триггер"
 INDEX = GRAPH / "index"
 
@@ -22,7 +22,7 @@ def require(value, message):
 
 
 def archive():
-    data = b"".join((GRAPH / "releases" / f"{FILE}.{n:03}").read_bytes() for n in range(1, 4))
+    data = (GRAPH / "releases" / FILE).read_bytes()
     require(hashlib.sha256(data).hexdigest() == SHA, "Graph archive SHA-256 mismatch")
     return data
 
@@ -44,6 +44,8 @@ def unique(items, key):
 def check(z):
     require(len(set(z.namelist())) == len(z.namelist()) == 260, "Archive inventory")
     require(z.testzip() is None, "Bad ZIP member")
+    for name in ("nodes.csv", "edges.csv"):
+        require((GRAPH / "data" / name).read_bytes() == z.read(name), f"Release mismatch: {name}")
     for p in (GRAPH / "source").iterdir():
         if p.is_file() and p.name in z.namelist():
             require(p.read_bytes() == z.read(p.name), p.name)

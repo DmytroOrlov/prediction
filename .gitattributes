@@ -3,3 +3,4 @@ graph/releases/* -text -diff
 graph/source/** -text
 pilot/** -text
 graph/index/** text eol=lf
+graph/data/*.csv -text
