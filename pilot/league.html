@@ -1,0 +1,38 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">~REFRESH~<title>Predictions · Сравнение моделей</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f2;color:#123936;font:15px/1.53 system-ui}main,header div{max-width:1060px;margin:auto;padding:21px}header{background:#123d3a;color:white}header div,.bar,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header b{font-size:21px}header span{color:#c1dfd9}h1{font-size:clamp(25px,4vw,36px);margin:7px 0 16px;letter-spacing:-1px}h2{font-size:20px;line-height:1.28;margin:10px 0}small,footer{font-size:13px;color:#516c68}section,article,nav{background:white;border:1px solid #d5e0dc;border-radius:15px;padding:20px;margin:12px 0}nav div{flex:1;min-width:120px}strong{font-size:27px;display:block}button,select{font:inherit;border:1px solid #bdcfca;background:white;color:inherit;padding:8px 11px;border-radius:9px;cursor:pointer;max-width:100%}button.on{background:#145851;color:white}#tabs{display:flex;gap:6px;flex-wrap:wrap;margin:20px 0}p{margin:7px 0}a,summary{color:#14675a}summary{cursor:pointer}details{margin-top:14px}aside{font-size:14px;background:#fff0d6;color:#81501b;padding:12px;border-radius:9px;margin:12px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:14px}article{margin:0;min-width:0}.row{display:grid;align-items:center;grid-template-columns:1.6fr 1fr 1fr;gap:6px;border-bottom:1px solid #e6ece9;padding:9px 0;font-size:14px;font-variant-numeric:tabular-nums}.row>*:not(:first-child){text-align:right}.winner{color:#026350;background:#e7f6ec}.plot{height:8px;background:#e7eeea;border-radius:4px;margin:4px 0 12px}.plot div{background:#8da9a5;height:100%;border-radius:4px}.plot div.good{background:#08745c}footer{margin-top:20px}#tools{margin:12px 0}#list{margin-top:12px}
+</style>
+<header><div><b>Predictions</b><span>4.4.13　/　Конкуренция моделей</span></div></header>
+<main><small id="meta"></small><h1>Сравнение прогнозов</h1><nav id="stats"></nav>
+<div id="tabs"><button class="on" value="open">Прогнозы</button><button value="board">Результаты</button><button value="demo">Архив Панамы</button></div>
+<div class="bar" id="tools"><select id="group" aria-label="Направление"><option value="">Все направления</option><option value="stocks">Запасы нефти и продуктов</option><option value="flow">Производство и поставки</option><option value="gas">Газ</option><option value="pan">Панама</option></select><select id="target" aria-label="Период"></select><b id="num"></b></div>
+<div id="message"></div><div class="grid" id="list"></div>
+<section><b>Как сравниваем</b><p>Для одного показателя берём общие периоды и считаем среднюю абсолютную ошибку. Чем она меньше, тем точнее прогноз. Лидер отмечается после восьми общих результатов при отсутствии ничьей.</p>
+<details><summary>Правила моделей</summary><p>Последнее значение — контроль. Продолжение изменения переносит последнюю разницу ещё раз с нижней границей ноль. Среднее берётся за четыре недели для нефтяных рядов, две для газа и три месяца для Панамы. Сезонная модель повторяет тот же месяц прошлого года.</p><p>Правило пилота сохраняет исходный прогноз 4.4.12 или 4.4.11. Для времени в канале оно задаёт только направление, его оцениваем отдельно. Разные горизонты и единицы не объединяем в общий рейтинг.</p></details></section>
+<footer id="health"></footer></main>
+<script>
+const data=~DATA~,el=k=>document.getElementById(k),fmt=v=>v.toLocaleString('ru-RU',{maximumFractionDigits:3}),dt=x=>x.slice(0,10).split('-').reverse().join('.'),label={stocks:'Запасы нефти и продуктов',flow:'Производство и поставки',gas:'Запасы газа',pan:'Панамский канал'},names=data.models,cs=data.cards,group=el('group'),target=el('target');
+let mode='open';el('meta').textContent='Расчёт · '+dt(data.time)+' '+data.time.slice(11,16)+' UTC';
+el('stats').innerHTML=[['Показателей',new Set(cs.map(c=>c.key)).size],['Численных прогнозов',cs.reduce((s,c)=>s+Object.keys(c.values).length,0)],['Целей с фактом',cs.filter(c=>c.result.actual!=null).length],['Лидеров',Object.values(data.board).filter(b=>b.leader).length]].map(([k,v])=>'<div><small>'+k+'</small><strong>'+v+'</strong></div>').join('');
+target.add(new Option('Все периоды',''));[...new Set(cs.map(c=>c.target))].sort().reverse().forEach(x=>target.add(new Option(x.length==7?x:'Неделя по '+dt(x),x)));
+function card(c){
+ const r=c.result,scored=r.actual!=null;
+ let s='<article><small>'+label[c.src]+' · '+(c.src=='pan'?c.target:'по '+dt(c.target))+'</small><h2>'+c.name+'</h2><p>'+c.unit+' · '+(scored?'Факт <b>'+fmt(r.actual)+'</b>':r.status=='missing'?'Нет данных':r.status=='cancelled'?'Отменён':'Ждём отчёт')+'</p><div class="row"><small>Модель</small><small>Прогноз</small><small>'+(scored?'Ошибка':'К базе')+'</small></div>';
+ for(let [m,v] of Object.entries(c.values)){
+ let a=v-c.base;s+='<div class="row '+(scored&&r.best.includes(m)?'winner':'')+'"><span>'+names[m]+'</span><b>'+fmt(v)+'</b><span>'+(scored?fmt(r.errors[m]):(a>0?'+':'')+fmt(a))+'</span></div>'}
+ if(c.key=='waters')s+='<p><small>Пилот · '+(c.sign>0?'выше ':'ниже ')+fmt(c.base)+' ч'+(scored?(r.status=='hit'?' · попадание':' · промах'):'')+'</small></p>';
+ return s+'<details><summary>На чём основан расчёт</summary><p>База · '+c.period+' · '+fmt(c.base)+'. Изменение за один период · '+fmt(c.delta)+'. Окно среднего · '+c.window+'.</p><p>Сравнение зафиксировано '+dt(c.issued)+' в '+c.issued.slice(11,16)+' UTC.</p><a href="'+encodeURI(c.url).replaceAll('"','%22')+'" target="_blank" rel="noopener">Источник ↗</a></details></article>'}
+function score(b){
+ let s='<article><small>Общих периодов · '+b.n+' из '+b.total+'</small><h2>'+b.name+'</h2><p>Средняя абсолютная ошибка · '+b.unit+'</p>';
+ for(let [m,v] of Object.entries(b.mae).sort((a,b)=>a[1]-b[1]))s+='<div class="bar"><span>'+names[m]+'</span><b>'+fmt(v)+'</b></div><div class="plot"><div class="'+(b.best.includes(m)?'good':'')+'" style="width:'+100*v/(Math.max(...Object.values(b.mae))||1)+'%"></div></div>';
+ return s+'<small>'+(b.leader?'Лидер · '+names[b.leader]:'Лидер пока не определён')+'</small></article>'}
+function draw(){
+ el('tools').style.display=mode=='open'?'flex':'none';
+ const list=cs.filter(c=>(!group.value||group.value==c.src)&&(!target.value||target.value==c.target)).reverse();
+ el('num').textContent='Целей · '+list.length;
+ el('message').innerHTML=mode=='demo'?'<aside>Пробный расчёт по архиву за май–октябрь 2026 года. База на три месяца раньше цели. Данные получены позднее. Результаты отделены от реальных выпусков.</aside>':mode=='board'?'<p>Только прогнозы, записанные до начала периода. Зелёным отмечена наименьшая ошибка в выборке.</p>':'<small>Одна карточка — одна цель. Внутри показаны конкурирующие прогнозы на один срок.</small>';
+ el('list').innerHTML=(mode=='open'?list.map(card):Object.values(data[mode]).map(score)).join('')||(mode=='board'?'Общих фактических результатов пока нет.':'Нет подходящих записей.');
+}
+for(let b of document.querySelectorAll('button'))b.onclick=()=>{mode=b.value;for(let x of document.querySelectorAll('button'))x.className=x===b?'on':'';draw()};
+group.onchange=target.onchange=draw;el('health').textContent=Object.entries(data.health).map(([k,v])=>label[k]+' · '+v).join(' / ')+' / Панама · '+dt(data.panama)+(data.paused?' · пауза':'');draw();
+</script></html>

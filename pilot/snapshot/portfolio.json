@@ -1,0 +1,664 @@
+{
+  "cards": [
+    {
+      "id": "WCESTUS1@2026-12-25",
+      "key": "WCESTUS1",
+      "src": "stocks",
+      "name": "Нефть без стратегического резерва",
+      "unit": "тыс. барр.",
+      "url": "https://ir.eia.gov/wpsr/psw01.2.csv",
+      "base": 422481.0,
+      "base_week": "2026-12-11",
+      "release": "2026-12-16",
+      "issued": "2026-12-17T11:21:02.136884+00:00",
+      "target": "2026-12-25",
+      "deadline": "2027-01-22",
+      "sha256": "3c960f93f7691f82ef4857d573a9eef6895fc5c8e792f04abdb80b4457ce781e",
+      "point": 421444.0,
+      "sign": -1,
+      "factor": -2074.0,
+      "rule": "half_momentum",
+      "result": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "WGTSTUS1@2026-12-25",
+      "key": "WGTSTUS1",
+      "src": "stocks",
+      "name": "Бензин",
+      "unit": "тыс. барр.",
+      "url": "https://ir.eia.gov/wpsr/psw01.2.csv",
+      "base": 226344.0,
+      "base_week": "2026-12-11",
+      "release": "2026-12-16",
+      "issued": "2026-12-17T11:21:02.136884+00:00",
+      "target": "2026-12-25",
+      "deadline": "2027-01-22",
+      "sha256": "3c960f93f7691f82ef4857d573a9eef6895fc5c8e792f04abdb80b4457ce781e",
+      "point": 227898.5,
+      "sign": 1,
+      "factor": 3109.0,
+      "rule": "half_momentum",
+      "result": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "W_EPOOXE_SAE_NUS_MBBL@2026-12-25",
+      "key": "W_EPOOXE_SAE_NUS_MBBL",
+      "src": "stocks",
+      "name": "Топливный этанол",
+      "unit": "тыс. барр.",
+      "url": "https://ir.eia.gov/wpsr/psw01.2.csv",
+      "base": 24121.0,
+      "base_week": "2026-12-11",
+      "release": "2026-12-16",
+      "issued": "2026-12-17T11:21:02.136884+00:00",
+      "target": "2026-12-25",
+      "deadline": "2027-01-22",
+      "sha256": "3c960f93f7691f82ef4857d573a9eef6895fc5c8e792f04abdb80b4457ce781e",
+      "point": 24185.5,
+      "sign": 1,
+      "factor": 129.0,
+      "rule": "half_momentum",
+      "result": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "WKJSTUS1@2026-12-25",
+      "key": "WKJSTUS1",
+      "src": "stocks",
+      "name": "Авиакеросин",
+      "unit": "тыс. барр.",
+      "url": "https://ir.eia.gov/wpsr/psw01.2.csv",
+      "base": 44258.0,
+      "base_week": "2026-12-11",
+      "release": "2026-12-16",
+      "issued": "2026-12-17T11:21:02.136884+00:00",
+      "target": "2026-12-25",
+      "deadline": "2027-01-22",
+      "sha256": "3c960f93f7691f82ef4857d573a9eef6895fc5c8e792f04abdb80b4457ce781e",
+      "point": 44577.0,
+      "sign": 1,
+      "factor": 638.0,
+      "rule": "half_momentum",
+      "result": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "WDISTUS1@2026-12-25",
+      "key": "WDISTUS1",
+      "src": "stocks",
+      "name": "Дистилляты",
+      "unit": "тыс. барр.",
+      "url": "https://ir.eia.gov/wpsr/psw01.2.csv",
+      "base": 113340.0,
+      "base_week": "2026-12-11",
+      "release": "2026-12-16",
+      "issued": "2026-12-17T11:21:02.136884+00:00",
+      "target": "2026-12-25",
+      "deadline": "2027-01-22",
+      "sha256": "3c960f93f7691f82ef4857d573a9eef6895fc5c8e792f04abdb80b4457ce781e",
+      "point": 113658.5,
+      "sign": 1,
+      "factor": 637.0,
+      "rule": "half_momentum",
+      "result": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "WRESTUS1@2026-12-25",
+      "key": "WRESTUS1",
+      "src": "stocks",
+      "name": "Остаточное топливо",
+      "unit": "тыс. барр.",
+      "url": "https://ir.eia.gov/wpsr/psw01.2.csv",
+      "base": 22117.0,
+      "base_week": "2026-12-11",
+      "release": "2026-12-16",
+      "issued": "2026-12-17T11:21:02.136884+00:00",
+      "target": "2026-12-25",
+      "deadline": "2027-01-22",
+      "sha256": "3c960f93f7691f82ef4857d573a9eef6895fc5c8e792f04abdb80b4457ce781e",
+      "point": 22244.0,
+      "sign": 1,
+      "factor": 254.0,
+      "rule": "half_momentum",
+      "result": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "WCRFPUS2@2026-12-25",
+      "key": "WCRFPUS2",
+      "src": "flow",
+      "name": "Добыча нефти",
+      "unit": "тыс. барр./сут",
+      "url": "https://ir.eia.gov/wpsr/psw02.2.csv",
+      "base": 14202.0,
+      "base_week": "2026-12-11",
+      "release": "2026-12-16",
+      "issued": "2026-12-17T11:21:02.136884+00:00",
+      "target": "2026-12-25",
+      "deadline": "2027-01-22",
+      "sha256": "dd4dcc05132b29d8ac08114418d0cdf04d0ba33f8aca57923a864bac1d5df286",
+      "point": 14172.5,
+      "sign": -1,
+      "factor": -59.0,
+      "rule": "half_reversion",
+      "result": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "WCRRIUS2@2026-12-25",
+      "key": "WCRRIUS2",
+      "src": "flow",
+      "name": "Подача нефти на НПЗ",
+      "unit": "тыс. барр./сут",
+      "url": "https://ir.eia.gov/wpsr/psw02.2.csv",
+      "base": 17170.0,
+      "base_week": "2026-12-11",
+      "release": "2026-12-16",
+      "issued": "2026-12-17T11:21:02.136884+00:00",
+      "target": "2026-12-25",
+      "deadline": "2027-01-22",
+      "sha256": "dd4dcc05132b29d8ac08114418d0cdf04d0ba33f8aca57923a864bac1d5df286",
+      "point": 17255.5,
+      "sign": 1,
+      "factor": 171.0,
+      "rule": "half_reversion",
+      "result": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "WCRIMUS2@2026-12-25",
+      "key": "WCRIMUS2",
+      "src": "flow",
+      "name": "Импорт нефти",
+      "unit": "тыс. барр./сут",
+      "url": "https://ir.eia.gov/wpsr/psw02.2.csv",
+      "base": 5500.0,
+      "base_week": "2026-12-11",
+      "release": "2026-12-16",
+      "issued": "2026-12-17T11:21:02.136884+00:00",
+      "target": "2026-12-25",
+      "deadline": "2027-01-22",
+      "sha256": "dd4dcc05132b29d8ac08114418d0cdf04d0ba33f8aca57923a864bac1d5df286",
+      "point": 5737.0,
+      "sign": 1,
+      "factor": 474.0,
+      "rule": "half_reversion",
+      "result": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "WCREXUS2@2026-12-25",
+      "key": "WCREXUS2",
+      "src": "flow",
+      "name": "Экспорт нефти",
+      "unit": "тыс. барр./сут",
+      "url": "https://ir.eia.gov/wpsr/psw02.2.csv",
+      "base": 4284.0,
+      "base_week": "2026-12-11",
+      "release": "2026-12-16",
+      "issued": "2026-12-17T11:21:02.136884+00:00",
+      "target": "2026-12-25",
+      "deadline": "2027-01-22",
+      "sha256": "dd4dcc05132b29d8ac08114418d0cdf04d0ba33f8aca57923a864bac1d5df286",
+      "point": 3993.5,
+      "sign": -1,
+      "factor": -581.0,
+      "rule": "half_reversion",
+      "result": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "WRPUPUS2@2026-12-25",
+      "key": "WRPUPUS2",
+      "src": "flow",
+      "name": "Поставки нефтепродуктов всего",
+      "unit": "тыс. барр./сут",
+      "url": "https://ir.eia.gov/wpsr/psw02.2.csv",
+      "base": 19910.0,
+      "base_week": "2026-12-11",
+      "release": "2026-12-16",
+      "issued": "2026-12-17T11:21:02.136884+00:00",
+      "target": "2026-12-25",
+      "deadline": "2027-01-22",
+      "sha256": "dd4dcc05132b29d8ac08114418d0cdf04d0ba33f8aca57923a864bac1d5df286",
+      "point": 20252.0,
+      "sign": 1,
+      "factor": 684.0,
+      "rule": "half_reversion",
+      "result": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "WGFUPUS2@2026-12-25",
+      "key": "WGFUPUS2",
+      "src": "flow",
+      "name": "Поставки бензина",
+      "unit": "тыс. барр./сут",
+      "url": "https://ir.eia.gov/wpsr/psw02.2.csv",
+      "base": 8457.0,
+      "base_week": "2026-12-11",
+      "release": "2026-12-16",
+      "issued": "2026-12-17T11:21:02.136884+00:00",
+      "target": "2026-12-25",
+      "deadline": "2027-01-22",
+      "sha256": "dd4dcc05132b29d8ac08114418d0cdf04d0ba33f8aca57923a864bac1d5df286",
+      "point": 8526.5,
+      "sign": 1,
+      "factor": 139.0,
+      "rule": "half_reversion",
+      "result": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "WKJUPUS2@2026-12-25",
+      "key": "WKJUPUS2",
+      "src": "flow",
+      "name": "Поставки авиакеросина",
+      "unit": "тыс. барр./сут",
+      "url": "https://ir.eia.gov/wpsr/psw02.2.csv",
+      "base": 1575.0,
+      "base_week": "2026-12-11",
+      "release": "2026-12-16",
+      "issued": "2026-12-17T11:21:02.136884+00:00",
+      "target": "2026-12-25",
+      "deadline": "2027-01-22",
+      "sha256": "dd4dcc05132b29d8ac08114418d0cdf04d0ba33f8aca57923a864bac1d5df286",
+      "point": 1635.0,
+      "sign": 1,
+      "factor": 120.0,
+      "rule": "half_reversion",
+      "result": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "WDIUPUS2@2026-12-25",
+      "key": "WDIUPUS2",
+      "src": "flow",
+      "name": "Поставки дистиллятов",
+      "unit": "тыс. барр./сут",
+      "url": "https://ir.eia.gov/wpsr/psw02.2.csv",
+      "base": 3809.0,
+      "base_week": "2026-12-11",
+      "release": "2026-12-16",
+      "issued": "2026-12-17T11:21:02.136884+00:00",
+      "target": "2026-12-25",
+      "deadline": "2027-01-22",
+      "sha256": "dd4dcc05132b29d8ac08114418d0cdf04d0ba33f8aca57923a864bac1d5df286",
+      "point": 3783.0,
+      "sign": -1,
+      "factor": -52.0,
+      "rule": "half_reversion",
+      "result": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "png.nw2_epg0_swo_r48_bcf.w@2026-12-25",
+      "key": "png.nw2_epg0_swo_r48_bcf.w",
+      "src": "gas",
+      "name": "48 смежных штатов",
+      "unit": "млрд куб. футов",
+      "url": "https://ir.eia.gov/ngs/wngsr.json",
+      "base": 3811.0,
+      "base_week": "2026-12-04",
+      "release": "2026-12-10",
+      "issued": "2026-12-17T11:21:02.136884+00:00",
+      "target": "2026-12-25",
+      "deadline": "2027-01-22",
+      "sha256": "e672fee62423bf1d5192f226d84f00b5ec94be6015a606d09e12563d714c5973",
+      "point": 3799.5,
+      "sign": -1,
+      "factor": -23.0,
+      "rule": "half_momentum",
+      "result": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "png.nw2_epg0_swo_r31_bcf.w@2026-12-25",
+      "key": "png.nw2_epg0_swo_r31_bcf.w",
+      "src": "gas",
+      "name": "Восток",
+      "unit": "млрд куб. футов",
+      "url": "https://ir.eia.gov/ngs/wngsr.json",
+      "base": 904.0,
+      "base_week": "2026-12-04",
+      "release": "2026-12-10",
+      "issued": "2026-12-17T11:21:02.136884+00:00",
+      "target": "2026-12-25",
+      "deadline": "2027-01-22",
+      "sha256": "e672fee62423bf1d5192f226d84f00b5ec94be6015a606d09e12563d714c5973",
+      "point": 898.5,
+      "sign": -1,
+      "factor": -11.0,
+      "rule": "half_momentum",
+      "result": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "png.nw2_epg0_swo_r32_bcf.w@2026-12-25",
+      "key": "png.nw2_epg0_swo_r32_bcf.w",
+      "src": "gas",
+      "name": "Средний Запад",
+      "unit": "млрд куб. футов",
+      "url": "https://ir.eia.gov/ngs/wngsr.json",
+      "base": 1085.0,
+      "base_week": "2026-12-04",
+      "release": "2026-12-10",
+      "issued": "2026-12-17T11:21:02.136884+00:00",
+      "target": "2026-12-25",
+      "deadline": "2027-01-22",
+      "sha256": "e672fee62423bf1d5192f226d84f00b5ec94be6015a606d09e12563d714c5973",
+      "point": 1075.5,
+      "sign": -1,
+      "factor": -19.0,
+      "rule": "half_momentum",
+      "result": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "png.nw2_epg0_swo_r34_bcf.w@2026-12-25",
+      "key": "png.nw2_epg0_swo_r34_bcf.w",
+      "src": "gas",
+      "name": "Горный регион",
+      "unit": "млрд куб. футов",
+      "url": "https://ir.eia.gov/ngs/wngsr.json",
+      "base": 256.0,
+      "base_week": "2026-12-04",
+      "release": "2026-12-10",
+      "issued": "2026-12-17T11:21:02.136884+00:00",
+      "target": "2026-12-25",
+      "deadline": "2027-01-22",
+      "sha256": "e672fee62423bf1d5192f226d84f00b5ec94be6015a606d09e12563d714c5973",
+      "point": 254.5,
+      "sign": -1,
+      "factor": -3.0,
+      "rule": "half_momentum",
+      "result": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "png.nw2_epg0_swo_r35_bcf.w@2026-12-25",
+      "key": "png.nw2_epg0_swo_r35_bcf.w",
+      "src": "gas",
+      "name": "Тихоокеанский регион",
+      "unit": "млрд куб. футов",
+      "url": "https://ir.eia.gov/ngs/wngsr.json",
+      "base": 297.0,
+      "base_week": "2026-12-04",
+      "release": "2026-12-10",
+      "issued": "2026-12-17T11:21:02.136884+00:00",
+      "target": "2026-12-25",
+      "deadline": "2027-01-22",
+      "sha256": "e672fee62423bf1d5192f226d84f00b5ec94be6015a606d09e12563d714c5973",
+      "point": 296.0,
+      "sign": -1,
+      "factor": -2.0,
+      "rule": "half_momentum",
+      "result": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "png.nw2_epg0_swo_r33_bcf.w@2026-12-25",
+      "key": "png.nw2_epg0_swo_r33_bcf.w",
+      "src": "gas",
+      "name": "Южный центр",
+      "unit": "млрд куб. футов",
+      "url": "https://ir.eia.gov/ngs/wngsr.json",
+      "base": 1269.0,
+      "base_week": "2026-12-04",
+      "release": "2026-12-10",
+      "issued": "2026-12-17T11:21:02.136884+00:00",
+      "target": "2026-12-25",
+      "deadline": "2027-01-22",
+      "sha256": "e672fee62423bf1d5192f226d84f00b5ec94be6015a606d09e12563d714c5973",
+      "point": 1275.0,
+      "sign": 1,
+      "factor": 12.0,
+      "rule": "half_momentum",
+      "result": {
+        "status": "pending"
+      }
+    }
+  ],
+  "stats": {
+    "WCESTUS1": {
+      "n": 0,
+      "hits": 0,
+      "mae": null,
+      "control_mae": null
+    },
+    "WGTSTUS1": {
+      "n": 0,
+      "hits": 0,
+      "mae": null,
+      "control_mae": null
+    },
+    "W_EPOOXE_SAE_NUS_MBBL": {
+      "n": 0,
+      "hits": 0,
+      "mae": null,
+      "control_mae": null
+    },
+    "WKJSTUS1": {
+      "n": 0,
+      "hits": 0,
+      "mae": null,
+      "control_mae": null
+    },
+    "WDISTUS1": {
+      "n": 0,
+      "hits": 0,
+      "mae": null,
+      "control_mae": null
+    },
+    "WRESTUS1": {
+      "n": 0,
+      "hits": 0,
+      "mae": null,
+      "control_mae": null
+    },
+    "WCRFPUS2": {
+      "n": 0,
+      "hits": 0,
+      "mae": null,
+      "control_mae": null
+    },
+    "WCRRIUS2": {
+      "n": 0,
+      "hits": 0,
+      "mae": null,
+      "control_mae": null
+    },
+    "WCRIMUS2": {
+      "n": 0,
+      "hits": 0,
+      "mae": null,
+      "control_mae": null
+    },
+    "WCREXUS2": {
+      "n": 0,
+      "hits": 0,
+      "mae": null,
+      "control_mae": null
+    },
+    "WRPUPUS2": {
+      "n": 0,
+      "hits": 0,
+      "mae": null,
+      "control_mae": null
+    },
+    "WGFUPUS2": {
+      "n": 0,
+      "hits": 0,
+      "mae": null,
+      "control_mae": null
+    },
+    "WKJUPUS2": {
+      "n": 0,
+      "hits": 0,
+      "mae": null,
+      "control_mae": null
+    },
+    "WDIUPUS2": {
+      "n": 0,
+      "hits": 0,
+      "mae": null,
+      "control_mae": null
+    },
+    "png.nw2_epg0_swo_r48_bcf.w": {
+      "n": 0,
+      "hits": 0,
+      "mae": null,
+      "control_mae": null
+    },
+    "png.nw2_epg0_swo_r31_bcf.w": {
+      "n": 0,
+      "hits": 0,
+      "mae": null,
+      "control_mae": null
+    },
+    "png.nw2_epg0_swo_r32_bcf.w": {
+      "n": 0,
+      "hits": 0,
+      "mae": null,
+      "control_mae": null
+    },
+    "png.nw2_epg0_swo_r34_bcf.w": {
+      "n": 0,
+      "hits": 0,
+      "mae": null,
+      "control_mae": null
+    },
+    "png.nw2_epg0_swo_r35_bcf.w": {
+      "n": 0,
+      "hits": 0,
+      "mae": null,
+      "control_mae": null
+    },
+    "png.nw2_epg0_swo_r33_bcf.w": {
+      "n": 0,
+      "hits": 0,
+      "mae": null,
+      "control_mae": null
+    }
+  },
+  "health": {
+    "stocks": "Выпуск 2026-12-16",
+    "flow": "Выпуск 2026-12-16",
+    "gas": "Выпуск 2026-12-10"
+  },
+  "head": "bbecfb373c770ced94f48417517e94fed5942e99b621396a782f9e9049477f8f",
+  "time": "2026-12-17T11:21:56.036123+00:00",
+  "panama": {
+    "as_of": "2026-12-17T10:38:02.684448+00:00",
+    "paused": false,
+    "cards": [
+      {
+        "id": "ACP-2027-01-waters",
+        "version": "4.4.11",
+        "metric": "waters",
+        "issued": "2026-12-17T10:37:15.438924+00:00",
+        "target": "2027-01",
+        "start": "2027-01-01",
+        "end": "2027-02-01",
+        "deadline": "2027-04-02",
+        "base": {
+          "period": "2026-10",
+          "traffic": 33.193548387096776,
+          "waters": 20.24,
+          "count": 1029,
+          "days": 31,
+          "url": "https://pancanal.com/wp-content/uploads/2026/04/ADV-41-2026-Monthly-Canal-Operations-Summary-November-2026.pdf",
+          "issue": "2026-11-09",
+          "doc": "ACP:2026:041",
+          "hash": "5e8f3192a303aff6b26b8d91ce95e79e529ae57c7789e80745e3fc4e14e46114",
+          "received": "2026-12-17T07:37:02.777429+00:00"
+        },
+        "point": null,
+        "sign": 1,
+        "driver": "draft_m",
+        "level": 14.94,
+        "driver_start": "2026-12-27",
+        "source": "https://pancanal.com/wp-content/uploads/2026/12/ADV-44-26-Adjustment-to-the-Maximum-Allowable-Draft-in-the-Neopanamax-Locks.pdf",
+        "document": "ACP:2026:044",
+        "path": "P1 → P2 → P3 → P5 → Canal Waters Time",
+        "rule": "strict_direction_v1",
+        "cancel": "driver_replaced_before_start",
+        "previous_level": 15.24,
+        "result": {
+          "status": "pending"
+        }
+      },
+      {
+        "id": "ACP-2027-01-traffic",
+        "version": "4.4.11",
+        "metric": "traffic",
+        "issued": "2026-12-17T10:37:15.438924+00:00",
+        "target": "2027-01",
+        "start": "2027-01-01",
+        "end": "2027-02-01",
+        "deadline": "2027-04-02",
+        "base": {
+          "period": "2026-10",
+          "traffic": 33.193548387096776,
+          "waters": 20.24,
+          "count": 1029,
+          "days": 31,
+          "url": "https://pancanal.com/wp-content/uploads/2026/04/ADV-41-2026-Monthly-Canal-Operations-Summary-November-2026.pdf",
+          "issue": "2026-11-09",
+          "doc": "ACP:2026:041",
+          "hash": "5e8f3192a303aff6b26b8d91ce95e79e529ae57c7789e80745e3fc4e14e46114",
+          "received": "2026-12-17T07:37:02.777429+00:00"
+        },
+        "point": 34,
+        "sign": 1,
+        "driver": "slots_day",
+        "level": 34,
+        "driver_start": "2026-11-12",
+        "source": "https://pancanal.com/wp-content/uploads/2026/11/ADV-42-2026-Increase-in-the-Number-of-Booking-Slots-at-the-Panamax-Locks-and-in-the-Maximum-Allowable-Draft-at-the-Neopanamax-Locks-.pdf",
+        "document": "ACP:2026:042",
+        "path": "slots_day → traffic",
+        "rule": "strict_direction_v1",
+        "cancel": "driver_replaced_before_start",
+        "previous_level": 33,
+        "result": {
+          "status": "pending"
+        }
+      }
+    ],
+    "scores": {
+      "traffic": {
+        "scored": 0,
+        "hits": 0,
+        "accuracy": null
+      },
+      "waters": {
+        "scored": 0,
+        "hits": 0,
+        "accuracy": null
+      }
+    },
+    "hash": "8e2af4647e593b5029907ab87fb65da322e3e3e10137970a165e8f25f8e22591"
+  }
+}

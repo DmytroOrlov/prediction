@@ -1,0 +1,92 @@
+[
+  {
+    "source": "ACP",
+    "url": "https://pancanal.com/wp-content/uploads/2026/12/ADV-44-26-Adjustment-to-the-Maximum-Allowable-Draft-in-the-Neopanamax-Locks.pdf",
+    "title": "A-44-2026 Adjustment to the Maximum Allowable Draft in the Neopanamax Locks",
+    "issue": "2026-12-02",
+    "note": "Предельная осадка Neopanamax с 27 декабря",
+    "metric": "draft_m",
+    "value": 14.94,
+    "effective": "2026-12-27"
+  },
+  {
+    "source": "ACP",
+    "url": "https://pancanal.com/wp-content/uploads/2026/11/Advisory-LoTSA-Panamax-Second-Round.pdf",
+    "title": "A-43-2026 Second Round – Long-Term Slot Allocation (LoTSA) Panamax Auction",
+    "issue": "2026-11-26",
+    "note": "Второй раунд аукциона Panamax",
+    "metric": null,
+    "value": null,
+    "effective": null
+  },
+  {
+    "source": "ACP",
+    "url": "https://pancanal.com/wp-content/uploads/2026/11/ADV-42-2026-Increase-in-the-Number-of-Booking-Slots-at-the-Panamax-Locks-and-in-the-Maximum-Allowable-Draft-at-the-Neopanamax-Locks-.pdf",
+    "title": "A-42-2026 Increase in the Number of Booking Slots at the Panamax Locks and in the Maximum Allowable Draft at the Neopanamax Locks",
+    "issue": "2026-11-09",
+    "note": "Увеличение числа слотов для прохода",
+    "metric": "slots_day",
+    "value": 34,
+    "effective": null
+  },
+  {
+    "source": "ACP",
+    "url": "https://pancanal.com/wp-content/uploads/2026/04/ADV-41-2026-Monthly-Canal-Operations-Summary-November-2026.pdf",
+    "title": "A-41-2026 Canal Operations Summary October 2026",
+    "issue": "2026-11-09",
+    "note": "Морские суда за октябрь 2026 года",
+    "metric": "monthly_transits",
+    "value": 1029,
+    "effective": null
+  },
+  {
+    "source": "ACP",
+    "url": "https://pancanal.com/wp-content/uploads/2026/10/ADV-40-2026-Updated-NetZero-Slot-Eligibility-Requirements.pdf",
+    "title": "A-40-2026 Updated NetZero Slot Eligibility Requirements for First-Time Transit Vessels and Modifications to the Transit Reservation (Booking) System",
+    "issue": "2026-10-30",
+    "note": "Правила доступа к слотам NetZero",
+    "metric": null,
+    "value": null,
+    "effective": null
+  },
+  {
+    "source": "ACP",
+    "url": "https://pancanal.com/wp-content/uploads/2026/10/ADV-39-2026-Modifications-to-the-Transit-Reservation-Booking-System.pdf",
+    "title": "A-39-2026 Modifications to the Transit Reservation (Booking) System",
+    "issue": "2026-10-21",
+    "note": "Изменения правил бронирования",
+    "metric": null,
+    "value": null,
+    "effective": null
+  },
+  {
+    "source": "BSEE",
+    "url": "https://www.bsee.gov/newsroom/latest-news/statements-and-releases/press-releases/mma-monitors-gulf-response-isaias8",
+    "title": "MMA Monitors Gulf of America Oil and Gas Activities in Response to Hurricane Isaias",
+    "issue": "2026-10-14",
+    "note": "Isaias · приостановленная добыча нефти",
+    "metric": "oil_shut_pct",
+    "value": 9.92,
+    "effective": null
+  },
+  {
+    "source": "BSEE",
+    "url": "https://www.bsee.gov/newsroom/latest-news/statements-and-releases/press-releases/mma-monitors-gulf-response-isaias7",
+    "title": "MMA Monitors Gulf of America Oil and Gas Activities in Response to Hurricane Isaias",
+    "issue": "2026-10-13",
+    "note": "Isaias · приостановленная добыча нефти",
+    "metric": "oil_shut_pct",
+    "value": 16.13,
+    "effective": null
+  },
+  {
+    "source": "BSEE",
+    "url": "https://www.bsee.gov/newsroom/latest-news/statements-and-releases/press-releases/mma-monitors-gulf-response-isaias6",
+    "title": "MMA Monitors Gulf of America Oil and Gas Activities in Response to Hurricane Isaias",
+    "issue": "2026-10-12",
+    "note": "Isaias · приостановленная добыча нефти",
+    "metric": "oil_shut_pct",
+    "value": 29.63,
+    "effective": null
+  }
+]

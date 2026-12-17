@@ -1,0 +1,38 @@
+[
+  {
+    "seq": 1,
+    "src": "ACP",
+    "seen": "2026-12-17T07:14:42.211091+00:00",
+    "state": "OK",
+    "total": 44,
+    "added": 38,
+    "detail": "4bddca5f08f7434dd6274120fab6a6d93b7f22acf4fbbcb95b875565e55bab71"
+  },
+  {
+    "seq": 2,
+    "src": "BSEE",
+    "seen": "2026-12-17T07:14:46.276995+00:00",
+    "state": "OK",
+    "total": 9,
+    "added": 6,
+    "detail": "d1f9f64606522bdc1d5444362ecc47a0a76f3cf8e9a0b2b1efb3cde9cb52d980"
+  },
+  {
+    "seq": 3,
+    "src": "ACP",
+    "seen": "2026-12-17T07:14:52.049882+00:00",
+    "state": "OK",
+    "total": 44,
+    "added": 0,
+    "detail": "4bddca5f08f7434dd6274120fab6a6d93b7f22acf4fbbcb95b875565e55bab71"
+  },
+  {
+    "seq": 4,
+    "src": "BSEE",
+    "seen": "2026-12-17T07:14:54.505605+00:00",
+    "state": "OK",
+    "total": 9,
+    "added": 0,
+    "detail": "d1f9f64606522bdc1d5444362ecc47a0a76f3cf8e9a0b2b1efb3cde9cb52d980"
+  }
+]

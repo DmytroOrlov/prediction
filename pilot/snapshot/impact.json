@@ -1,0 +1,1128 @@
+{
+  "roots": [
+    {
+      "metric": "draft_m",
+      "scope": "GEO:AREA:PANAMA",
+      "document": "ACP:2026:044",
+      "channel": "Морские перевозки · загрузка судов",
+      "change": -0.3,
+      "from_value": 15.24,
+      "to_value": 14.94,
+      "start": "2026-12-27",
+      "phase": "scheduled",
+      "template": null,
+      "status": "REVIEW_REQUIRED",
+      "id": "003480e44b2e1c23",
+      "url": "https://pancanal.com/wp-content/uploads/2026/12/ADV-44-26-Adjustment-to-the-Maximum-Allowable-Draft-in-the-Neopanamax-Locks.pdf",
+      "issue": "2026-12-02",
+      "unit": "м",
+      "name": "Осадка Neopanamax",
+      "steps": [
+        {
+          "edge": "P1",
+          "path": [
+            "P1"
+          ],
+          "sign": -1,
+          "target": "payload",
+          "depth": 1
+        },
+        {
+          "edge": "P2",
+          "path": [
+            "P1",
+            "P2"
+          ],
+          "sign": 1,
+          "target": "voyages",
+          "depth": 2
+        },
+        {
+          "edge": "P3",
+          "path": [
+            "P1",
+            "P2",
+            "P3"
+          ],
+          "sign": 1,
+          "target": "pressure",
+          "depth": 3
+        },
+        {
+          "edge": "P7",
+          "path": [
+            "P1",
+            "P2",
+            "P7"
+          ],
+          "sign": 1,
+          "target": "freight",
+          "depth": 3
+        },
+        {
+          "edge": "P5",
+          "path": [
+            "P1",
+            "P2",
+            "P3",
+            "P5"
+          ],
+          "sign": 1,
+          "target": "wait",
+          "depth": 4
+        },
+        {
+          "edge": "P8",
+          "path": [
+            "P1",
+            "P2",
+            "P7",
+            "P8"
+          ],
+          "sign": 1,
+          "target": "landed",
+          "depth": 4
+        },
+        {
+          "edge": "P6",
+          "path": [
+            "P1",
+            "P2",
+            "P3",
+            "P5",
+            "P6"
+          ],
+          "sign": 1,
+          "target": "freight",
+          "depth": 5
+        },
+        {
+          "edge": "P8",
+          "path": [
+            "P1",
+            "P2",
+            "P3",
+            "P5",
+            "P6",
+            "P8"
+          ],
+          "sign": 1,
+          "target": "landed",
+          "depth": 6
+        }
+      ],
+      "outcomes": [
+        {
+          "target": "payload",
+          "sign": -1,
+          "paths": [
+            [
+              "P1"
+            ]
+          ]
+        },
+        {
+          "target": "voyages",
+          "sign": 1,
+          "paths": [
+            [
+              "P1",
+              "P2"
+            ]
+          ]
+        },
+        {
+          "target": "pressure",
+          "sign": 1,
+          "paths": [
+            [
+              "P1",
+              "P2",
+              "P3"
+            ]
+          ]
+        },
+        {
+          "target": "freight",
+          "sign": 1,
+          "paths": [
+            [
+              "P1",
+              "P2",
+              "P7"
+            ],
+            [
+              "P1",
+              "P2",
+              "P3",
+              "P5",
+              "P6"
+            ]
+          ]
+        },
+        {
+          "target": "wait",
+          "sign": 1,
+          "paths": [
+            [
+              "P1",
+              "P2",
+              "P3",
+              "P5"
+            ]
+          ]
+        },
+        {
+          "target": "landed",
+          "sign": 1,
+          "paths": [
+            [
+              "P1",
+              "P2",
+              "P7",
+              "P8"
+            ],
+            [
+              "P1",
+              "P2",
+              "P3",
+              "P5",
+              "P6",
+              "P8"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "metric": "draft_m",
+      "scope": "GEO:AREA:PANAMA",
+      "document": "ACP:2026:042",
+      "channel": "Морские перевозки · загрузка судов",
+      "change": 0.3,
+      "from_value": 14.94,
+      "to_value": 15.24,
+      "start": "2026-11-09",
+      "phase": "active",
+      "template": null,
+      "status": "REVIEW_REQUIRED",
+      "id": "cca520e9380ec06f",
+      "url": "https://pancanal.com/wp-content/uploads/2026/11/ADV-42-2026-Increase-in-the-Number-of-Booking-Slots-at-the-Panamax-Locks-and-in-the-Maximum-Allowable-Draft-at-the-Neopanamax-Locks-.pdf",
+      "issue": "2026-11-09",
+      "unit": "м",
+      "name": "Осадка Neopanamax",
+      "steps": [
+        {
+          "edge": "P1",
+          "path": [
+            "P1"
+          ],
+          "sign": 1,
+          "target": "payload",
+          "depth": 1
+        },
+        {
+          "edge": "P2",
+          "path": [
+            "P1",
+            "P2"
+          ],
+          "sign": -1,
+          "target": "voyages",
+          "depth": 2
+        },
+        {
+          "edge": "P3",
+          "path": [
+            "P1",
+            "P2",
+            "P3"
+          ],
+          "sign": -1,
+          "target": "pressure",
+          "depth": 3
+        },
+        {
+          "edge": "P7",
+          "path": [
+            "P1",
+            "P2",
+            "P7"
+          ],
+          "sign": -1,
+          "target": "freight",
+          "depth": 3
+        },
+        {
+          "edge": "P5",
+          "path": [
+            "P1",
+            "P2",
+            "P3",
+            "P5"
+          ],
+          "sign": -1,
+          "target": "wait",
+          "depth": 4
+        },
+        {
+          "edge": "P8",
+          "path": [
+            "P1",
+            "P2",
+            "P7",
+            "P8"
+          ],
+          "sign": -1,
+          "target": "landed",
+          "depth": 4
+        },
+        {
+          "edge": "P6",
+          "path": [
+            "P1",
+            "P2",
+            "P3",
+            "P5",
+            "P6"
+          ],
+          "sign": -1,
+          "target": "freight",
+          "depth": 5
+        },
+        {
+          "edge": "P8",
+          "path": [
+            "P1",
+            "P2",
+            "P3",
+            "P5",
+            "P6",
+            "P8"
+          ],
+          "sign": -1,
+          "target": "landed",
+          "depth": 6
+        }
+      ],
+      "outcomes": [
+        {
+          "target": "payload",
+          "sign": 1,
+          "paths": [
+            [
+              "P1"
+            ]
+          ]
+        },
+        {
+          "target": "voyages",
+          "sign": -1,
+          "paths": [
+            [
+              "P1",
+              "P2"
+            ]
+          ]
+        },
+        {
+          "target": "pressure",
+          "sign": -1,
+          "paths": [
+            [
+              "P1",
+              "P2",
+              "P3"
+            ]
+          ]
+        },
+        {
+          "target": "freight",
+          "sign": -1,
+          "paths": [
+            [
+              "P1",
+              "P2",
+              "P7"
+            ],
+            [
+              "P1",
+              "P2",
+              "P3",
+              "P5",
+              "P6"
+            ]
+          ]
+        },
+        {
+          "target": "wait",
+          "sign": -1,
+          "paths": [
+            [
+              "P1",
+              "P2",
+              "P3",
+              "P5"
+            ]
+          ]
+        },
+        {
+          "target": "landed",
+          "sign": -1,
+          "paths": [
+            [
+              "P1",
+              "P2",
+              "P7",
+              "P8"
+            ],
+            [
+              "P1",
+              "P2",
+              "P3",
+              "P5",
+              "P6",
+              "P8"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "metric": "slots_day",
+      "scope": "GEO:AREA:PANAMA",
+      "document": "ACP:2026:042",
+      "channel": "Логистика · доступность прохода",
+      "change": 1,
+      "from_value": 33,
+      "to_value": 34,
+      "start": "2026-11-12",
+      "phase": "active",
+      "template": "E0528",
+      "status": "REVIEW_REQUIRED",
+      "id": "577f7e881da49251",
+      "url": "https://pancanal.com/wp-content/uploads/2026/11/ADV-42-2026-Increase-in-the-Number-of-Booking-Slots-at-the-Panamax-Locks-and-in-the-Maximum-Allowable-Draft-at-the-Neopanamax-Locks-.pdf",
+      "issue": "2026-11-09",
+      "unit": "в сутки",
+      "name": "Слоты всего",
+      "steps": [
+        {
+          "edge": "P4",
+          "path": [
+            "P4"
+          ],
+          "sign": -1,
+          "target": "pressure",
+          "depth": 1
+        },
+        {
+          "edge": "P5",
+          "path": [
+            "P4",
+            "P5"
+          ],
+          "sign": -1,
+          "target": "wait",
+          "depth": 2
+        },
+        {
+          "edge": "P6",
+          "path": [
+            "P4",
+            "P5",
+            "P6"
+          ],
+          "sign": -1,
+          "target": "freight",
+          "depth": 3
+        },
+        {
+          "edge": "P8",
+          "path": [
+            "P4",
+            "P5",
+            "P6",
+            "P8"
+          ],
+          "sign": -1,
+          "target": "landed",
+          "depth": 4
+        }
+      ],
+      "outcomes": [
+        {
+          "target": "pressure",
+          "sign": -1,
+          "paths": [
+            [
+              "P4"
+            ]
+          ]
+        },
+        {
+          "target": "wait",
+          "sign": -1,
+          "paths": [
+            [
+              "P4",
+              "P5"
+            ]
+          ]
+        },
+        {
+          "target": "freight",
+          "sign": -1,
+          "paths": [
+            [
+              "P4",
+              "P5",
+              "P6"
+            ]
+          ]
+        },
+        {
+          "target": "landed",
+          "sign": -1,
+          "paths": [
+            [
+              "P4",
+              "P5",
+              "P6",
+              "P8"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "metric": "monthly_transits",
+      "scope": "GEO:AREA:PANAMA",
+      "document": "ACP:2026:041",
+      "channel": "Логистика · фактический трафик",
+      "change": 50,
+      "from_value": 979,
+      "to_value": 1029,
+      "start": "2026-10-01",
+      "phase": "observation",
+      "template": null,
+      "status": "REVIEW_REQUIRED",
+      "id": "5b029db4321ecef5",
+      "url": "https://pancanal.com/wp-content/uploads/2026/04/ADV-41-2026-Monthly-Canal-Operations-Summary-November-2026.pdf",
+      "issue": "2026-11-09",
+      "unit": "за месяц",
+      "name": "Океанские транзиты",
+      "steps": [],
+      "rates": [
+        32.633,
+        33.194
+      ],
+      "periods": [
+        "2026-09",
+        "2026-10"
+      ]
+    }
+  ],
+  "tests": [
+    {
+      "id": "cca520e9380ec06f-P1",
+      "root": "cca520e9380ec06f",
+      "source": "ACP:2026:042",
+      "url": "https://pancanal.com/wp-content/uploads/2026/11/ADV-42-2026-Increase-in-the-Number-of-Booking-Slots-at-the-Panamax-Locks-and-in-the-Maximum-Allowable-Draft-at-the-Neopanamax-Locks-.pdf",
+      "scope": "GEO:AREA:PANAMA",
+      "phase": "active",
+      "start": "2026-11-09",
+      "edge": "P1",
+      "path": [
+        "P1"
+      ],
+      "sign": 1,
+      "target": "payload",
+      "depth": 1,
+      "indicator": "Тонны груза на гружёный рейс сопоставимых Neopanamax",
+      "condition": "Осадка ограничивает массу груза на этом типе судна.",
+      "counter": "Суда проходят с запасом по осадке или ограничены объёмом.",
+      "status": "CONDITIONAL_REVIEW"
+    },
+    {
+      "id": "cca520e9380ec06f-P1.P2",
+      "root": "cca520e9380ec06f",
+      "source": "ACP:2026:042",
+      "url": "https://pancanal.com/wp-content/uploads/2026/11/ADV-42-2026-Increase-in-the-Number-of-Booking-Slots-at-the-Panamax-Locks-and-in-the-Maximum-Allowable-Draft-at-the-Neopanamax-Locks-.pdf",
+      "scope": "GEO:AREA:PANAMA",
+      "phase": "active",
+      "start": "2026-11-09",
+      "edge": "P2",
+      "path": [
+        "P1",
+        "P2"
+      ],
+      "sign": -1,
+      "target": "voyages",
+      "depth": 2,
+      "indicator": "Заявки на рейсы для одинакового объёма груза",
+      "condition": "Объём поставок сохраняется, а груз остаётся на маршруте.",
+      "counter": "Поставки перенесли, объединили или отправили в обход.",
+      "status": "CONDITIONAL_REVIEW"
+    },
+    {
+      "id": "cca520e9380ec06f-P1.P2.P3",
+      "root": "cca520e9380ec06f",
+      "source": "ACP:2026:042",
+      "url": "https://pancanal.com/wp-content/uploads/2026/11/ADV-42-2026-Increase-in-the-Number-of-Booking-Slots-at-the-Panamax-Locks-and-in-the-Maximum-Allowable-Draft-at-the-Neopanamax-Locks-.pdf",
+      "scope": "GEO:AREA:PANAMA",
+      "phase": "active",
+      "start": "2026-11-09",
+      "edge": "P3",
+      "path": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "sign": -1,
+      "target": "pressure",
+      "depth": 3,
+      "indicator": "Заявки на один доступный слот соответствующего класса",
+      "condition": "Свободные слоты не полностью поглощают изменение спроса.",
+      "counter": "Дополнительные слоты или резерв мощности поглотили изменение.",
+      "status": "CONDITIONAL_REVIEW"
+    },
+    {
+      "id": "cca520e9380ec06f-P1.P2.P7",
+      "root": "cca520e9380ec06f",
+      "source": "ACP:2026:042",
+      "url": "https://pancanal.com/wp-content/uploads/2026/11/ADV-42-2026-Increase-in-the-Number-of-Booking-Slots-at-the-Panamax-Locks-and-in-the-Maximum-Allowable-Draft-at-the-Neopanamax-Locks-.pdf",
+      "scope": "GEO:AREA:PANAMA",
+      "phase": "active",
+      "start": "2026-11-09",
+      "edge": "P7",
+      "path": [
+        "P1",
+        "P2",
+        "P7"
+      ],
+      "sign": -1,
+      "target": "freight",
+      "depth": 3,
+      "indicator": "Совокупные расходы на рейсы на тонну одного груза",
+      "condition": "Дополнительный рейс требует сопоставимых судовых затрат при том же объёме.",
+      "counter": "Использован свободный тоннаж или иная схема загрузки.",
+      "status": "CONDITIONAL_REVIEW"
+    },
+    {
+      "id": "cca520e9380ec06f-P1.P2.P3.P5",
+      "root": "cca520e9380ec06f",
+      "source": "ACP:2026:042",
+      "url": "https://pancanal.com/wp-content/uploads/2026/11/ADV-42-2026-Increase-in-the-Number-of-Booking-Slots-at-the-Panamax-Locks-and-in-the-Maximum-Allowable-Draft-at-the-Neopanamax-Locks-.pdf",
+      "scope": "GEO:AREA:PANAMA",
+      "phase": "active",
+      "start": "2026-11-09",
+      "edge": "P5",
+      "path": [
+        "P1",
+        "P2",
+        "P3",
+        "P5"
+      ],
+      "sign": -1,
+      "target": "wait",
+      "depth": 4,
+      "indicator": "Медиана часов ожидания без брони по классу судов",
+      "condition": "Суда остаются в очереди, а порядок приоритета стабилен.",
+      "counter": "Очередь сократилась из-за обходных маршрутов или изменения приоритета.",
+      "status": "CONDITIONAL_REVIEW"
+    },
+    {
+      "id": "cca520e9380ec06f-P1.P2.P7.P8",
+      "root": "cca520e9380ec06f",
+      "source": "ACP:2026:042",
+      "url": "https://pancanal.com/wp-content/uploads/2026/11/ADV-42-2026-Increase-in-the-Number-of-Booking-Slots-at-the-Panamax-Locks-and-in-the-Maximum-Allowable-Draft-at-the-Neopanamax-Locks-.pdf",
+      "scope": "GEO:AREA:PANAMA",
+      "phase": "active",
+      "start": "2026-11-09",
+      "edge": "P8",
+      "path": [
+        "P1",
+        "P2",
+        "P7",
+        "P8"
+      ],
+      "sign": -1,
+      "target": "landed",
+      "depth": 4,
+      "indicator": "Разница стоимости доставки и цены отгрузки за тонну",
+      "condition": "Покупатель оплачивает перевозку, прочие условия поставки сопоставимы.",
+      "counter": "Поставщик принял расходы на себя или изменились условия контракта.",
+      "status": "CONDITIONAL_REVIEW"
+    },
+    {
+      "id": "cca520e9380ec06f-P1.P2.P3.P5.P6",
+      "root": "cca520e9380ec06f",
+      "source": "ACP:2026:042",
+      "url": "https://pancanal.com/wp-content/uploads/2026/11/ADV-42-2026-Increase-in-the-Number-of-Booking-Slots-at-the-Panamax-Locks-and-in-the-Maximum-Allowable-Draft-at-the-Neopanamax-Locks-.pdf",
+      "scope": "GEO:AREA:PANAMA",
+      "phase": "active",
+      "start": "2026-11-09",
+      "edge": "P6",
+      "path": [
+        "P1",
+        "P2",
+        "P3",
+        "P5",
+        "P6"
+      ],
+      "sign": -1,
+      "target": "freight",
+      "depth": 5,
+      "indicator": "Фрахт и оплата простоя на тонну по маршруту",
+      "condition": "Стоимость простоя ложится на перевозку и не компенсируется.",
+      "counter": "Фиксированная ставка или компенсация поглотила расходы.",
+      "status": "CONDITIONAL_REVIEW"
+    },
+    {
+      "id": "cca520e9380ec06f-P1.P2.P3.P5.P6.P8",
+      "root": "cca520e9380ec06f",
+      "source": "ACP:2026:042",
+      "url": "https://pancanal.com/wp-content/uploads/2026/11/ADV-42-2026-Increase-in-the-Number-of-Booking-Slots-at-the-Panamax-Locks-and-in-the-Maximum-Allowable-Draft-at-the-Neopanamax-Locks-.pdf",
+      "scope": "GEO:AREA:PANAMA",
+      "phase": "active",
+      "start": "2026-11-09",
+      "edge": "P8",
+      "path": [
+        "P1",
+        "P2",
+        "P3",
+        "P5",
+        "P6",
+        "P8"
+      ],
+      "sign": -1,
+      "target": "landed",
+      "depth": 6,
+      "indicator": "Разница стоимости доставки и цены отгрузки за тонну",
+      "condition": "Покупатель оплачивает перевозку, прочие условия поставки сопоставимы.",
+      "counter": "Поставщик принял расходы на себя или изменились условия контракта.",
+      "status": "CONDITIONAL_REVIEW"
+    },
+    {
+      "id": "003480e44b2e1c23-P1",
+      "root": "003480e44b2e1c23",
+      "source": "ACP:2026:044",
+      "url": "https://pancanal.com/wp-content/uploads/2026/12/ADV-44-26-Adjustment-to-the-Maximum-Allowable-Draft-in-the-Neopanamax-Locks.pdf",
+      "scope": "GEO:AREA:PANAMA",
+      "phase": "scheduled",
+      "start": "2026-12-27",
+      "edge": "P1",
+      "path": [
+        "P1"
+      ],
+      "sign": -1,
+      "target": "payload",
+      "depth": 1,
+      "indicator": "Тонны груза на гружёный рейс сопоставимых Neopanamax",
+      "condition": "Осадка ограничивает массу груза на этом типе судна.",
+      "counter": "Суда проходят с запасом по осадке или ограничены объёмом.",
+      "status": "CONDITIONAL_REVIEW"
+    },
+    {
+      "id": "003480e44b2e1c23-P1.P2",
+      "root": "003480e44b2e1c23",
+      "source": "ACP:2026:044",
+      "url": "https://pancanal.com/wp-content/uploads/2026/12/ADV-44-26-Adjustment-to-the-Maximum-Allowable-Draft-in-the-Neopanamax-Locks.pdf",
+      "scope": "GEO:AREA:PANAMA",
+      "phase": "scheduled",
+      "start": "2026-12-27",
+      "edge": "P2",
+      "path": [
+        "P1",
+        "P2"
+      ],
+      "sign": 1,
+      "target": "voyages",
+      "depth": 2,
+      "indicator": "Заявки на рейсы для одинакового объёма груза",
+      "condition": "Объём поставок сохраняется, а груз остаётся на маршруте.",
+      "counter": "Поставки перенесли, объединили или отправили в обход.",
+      "status": "CONDITIONAL_REVIEW"
+    },
+    {
+      "id": "003480e44b2e1c23-P1.P2.P3",
+      "root": "003480e44b2e1c23",
+      "source": "ACP:2026:044",
+      "url": "https://pancanal.com/wp-content/uploads/2026/12/ADV-44-26-Adjustment-to-the-Maximum-Allowable-Draft-in-the-Neopanamax-Locks.pdf",
+      "scope": "GEO:AREA:PANAMA",
+      "phase": "scheduled",
+      "start": "2026-12-27",
+      "edge": "P3",
+      "path": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "sign": 1,
+      "target": "pressure",
+      "depth": 3,
+      "indicator": "Заявки на один доступный слот соответствующего класса",
+      "condition": "Свободные слоты не полностью поглощают изменение спроса.",
+      "counter": "Дополнительные слоты или резерв мощности поглотили изменение.",
+      "status": "CONDITIONAL_REVIEW"
+    },
+    {
+      "id": "003480e44b2e1c23-P1.P2.P7",
+      "root": "003480e44b2e1c23",
+      "source": "ACP:2026:044",
+      "url": "https://pancanal.com/wp-content/uploads/2026/12/ADV-44-26-Adjustment-to-the-Maximum-Allowable-Draft-in-the-Neopanamax-Locks.pdf",
+      "scope": "GEO:AREA:PANAMA",
+      "phase": "scheduled",
+      "start": "2026-12-27",
+      "edge": "P7",
+      "path": [
+        "P1",
+        "P2",
+        "P7"
+      ],
+      "sign": 1,
+      "target": "freight",
+      "depth": 3,
+      "indicator": "Совокупные расходы на рейсы на тонну одного груза",
+      "condition": "Дополнительный рейс требует сопоставимых судовых затрат при том же объёме.",
+      "counter": "Использован свободный тоннаж или иная схема загрузки.",
+      "status": "CONDITIONAL_REVIEW"
+    },
+    {
+      "id": "003480e44b2e1c23-P1.P2.P3.P5",
+      "root": "003480e44b2e1c23",
+      "source": "ACP:2026:044",
+      "url": "https://pancanal.com/wp-content/uploads/2026/12/ADV-44-26-Adjustment-to-the-Maximum-Allowable-Draft-in-the-Neopanamax-Locks.pdf",
+      "scope": "GEO:AREA:PANAMA",
+      "phase": "scheduled",
+      "start": "2026-12-27",
+      "edge": "P5",
+      "path": [
+        "P1",
+        "P2",
+        "P3",
+        "P5"
+      ],
+      "sign": 1,
+      "target": "wait",
+      "depth": 4,
+      "indicator": "Медиана часов ожидания без брони по классу судов",
+      "condition": "Суда остаются в очереди, а порядок приоритета стабилен.",
+      "counter": "Очередь сократилась из-за обходных маршрутов или изменения приоритета.",
+      "status": "CONDITIONAL_REVIEW"
+    },
+    {
+      "id": "003480e44b2e1c23-P1.P2.P7.P8",
+      "root": "003480e44b2e1c23",
+      "source": "ACP:2026:044",
+      "url": "https://pancanal.com/wp-content/uploads/2026/12/ADV-44-26-Adjustment-to-the-Maximum-Allowable-Draft-in-the-Neopanamax-Locks.pdf",
+      "scope": "GEO:AREA:PANAMA",
+      "phase": "scheduled",
+      "start": "2026-12-27",
+      "edge": "P8",
+      "path": [
+        "P1",
+        "P2",
+        "P7",
+        "P8"
+      ],
+      "sign": 1,
+      "target": "landed",
+      "depth": 4,
+      "indicator": "Разница стоимости доставки и цены отгрузки за тонну",
+      "condition": "Покупатель оплачивает перевозку, прочие условия поставки сопоставимы.",
+      "counter": "Поставщик принял расходы на себя или изменились условия контракта.",
+      "status": "CONDITIONAL_REVIEW"
+    },
+    {
+      "id": "003480e44b2e1c23-P1.P2.P3.P5.P6",
+      "root": "003480e44b2e1c23",
+      "source": "ACP:2026:044",
+      "url": "https://pancanal.com/wp-content/uploads/2026/12/ADV-44-26-Adjustment-to-the-Maximum-Allowable-Draft-in-the-Neopanamax-Locks.pdf",
+      "scope": "GEO:AREA:PANAMA",
+      "phase": "scheduled",
+      "start": "2026-12-27",
+      "edge": "P6",
+      "path": [
+        "P1",
+        "P2",
+        "P3",
+        "P5",
+        "P6"
+      ],
+      "sign": 1,
+      "target": "freight",
+      "depth": 5,
+      "indicator": "Фрахт и оплата простоя на тонну по маршруту",
+      "condition": "Стоимость простоя ложится на перевозку и не компенсируется.",
+      "counter": "Фиксированная ставка или компенсация поглотила расходы.",
+      "status": "CONDITIONAL_REVIEW"
+    },
+    {
+      "id": "003480e44b2e1c23-P1.P2.P3.P5.P6.P8",
+      "root": "003480e44b2e1c23",
+      "source": "ACP:2026:044",
+      "url": "https://pancanal.com/wp-content/uploads/2026/12/ADV-44-26-Adjustment-to-the-Maximum-Allowable-Draft-in-the-Neopanamax-Locks.pdf",
+      "scope": "GEO:AREA:PANAMA",
+      "phase": "scheduled",
+      "start": "2026-12-27",
+      "edge": "P8",
+      "path": [
+        "P1",
+        "P2",
+        "P3",
+        "P5",
+        "P6",
+        "P8"
+      ],
+      "sign": 1,
+      "target": "landed",
+      "depth": 6,
+      "indicator": "Разница стоимости доставки и цены отгрузки за тонну",
+      "condition": "Покупатель оплачивает перевозку, прочие условия поставки сопоставимы.",
+      "counter": "Поставщик принял расходы на себя или изменились условия контракта.",
+      "status": "CONDITIONAL_REVIEW"
+    },
+    {
+      "id": "577f7e881da49251-P4",
+      "root": "577f7e881da49251",
+      "source": "ACP:2026:042",
+      "url": "https://pancanal.com/wp-content/uploads/2026/11/ADV-42-2026-Increase-in-the-Number-of-Booking-Slots-at-the-Panamax-Locks-and-in-the-Maximum-Allowable-Draft-at-the-Neopanamax-Locks-.pdf",
+      "scope": "GEO:AREA:PANAMA",
+      "phase": "active",
+      "start": "2026-11-12",
+      "edge": "P4",
+      "path": [
+        "P4"
+      ],
+      "sign": -1,
+      "target": "pressure",
+      "depth": 1,
+      "indicator": "Заявки на один доступный слот соответствующего класса",
+      "condition": "Спрос сопоставим, изменились слоты для нужного класса судов.",
+      "counter": "Слоты не востребованы или недоступны нужному сегменту.",
+      "status": "CONDITIONAL_REVIEW"
+    },
+    {
+      "id": "577f7e881da49251-P4.P5",
+      "root": "577f7e881da49251",
+      "source": "ACP:2026:042",
+      "url": "https://pancanal.com/wp-content/uploads/2026/11/ADV-42-2026-Increase-in-the-Number-of-Booking-Slots-at-the-Panamax-Locks-and-in-the-Maximum-Allowable-Draft-at-the-Neopanamax-Locks-.pdf",
+      "scope": "GEO:AREA:PANAMA",
+      "phase": "active",
+      "start": "2026-11-12",
+      "edge": "P5",
+      "path": [
+        "P4",
+        "P5"
+      ],
+      "sign": -1,
+      "target": "wait",
+      "depth": 2,
+      "indicator": "Медиана часов ожидания без брони по классу судов",
+      "condition": "Суда остаются в очереди, а порядок приоритета стабилен.",
+      "counter": "Очередь сократилась из-за обходных маршрутов или изменения приоритета.",
+      "status": "CONDITIONAL_REVIEW"
+    },
+    {
+      "id": "577f7e881da49251-P4.P5.P6",
+      "root": "577f7e881da49251",
+      "source": "ACP:2026:042",
+      "url": "https://pancanal.com/wp-content/uploads/2026/11/ADV-42-2026-Increase-in-the-Number-of-Booking-Slots-at-the-Panamax-Locks-and-in-the-Maximum-Allowable-Draft-at-the-Neopanamax-Locks-.pdf",
+      "scope": "GEO:AREA:PANAMA",
+      "phase": "active",
+      "start": "2026-11-12",
+      "edge": "P6",
+      "path": [
+        "P4",
+        "P5",
+        "P6"
+      ],
+      "sign": -1,
+      "target": "freight",
+      "depth": 3,
+      "indicator": "Фрахт и оплата простоя на тонну по маршруту",
+      "condition": "Стоимость простоя ложится на перевозку и не компенсируется.",
+      "counter": "Фиксированная ставка или компенсация поглотила расходы.",
+      "status": "CONDITIONAL_REVIEW"
+    },
+    {
+      "id": "577f7e881da49251-P4.P5.P6.P8",
+      "root": "577f7e881da49251",
+      "source": "ACP:2026:042",
+      "url": "https://pancanal.com/wp-content/uploads/2026/11/ADV-42-2026-Increase-in-the-Number-of-Booking-Slots-at-the-Panamax-Locks-and-in-the-Maximum-Allowable-Draft-at-the-Neopanamax-Locks-.pdf",
+      "scope": "GEO:AREA:PANAMA",
+      "phase": "active",
+      "start": "2026-11-12",
+      "edge": "P8",
+      "path": [
+        "P4",
+        "P5",
+        "P6",
+        "P8"
+      ],
+      "sign": -1,
+      "target": "landed",
+      "depth": 4,
+      "indicator": "Разница стоимости доставки и цены отгрузки за тонну",
+      "condition": "Покупатель оплачивает перевозку, прочие условия поставки сопоставимы.",
+      "counter": "Поставщик принял расходы на себя или изменились условия контракта.",
+      "status": "CONDITIONAL_REVIEW"
+    }
+  ],
+  "blocked": [],
+  "as_of": "2026-12-17T08:45:00+00:00",
+  "known_by": "2026-12-17T08:45:00+00:00",
+  "graph": [
+    {
+      "id": "P1",
+      "source": "draft_m",
+      "target": "payload",
+      "sign": 1,
+      "name": "Доступная загрузка судна",
+      "condition": "Осадка ограничивает массу груза на этом типе судна.",
+      "indicator": "Тонны груза на гружёный рейс сопоставимых Neopanamax",
+      "counter": "Суда проходят с запасом по осадке или ограничены объёмом."
+    },
+    {
+      "id": "P2",
+      "source": "payload",
+      "target": "voyages",
+      "sign": -1,
+      "name": "Потребность в рейсах",
+      "condition": "Объём поставок сохраняется, а груз остаётся на маршруте.",
+      "indicator": "Заявки на рейсы для одинакового объёма груза",
+      "counter": "Поставки перенесли, объединили или отправили в обход."
+    },
+    {
+      "id": "P3",
+      "source": "voyages",
+      "target": "pressure",
+      "sign": 1,
+      "name": "Конкуренция за проход",
+      "condition": "Свободные слоты не полностью поглощают изменение спроса.",
+      "indicator": "Заявки на один доступный слот соответствующего класса",
+      "counter": "Дополнительные слоты или резерв мощности поглотили изменение."
+    },
+    {
+      "id": "P4",
+      "source": "slots_day",
+      "target": "pressure",
+      "sign": -1,
+      "name": "Конкуренция за проход",
+      "condition": "Спрос сопоставим, изменились слоты для нужного класса судов.",
+      "indicator": "Заявки на один доступный слот соответствующего класса",
+      "counter": "Слоты не востребованы или недоступны нужному сегменту."
+    },
+    {
+      "id": "P5",
+      "source": "pressure",
+      "target": "wait",
+      "sign": 1,
+      "name": "Ожидание у канала",
+      "condition": "Суда остаются в очереди, а порядок приоритета стабилен.",
+      "indicator": "Медиана часов ожидания без брони по классу судов",
+      "counter": "Очередь сократилась из-за обходных маршрутов или изменения приоритета."
+    },
+    {
+      "id": "P6",
+      "source": "wait",
+      "target": "freight",
+      "sign": 1,
+      "name": "Расходы на перевозку тонны",
+      "condition": "Стоимость простоя ложится на перевозку и не компенсируется.",
+      "indicator": "Фрахт и оплата простоя на тонну по маршруту",
+      "counter": "Фиксированная ставка или компенсация поглотила расходы."
+    },
+    {
+      "id": "P7",
+      "source": "voyages",
+      "target": "freight",
+      "sign": 1,
+      "name": "Расходы на перевозку тонны",
+      "condition": "Дополнительный рейс требует сопоставимых судовых затрат при том же объёме.",
+      "indicator": "Совокупные расходы на рейсы на тонну одного груза",
+      "counter": "Использован свободный тоннаж или иная схема загрузки."
+    },
+    {
+      "id": "P8",
+      "source": "freight",
+      "target": "landed",
+      "sign": 1,
+      "name": "Стоимость поставки импортёру",
+      "condition": "Покупатель оплачивает перевозку, прочие условия поставки сопоставимы.",
+      "indicator": "Разница стоимости доставки и цены отгрузки за тонну",
+      "counter": "Поставщик принял расходы на себя или изменились условия контракта."
+    },
+    {
+      "id": "P9",
+      "source": "panamax_slots",
+      "target": "pressure",
+      "sign": -1,
+      "name": "Конкуренция за проход Panamax",
+      "condition": "Ремонт затронул доступные бронирования при прежнем спросе.",
+      "indicator": "Отношение заявок Panamax к числу слотов Panamax",
+      "counter": "Есть незанятые слоты в том же классе."
+    },
+    {
+      "id": "oil1",
+      "source": "oil_shut_pct",
+      "target": "oil_supply",
+      "sign": -1,
+      "name": "Доступное предложение нефти",
+      "condition": "Плановый объём добычи и охват операторов сопоставимы.",
+      "indicator": "Суточная добыча нефти в баррелях",
+      "counter": "Сменилась база расчёта или состав операторов."
+    },
+    {
+      "id": "oil2",
+      "source": "oil_supply",
+      "target": "oil_stocks",
+      "sign": 1,
+      "name": "Региональные запасы нефти",
+      "condition": "Потребление, импорт и экспорт стабильны.",
+      "indicator": "Изменение запасов в баррелях",
+      "counter": "Поставки из других регионов компенсировали изменение."
+    },
+    {
+      "id": "oil3",
+      "source": "oil_stocks",
+      "target": "oil_tightness",
+      "sign": -1,
+      "name": "Дефицит нефти на местном рынке",
+      "condition": "Запасы доступны потребителям, потребность в поставках сохраняется.",
+      "indicator": "Число дней покрытия спроса запасами, обратная шкала",
+      "counter": "Спрос скорректировался или ограничена доставка из хранилищ."
+    },
+    {
+      "id": "gas1",
+      "source": "gas_shut_pct",
+      "target": "gas_supply",
+      "sign": -1,
+      "name": "Доступное предложение газа",
+      "condition": "Плановый объём добычи и охват операторов сопоставимы.",
+      "indicator": "Суточная добыча газа в кубометрах",
+      "counter": "Сменилась база расчёта или состав операторов."
+    },
+    {
+      "id": "gas2",
+      "source": "gas_supply",
+      "target": "gas_stocks",
+      "sign": 1,
+      "name": "Региональные запасы газа",
+      "condition": "Потребление, импорт и экспорт стабильны.",
+      "indicator": "Изменение запасов в кубометрах",
+      "counter": "Поставки из других регионов компенсировали изменение."
+    },
+    {
+      "id": "gas3",
+      "source": "gas_stocks",
+      "target": "gas_tightness",
+      "sign": -1,
+      "name": "Дефицит газа на местном рынке",
+      "condition": "Запасы доступны потребителям, потребность в поставках сохраняется.",
+      "indicator": "Число дней покрытия спроса запасами, обратная шкала",
+      "counter": "Спрос скорректировался или ограничена доставка из хранилищ."
+    }
+  ]
+}

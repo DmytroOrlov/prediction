@@ -1,0 +1,35 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">~REFRESH~<title>Predictions · Каналы влияния</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#153b39;background:#f3f5f2;font:15px/1.53 system-ui}main,header div{max-width:1080px;padding:20px;margin:auto}header{background:#123b39;color:white}header div,.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header b{font-size:21px}header span{color:#c2e0d9}h1{font-size:clamp(26px,4vw,36px);margin:8px 0 15px;letter-spacing:-1px}h2{font-size:19px;margin:12px 0}p{margin:6px 0}small,footer{font-size:13px;color:#516c68}article,nav,section{background:white;border:1px solid #d5e0dc;border-radius:14px;padding:18px;margin:12px 0}button,select{font:inherit;border:1px solid #bbcec8;padding:8px 11px;background:white;color:inherit;border-radius:8px;cursor:pointer;max-width:100%}button.active{background:#12574f;color:white;border-color:#12574f}#tabs{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 0}#tabs button{text-align:left;flex:1;min-width:170px}strong{font-size:26px}a{color:#136459}.grid{display:grid;grid-template-columns:1.55fr 1fr;gap:18px;align-items:start}article{border-left:4px solid #228073;margin:9px 0;padding:14px}article.off{border-color:#b1bfba;background:#eef1ee;color:#617570}.tag{background:#fff0d4;color:#79511f;border-radius:6px;padding:5px 9px;font-size:13px}.up,.down{color:#98581b;font-weight:700}.down{color:#245e9a}label{cursor:pointer;display:flex;align-items:start;gap:9px;margin:8px 0}input{accent-color:#196453;width:18px;height:18px;flex-shrink:0}details{margin-top:8px}summary{cursor:pointer;color:#19675d}aside{position:sticky;top:10px}hr{border:0;border-top:1px solid #d9e3df;margin:13px 0}footer{margin:18px 0}.line{padding:9px 0;border-bottom:1px solid #dde7e3} @media(max-width:720px){.grid{display:block}aside{position:static}main{padding:13px}#tabs button{min-width:135px}article{padding:10px}}
+</style>
+<header><div><b>Predictions</b><span>4.4.10　/　Сценарии</span></div></header>
+<main><small id="meta"></small><h1>Как меняются условия поставки</h1>
+<nav><div class="bar"><b>Состояние на дату</b><select id="date" aria-label="Дата состояния"></select><button id="now">К снимку</button><button id="storm">Шельф · 14 октября</button></div><p id="mode"></p><div id="tabs"></div></nav>
+<div id="source"></div><div class="grid"><div id="chain"></div><aside id="result"></aside></div>
+<footer>Направления условны. Переходы не задают величину, вероятность или срок эффекта. Выбор условий меняет только локальный сценарий. Состояние источников и решения о переносах сохранены в модуле 4.4.9 внутри архива.</footer></main>
+<script>
+const data=~DATA~,days=data.frames.days,today=data.frames.today,$=id=>document.getElementById(id),date=$('date'),fmt=x=>x.toLocaleString('ru-RU',{maximumFractionDigits:3}),dt=x=>x.slice(0,10).split('-').reverse().join('.'),graph=Object.fromEntries(data.graph.map(e=>[e.id,e])),phase={active:'По извещениям',scheduled:'Объявлено',observation:'Наблюдение'},arrow=x=>x>0?'↑':'↓';
+let selected=0,disabled=new Set(),roots=[];
+$('meta').textContent=data.health+' · данные по '+data.cut.slice(0,16).replace('T',' ')+' UTC';
+Object.keys(days).forEach(d=>date.add(new Option(dt(d),d)));
+function change(d,i=0){
+ date.value=d;selected=i;disabled.clear();let frame=days[d];roots=frame.roots;
+ $('mode').textContent=(d<today?'Реконструкция по датам публикаций. Документы получены позднее.':d>today?'Сценарий при сохранении объявленных решений.':'Выберите одно изменение. Все связи требуют проверки.')+(frame.blocked.length?' Расчёт приостановлен. Проверьте источники и сроки. '+frame.warnings.join(' '):'');
+ $('tabs').innerHTML=roots.map((x,j)=>'<button class="'+(j==i?'active':'')+'" onclick="change(date.value,'+j+')">'+x.name+' '+arrow(x.change)+'<br>'+phase[x.phase]+'</button>').join('');
+ $('chain').innerHTML=$('source').innerHTML=$('result').innerHTML='';
+ if(!roots.length){$('source').textContent='Нет доступной пары значений для расчёта.';return}
+ const r=roots[i],unit=r.unit=='%'?'п. п.':r.unit;
+ $('source').innerHTML='<section><div class="bar"><b>'+r.name+'</b><span class="tag">'+phase[r.phase]+' · '+(r.periods?r.periods[1]:dt(r.start))+'</span></div><strong>'+fmt(r.from_value)+' → '+fmt(r.to_value)+' '+r.unit+'</strong><p>Изменение '+(r.change>0?'+':'')+fmt(r.change)+' '+unit+'　<a target="_blank" rel="noopener" href="'+encodeURI(r.url).replaceAll('"','%22')+'">Документ от '+dt(r.issue)+' ↗</a></p>'+(r.phase=='scheduled'?'<small>Будущий срок. Изменение рассматривается отдельно от действующих условий.</small>':'')+'</section>';
+ if(r.rates){$('chain').innerHTML='<section><h2>С поправкой на длину месяца</h2><strong>'+fmt(r.rates[0])+' → '+fmt(r.rates[1])+'</strong><p>Проходов в сутки за '+r.periods.join(' и ')+'.</p><p>Рост или снижение трафика может отражать спрос, доступную мощность или оба фактора. Причинная цепочка остановлена.</p></section>';return}
+ render()
+}
+function toggle(k){if(disabled.has(k))disabled.delete(k);else disabled.add(k);render()}
+function render(){
+ let r=roots[selected],steps=r.steps,ids=[...new Set(steps.map(s=>s.edge))],active=steps.filter(s=>s.path.every(k=>!disabled.has(k))),targets=[...new Set(active.map(s=>s.target))];
+ $('chain').innerHTML='<h2>Условия переходов</h2><p>Снимите отметку, если условие не выполняется. По умолчанию все условия допущены.</p>'+ids.map(k=>{
+ let e=graph[k],a=active.filter(s=>s.edge==k),s=steps.find(s=>s.edge==k),parent=steps.filter(x=>x.edge==k).map(x=>x.path.at(-2)||'источник');
+ return '<article class="'+(a.length?'':'off')+'"><small>'+[...new Set(parent)].join(' / ')+' → '+k+'</small><div class="bar"><b>'+e.name+'</b><span class="'+(s.sign>0?'up':'down')+'">'+(a.length?arrow(s.sign):'Путь закрыт')+'</span></div><label><input type="checkbox" '+(disabled.has(k)?'':'checked')+' onchange="toggle(\''+k+'\')">'+e.condition+'</label><details><summary>Как проверить</summary><p>'+e.indicator+'</p><small>Что может прервать связь</small><p>'+e.counter+'</p></details></article>'}).join('');
+ $('result').innerHTML='<section><div class="bar"><b>Возможные последствия</b><button onclick="disabled.clear();render()">Сбросить</button></div><p><strong>'+targets.length+'</strong> показателей · путей '+active.length+'</p>'+targets.map(k=>{let a=active.filter(s=>s.target==k),dirs=new Set(a.map(s=>s.sign));return '<div class="line"><b>'+(dirs.size>1?'↕':arrow(a[0].sign))+' '+graph[a[0].edge].name+'</b><br><small>'+a.map(s=>s.path.join(' → ')).join('<br>')+'</small></div>'}).join('')+'<hr><small>Совпадающие пути не суммируются. Стрелка показывает направление изменения при выполнении условий.</small></section>';
+}
+date.onchange=()=>change(date.value);$('now').onclick=()=>change(today);$('storm').hidden=!days['2026-10-14']?.roots.some(r=>r.metric=='oil_shut_pct');$('storm').onclick=()=>change('2026-10-14',days['2026-10-14'].roots.findIndex(r=>r.metric=='oil_shut_pct'));change(today);
+</script></html>

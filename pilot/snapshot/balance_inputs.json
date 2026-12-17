@@ -1,0 +1,40 @@
+{
+  "3c960f93f7691f82ef4857d573a9eef6895fc5c8e792f04abdb80b4457ce781e": {
+    "WCESTUS1": {
+      "Weekly": 422481.0,
+      "4-Week": 422034.0
+    },
+    "WCRFPUS2": {
+      "Weekly": 14202.0,
+      "4-Week": 14143.0
+    },
+    "WCRIMUS2": {
+      "Weekly": 5500.0,
+      "4-Week": 5974.0
+    },
+    "WCREXUS2": {
+      "Weekly": 4284.0,
+      "4-Week": 3703.0
+    },
+    "WCSSCUS2": {
+      "Weekly": -566.0,
+      "4-Week": -473.0
+    },
+    "WCESCUS2": {
+      "Weekly": -296.0,
+      "4-Week": 167.0
+    },
+    "WCRAUUS2": {
+      "Weekly": 162.0,
+      "4-Week": -37.0
+    },
+    "WCRRIUS2": {
+      "Weekly": 17170.0,
+      "4-Week": 17341.0
+    },
+    "W_EPC0_TVP_NUS_MBBLD": {
+      "Weekly": 728.0,
+      "4-Week": 658.0
+    }
+  }
+}

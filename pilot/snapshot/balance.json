@@ -1,0 +1,161 @@
+{
+  "cards": [
+    {
+      "id": "WCESTUS1@2026-12-25",
+      "issued": "2026-12-17T11:36:01.481695+00:00",
+      "target": "2026-12-25",
+      "period": "2026-12-11",
+      "base": 422481.0,
+      "values": {
+        "hold": 422481.0,
+        "trend": 420407.0,
+        "mean": 422034.0,
+        "pilot": 421444.0,
+        "balance": 428039.0,
+        "net": 424819.0
+      },
+      "parts": {
+        "WCRFPUS2": 14202.0,
+        "WCRIMUS2": 5974.0,
+        "WCREXUS2": -3703.0,
+        "WCRRIUS2": -17170.0,
+        "W_EPC0_TVP_NUS_MBBLD": 658.0,
+        "WCRAUUS2": -37.0,
+        "WCSSCUS2": 473.0
+      },
+      "inputs": {
+        "WCESTUS1": {
+          "Weekly": 422481.0,
+          "4-Week": 422034.0
+        },
+        "WCRFPUS2": {
+          "Weekly": 14202.0,
+          "4-Week": 14143.0
+        },
+        "WCRIMUS2": {
+          "Weekly": 5500.0,
+          "4-Week": 5974.0
+        },
+        "WCREXUS2": {
+          "Weekly": 4284.0,
+          "4-Week": 3703.0
+        },
+        "WCSSCUS2": {
+          "Weekly": -566.0,
+          "4-Week": -473.0
+        },
+        "WCESCUS2": {
+          "Weekly": -296.0,
+          "4-Week": 167.0
+        },
+        "WCRAUUS2": {
+          "Weekly": 162.0,
+          "4-Week": -37.0
+        },
+        "WCRRIUS2": {
+          "Weekly": 17170.0,
+          "4-Week": 17341.0
+        },
+        "W_EPC0_TVP_NUS_MBBLD": {
+          "Weekly": 728.0,
+          "4-Week": 658.0
+        }
+      },
+      "source_hash": "3c960f93f7691f82ef4857d573a9eef6895fc5c8e792f04abdb80b4457ce781e",
+      "url": "https://ir.eia.gov/wpsr/psw01.2.csv",
+      "protocol": "85f068bd4afface6dfc4a8bbe3902302ff65692d70e9ef174b825ed31e1eec84",
+      "result": {
+        "status": "pending"
+      }
+    }
+  ],
+  "policy": {
+    "version": "4.4.14",
+    "first": "2026-12-25",
+    "last": "2027-12-17",
+    "decision": "2028-01-14",
+    "weeks": 52,
+    "horizon": 14,
+    "min_pairs": 47,
+    "min_block": 11,
+    "min_wins": 3,
+    "min_gain": 0.1,
+    "terms": {
+      "WCRFPUS2": [
+        "Добыча",
+        1,
+        "Weekly"
+      ],
+      "WCRIMUS2": [
+        "Импорт",
+        1,
+        "4-Week"
+      ],
+      "WCREXUS2": [
+        "Экспорт",
+        -1,
+        "4-Week"
+      ],
+      "WCRRIUS2": [
+        "Подача на НПЗ",
+        -1,
+        "Weekly"
+      ],
+      "W_EPC0_TVP_NUS_MBBLD": [
+        "Переводы в сырую нефть",
+        1,
+        "4-Week"
+      ],
+      "WCRAUUS2": [
+        "Статистическая поправка",
+        1,
+        "4-Week"
+      ],
+      "WCSSCUS2": [
+        "Изменение стратегического резерва",
+        -1,
+        "4-Week"
+      ]
+    },
+    "methods": {
+      "balance": "Нефтяной баланс",
+      "hold": "Последнее значение",
+      "trend": "Продолжение изменения",
+      "mean": "Средний уровень",
+      "pilot": "Правило пилота",
+      "net": "Среднее изменение запасов"
+    }
+  },
+  "metrics": {
+    "n": 0,
+    "mae": {},
+    "blocks": [
+      {
+        "n": 0,
+        "mae": {},
+        "win": false
+      },
+      {
+        "n": 0,
+        "mae": {},
+        "win": false
+      },
+      {
+        "n": 0,
+        "mae": {},
+        "win": false
+      },
+      {
+        "n": 0,
+        "mae": {},
+        "win": false
+      }
+    ],
+    "best": null,
+    "gain": null,
+    "status": "collecting"
+  },
+  "time": "2026-12-17T11:36:50.031896+00:00",
+  "health": "Выпуск 2026-12-16",
+  "head": "650bb270c5e500ecfcd939a11b4e8fe266468613ee9d82d86d379f80f6fb684e"
+}

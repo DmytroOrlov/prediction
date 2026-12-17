@@ -1,0 +1,174 @@
+{
+  "traffic": [
+    {
+      "month": "2023-12",
+      "total": 748,
+      "neo": 208,
+      "issue": "2024-01-10",
+      "url": "https://pancanal.com/wp-content/uploads/2024/01/ADV02-2024-Monthly-Canal-Operations-Summary-%E2%80%93-December-2023.pdf",
+      "pilot": 22.0
+    },
+    {
+      "month": "2024-01",
+      "total": 702,
+      "neo": 189,
+      "issue": "2024-02-09",
+      "url": "https://pancanal.com/wp-content/uploads/2024/01/ADV04-2024-Monthly-Canal-Operations-Summary-%E2%80%93-January-2024.pdf",
+      "pilot": 22.06451612903226
+    },
+    {
+      "month": "2024-02",
+      "total": 662,
+      "neo": 201,
+      "issue": "2024-03-08",
+      "url": "https://pancanal.com/wp-content/uploads/2024/01/ADV07-2024-MONTHLY-FEB.pdf.pdf",
+      "pilot": 24.0
+    },
+    {
+      "month": "2024-03",
+      "total": 747,
+      "neo": 218,
+      "issue": "2024-04-10",
+      "url": "https://pancanal.com/wp-content/uploads/2024/01/ADV11-2024-Monthly-Canal-Operations-Summary-March-2024.pdf",
+      "pilot": 24.0
+    },
+    {
+      "month": "2024-04",
+      "total": 789,
+      "neo": 222,
+      "issue": "2024-05-10",
+      "url": "https://pancanal.com/wp-content/uploads/2024/01/ADV14-2024-Monthly-Canal-Operations-Summary-%E2%80%93-April-2024.pdf",
+      "pilot": 27.0
+    },
+    {
+      "month": "2024-05",
+      "total": 805,
+      "neo": 234,
+      "issue": "2024-06-10",
+      "url": "https://pancanal.com/wp-content/uploads/2024/01/ADV-18-2024-Monthly-Canal-Operations-Summary-May-2024.pdf",
+      "pilot": 28.193548387096776
+    },
+    {
+      "month": "2024-06",
+      "total": 871,
+      "neo": 245,
+      "issue": "2024-07-10",
+      "url": "https://pancanal.com/wp-content/uploads/2024/01/ADV21-2024-Monthly-Canal-Operations-Summary-June-2024.pdf",
+      "pilot": null
+    },
+    {
+      "month": "2024-07",
+      "total": 918,
+      "neo": 257,
+      "issue": "2024-08-09",
+      "url": "https://pancanal.com/wp-content/uploads/2024/08/ADV27-2024-Monthly-Canal-Operations-Summary-July-2024.pdf",
+      "pilot": null
+    },
+    {
+      "month": "2024-08",
+      "total": 957,
+      "neo": 280,
+      "issue": "2024-09-11",
+      "url": "https://pancanal.com/wp-content/uploads/2024/09/ADV33-2024-Monthly-Canal-Operations-Summary-August-2024.pdf",
+      "pilot": null
+    },
+    {
+      "month": "2024-09",
+      "total": 958,
+      "neo": 271,
+      "issue": "2024-10-10",
+      "url": "https://pancanal.com/wp-content/uploads/2024/10/ADV38-2024-Monthly-Canal-Operations-Summary-September-2024.pdf",
+      "pilot": null
+    },
+    {
+      "month": "2024-10",
+      "total": 975,
+      "neo": 278,
+      "issue": "2024-11-14",
+      "url": "https://pancanal.com/wp-content/uploads/2024/11/ADV41-2024-Monthly-Canal-Operations-Summary-October-2024.pdf",
+      "pilot": null
+    }
+  ],
+  "slots": [
+    {
+      "issue": "2024-04-15",
+      "start": "2024-07-01",
+      "end": "2024-07-10",
+      "count": 32,
+      "url": "https://pancanal.com/wp-content/uploads/2024/01/ADV12-2024-Increase-in-the-Number-of-Booking-Slots-and-Increase-in-the-Maximum-allowable-draft.pdf"
+    },
+    {
+      "issue": "2024-06-10",
+      "start": "2024-07-11",
+      "end": "2024-07-21",
+      "count": 33,
+      "url": "https://pancanal.com/wp-content/uploads/2024/01/ADV-19-2024-Increase-in-the-Number-of-Neopanamax-and-Panamax-Booking-Slots-Draft-Adjustment-and-Other-Information-Regarding-the-Transit-Reservation-System.pdf"
+    },
+    {
+      "issue": "2024-06-10",
+      "start": "2024-07-22",
+      "end": "2024-10-31",
+      "count": 34,
+      "url": "https://pancanal.com/wp-content/uploads/2024/01/ADV-19-2024-Increase-in-the-Number-of-Neopanamax-and-Panamax-Booking-Slots-Draft-Adjustment-and-Other-Information-Regarding-the-Transit-Reservation-System.pdf"
+    },
+    {
+      "issue": "2024-06-26",
+      "start": "2024-08-05",
+      "end": "2024-10-31",
+      "count": 35,
+      "url": "https://pancanal.com/wp-content/uploads/2024/01/ADV-20-2024-Increase-in-the-Number-of-Neopanamax-Booking-Slots-Transit-Draft-Increase-and-the-Transit-Reservation-System.pdf"
+    },
+    {
+      "issue": "2024-07-11",
+      "start": "2024-08-03",
+      "end": "2024-08-04",
+      "count": 25,
+      "url": "https://pancanal.com/wp-content/uploads/2024/01/ADV22-2024-Scheduled-Maintenance-at-Miraflores-Locks-and-The-Transit-Reservation-System.pdf"
+    },
+    {
+      "issue": "2024-08-15",
+      "start": "2024-09-01",
+      "end": "2024-10-31",
+      "count": 36,
+      "url": "https://pancanal.com/wp-content/uploads/2024/08/ADV28-2024-Increase-in-the-Maximum-Allowable-Draft-in-the-Neopanamax-Locks-and-Modifications-to-the-Transit-Reservation-Booking-System.pdf"
+    }
+  ],
+  "oil": [
+    {
+      "storm": "Ida",
+      "date": "2021-08-29",
+      "percent": 95.65,
+      "url": "https://www.bsee.gov/newsroom/latest-news/statements-and-releases/press-releases/bsee-monitors-gulf-of-mexico-oil-and-49"
+    },
+    {
+      "storm": "Ida",
+      "date": "2021-08-30",
+      "percent": 94.6,
+      "url": "https://www.bsee.gov/newsroom/latest-news/statements-and-releases/press-releases/bsee-monitors-gulf-of-mexico-oil-and-50"
+    },
+    {
+      "storm": "Francine",
+      "date": "2024-09-11",
+      "percent": 38.56,
+      "url": "https://www.bsee.gov/newsroom/latest-news/statements-and-releases/press-releases/bsee-monitors-gulf-of-mexico-oil-and-73"
+    },
+    {
+      "storm": "Francine",
+      "date": "2024-09-12",
+      "percent": 41.74,
+      "url": "https://www.bsee.gov/newsroom/latest-news/statements-and-releases/press-releases/bsee-monitors-gulf-of-mexico-oil-and-74"
+    },
+    {
+      "storm": "Helene",
+      "date": "2024-09-26",
+      "percent": 25.25,
+      "url": "https://www.bsee.gov/newsroom/latest-news/statements-and-releases/press-releases/bsee-monitors-gulf-of-mexico-oil-and-82"
+    },
+    {
+      "storm": "Helene",
+      "date": "2024-09-27",
+      "percent": 24.39,
+      "url": "https://www.bsee.gov/newsroom/latest-news/statements-and-releases/press-releases/bsee-monitors-gulf-of-mexico-oil-and-83"
+    }
+  ]
+}

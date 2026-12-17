@@ -1,0 +1,25 @@
+test_ambiguous_outcome_blocks (__main__.TestHistoricalReplay.test_ambiguous_outcome_blocks) ... ok
+test_before_and_after_publication_proxy (__main__.TestHistoricalReplay.test_before_and_after_publication_proxy) ... ok
+test_conflicting_policy (__main__.TestHistoricalReplay.test_conflicting_policy) ... ok
+test_cutoff_baseline_lag (__main__.TestHistoricalReplay.test_cutoff_baseline_lag) ... ok
+test_february_leap_year (__main__.TestHistoricalReplay.test_february_leap_year) ... ok
+test_future_observation_changes_do_not_leak (__main__.TestHistoricalReplay.test_future_observation_changes_do_not_leak) ... ok
+test_future_policy_changes_do_not_leak (__main__.TestHistoricalReplay.test_future_policy_changes_do_not_leak) ... ok
+test_late_forecast_cutoff (__main__.TestHistoricalReplay.test_late_forecast_cutoff) ... ok
+test_later_revision_not_visible_march (__main__.TestHistoricalReplay.test_later_revision_not_visible_march) ... ok
+test_may_maintenance (__main__.TestHistoricalReplay.test_may_maintenance) ... ok
+test_missing_baseline_blocks (__main__.TestHistoricalReplay.test_missing_baseline_blocks) ... ok
+test_missing_policy_is_not_zero (__main__.TestHistoricalReplay.test_missing_policy_is_not_zero) ... ok
+test_no_downstream_inference (__main__.TestHistoricalReplay.test_no_downstream_inference) ... ok
+test_policy_revision (__main__.TestHistoricalReplay.test_policy_revision) ... ok
+test_score_wrong_scope (__main__.TestHistoricalReplay.test_score_wrong_scope) ... ok
+test_score_wrong_unit (__main__.TestHistoricalReplay.test_score_wrong_unit) ... ok
+test_scoring_does_not_change_frozen_run (__main__.TestHistoricalReplay.test_scoring_does_not_change_frozen_run) ... ok
+test_six_months (__main__.TestHistoricalReplay.test_six_months) ... ok
+test_tamper (__main__.TestHistoricalReplay.test_tamper) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.147s
+
+OK
+PASS embedded data/JS, 6 rows, month and date controls, outcome visibility, May schedule. Simulated DOM, not browser visual test.

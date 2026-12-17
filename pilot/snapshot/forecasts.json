@@ -1,0 +1,91 @@
+{
+  "as_of": "2026-12-17T10:38:02.684448+00:00",
+  "paused": false,
+  "cards": [
+    {
+      "id": "ACP-2027-01-waters",
+      "version": "4.4.11",
+      "metric": "waters",
+      "issued": "2026-12-17T10:37:15.438924+00:00",
+      "target": "2027-01",
+      "start": "2027-01-01",
+      "end": "2027-02-01",
+      "deadline": "2027-04-02",
+      "base": {
+        "period": "2026-10",
+        "traffic": 33.193548387096776,
+        "waters": 20.24,
+        "count": 1029,
+        "days": 31,
+        "url": "https://pancanal.com/wp-content/uploads/2026/04/ADV-41-2026-Monthly-Canal-Operations-Summary-November-2026.pdf",
+        "issue": "2026-11-09",
+        "doc": "ACP:2026:041",
+        "hash": "5e8f3192a303aff6b26b8d91ce95e79e529ae57c7789e80745e3fc4e14e46114",
+        "received": "2026-12-17T07:37:02.777429+00:00"
+      },
+      "point": null,
+      "sign": 1,
+      "driver": "draft_m",
+      "level": 14.94,
+      "driver_start": "2026-12-27",
+      "source": "https://pancanal.com/wp-content/uploads/2026/12/ADV-44-26-Adjustment-to-the-Maximum-Allowable-Draft-in-the-Neopanamax-Locks.pdf",
+      "document": "ACP:2026:044",
+      "path": "P1 → P2 → P3 → P5 → Canal Waters Time",
+      "rule": "strict_direction_v1",
+      "cancel": "driver_replaced_before_start",
+      "previous_level": 15.24,
+      "result": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "ACP-2027-01-traffic",
+      "version": "4.4.11",
+      "metric": "traffic",
+      "issued": "2026-12-17T10:37:15.438924+00:00",
+      "target": "2027-01",
+      "start": "2027-01-01",
+      "end": "2027-02-01",
+      "deadline": "2027-04-02",
+      "base": {
+        "period": "2026-10",
+        "traffic": 33.193548387096776,
+        "waters": 20.24,
+        "count": 1029,
+        "days": 31,
+        "url": "https://pancanal.com/wp-content/uploads/2026/04/ADV-41-2026-Monthly-Canal-Operations-Summary-November-2026.pdf",
+        "issue": "2026-11-09",
+        "doc": "ACP:2026:041",
+        "hash": "5e8f3192a303aff6b26b8d91ce95e79e529ae57c7789e80745e3fc4e14e46114",
+        "received": "2026-12-17T07:37:02.777429+00:00"
+      },
+      "point": 34,
+      "sign": 1,
+      "driver": "slots_day",
+      "level": 34,
+      "driver_start": "2026-11-12",
+      "source": "https://pancanal.com/wp-content/uploads/2026/11/ADV-42-2026-Increase-in-the-Number-of-Booking-Slots-at-the-Panamax-Locks-and-in-the-Maximum-Allowable-Draft-at-the-Neopanamax-Locks-.pdf",
+      "document": "ACP:2026:042",
+      "path": "slots_day → traffic",
+      "rule": "strict_direction_v1",
+      "cancel": "driver_replaced_before_start",
+      "previous_level": 33,
+      "result": {
+        "status": "pending"
+      }
+    }
+  ],
+  "scores": {
+    "traffic": {
+      "scored": 0,
+      "hits": 0,
+      "accuracy": null
+    },
+    "waters": {
+      "scored": 0,
+      "hits": 0,
+      "accuracy": null
+    }
+  },
+  "hash": "8e2af4647e593b5029907ab87fb65da322e3e3e10137970a165e8f25f8e22591"
+}

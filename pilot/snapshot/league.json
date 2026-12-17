@@ -1,0 +1,648 @@
+{
+  "time": "2026-12-17T11:27:51.295439+00:00",
+  "cards": [
+    {
+      "id": "WCESTUS1@2026-12-25",
+      "key": "WCESTUS1",
+      "src": "stocks",
+      "name": "Нефть без стратегического резерва",
+      "unit": "тыс. барр.",
+      "issued": "2026-12-17T11:26:57.206376+00:00",
+      "original": "2026-12-17T11:21:02.136884+00:00",
+      "start": "2026-12-19",
+      "target": "2026-12-25",
+      "base": 422481.0,
+      "period": "2026-12-11",
+      "values": {
+        "hold": 422481.0,
+        "trend": 420407.0,
+        "mean": 422034.0,
+        "pilot": 421444.0
+      },
+      "window": 4,
+      "delta": -2074.0,
+      "url": "https://ir.eia.gov/wpsr/psw01.2.csv",
+      "sign": -1,
+      "source_hash": "3c960f93f7691f82ef4857d573a9eef6895fc5c8e792f04abdb80b4457ce781e",
+      "result": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "WGTSTUS1@2026-12-25",
+      "key": "WGTSTUS1",
+      "src": "stocks",
+      "name": "Бензин",
+      "unit": "тыс. барр.",
+      "issued": "2026-12-17T11:26:57.206376+00:00",
+      "original": "2026-12-17T11:21:02.136884+00:00",
+      "start": "2026-12-19",
+      "target": "2026-12-25",
+      "base": 226344.0,
+      "period": "2026-12-11",
+      "values": {
+        "hold": 226344.0,
+        "trend": 229453.0,
+        "mean": 221520.0,
+        "pilot": 227898.5
+      },
+      "window": 4,
+      "delta": 3109.0,
+      "url": "https://ir.eia.gov/wpsr/psw01.2.csv",
+      "sign": 1,
+      "source_hash": "3c960f93f7691f82ef4857d573a9eef6895fc5c8e792f04abdb80b4457ce781e",
+      "result": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "W_EPOOXE_SAE_NUS_MBBL@2026-12-25",
+      "key": "W_EPOOXE_SAE_NUS_MBBL",
+      "src": "stocks",
+      "name": "Топливный этанол",
+      "unit": "тыс. барр.",
+      "issued": "2026-12-17T11:26:57.206376+00:00",
+      "original": "2026-12-17T11:21:02.136884+00:00",
+      "start": "2026-12-19",
+      "target": "2026-12-25",
+      "base": 24121.0,
+      "period": "2026-12-11",
+      "values": {
+        "hold": 24121.0,
+        "trend": 24250.0,
+        "mean": 24606.0,
+        "pilot": 24185.5
+      },
+      "window": 4,
+      "delta": 129.0,
+      "url": "https://ir.eia.gov/wpsr/psw01.2.csv",
+      "sign": 1,
+      "source_hash": "3c960f93f7691f82ef4857d573a9eef6895fc5c8e792f04abdb80b4457ce781e",
+      "result": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "WKJSTUS1@2026-12-25",
+      "key": "WKJSTUS1",
+      "src": "stocks",
+      "name": "Авиакеросин",
+      "unit": "тыс. барр.",
+      "issued": "2026-12-17T11:26:57.206376+00:00",
+      "original": "2026-12-17T11:21:02.136884+00:00",
+      "start": "2026-12-19",
+      "target": "2026-12-25",
+      "base": 44258.0,
+      "period": "2026-12-11",
+      "values": {
+        "hold": 44258.0,
+        "trend": 44896.0,
+        "mean": 44128.0,
+        "pilot": 44577.0
+      },
+      "window": 4,
+      "delta": 638.0,
+      "url": "https://ir.eia.gov/wpsr/psw01.2.csv",
+      "sign": 1,
+      "source_hash": "3c960f93f7691f82ef4857d573a9eef6895fc5c8e792f04abdb80b4457ce781e",
+      "result": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "WDISTUS1@2026-12-25",
+      "key": "WDISTUS1",
+      "src": "stocks",
+      "name": "Дистилляты",
+      "unit": "тыс. барр.",
+      "issued": "2026-12-17T11:26:57.206376+00:00",
+      "original": "2026-12-17T11:21:02.136884+00:00",
+      "start": "2026-12-19",
+      "target": "2026-12-25",
+      "base": 113340.0,
+      "period": "2026-12-11",
+      "values": {
+        "hold": 113340.0,
+        "trend": 113977.0,
+        "mean": 109617.0,
+        "pilot": 113658.5
+      },
+      "window": 4,
+      "delta": 637.0,
+      "url": "https://ir.eia.gov/wpsr/psw01.2.csv",
+      "sign": 1,
+      "source_hash": "3c960f93f7691f82ef4857d573a9eef6895fc5c8e792f04abdb80b4457ce781e",
+      "result": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "WRESTUS1@2026-12-25",
+      "key": "WRESTUS1",
+      "src": "stocks",
+      "name": "Остаточное топливо",
+      "unit": "тыс. барр.",
+      "issued": "2026-12-17T11:26:57.206376+00:00",
+      "original": "2026-12-17T11:21:02.136884+00:00",
+      "start": "2026-12-19",
+      "target": "2026-12-25",
+      "base": 22117.0,
+      "period": "2026-12-11",
+      "values": {
+        "hold": 22117.0,
+        "trend": 22371.0,
+        "mean": 21953.0,
+        "pilot": 22244.0
+      },
+      "window": 4,
+      "delta": 254.0,
+      "url": "https://ir.eia.gov/wpsr/psw01.2.csv",
+      "sign": 1,
+      "source_hash": "3c960f93f7691f82ef4857d573a9eef6895fc5c8e792f04abdb80b4457ce781e",
+      "result": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "WCRFPUS2@2026-12-25",
+      "key": "WCRFPUS2",
+      "src": "flow",
+      "name": "Добыча нефти",
+      "unit": "тыс. барр./сут",
+      "issued": "2026-12-17T11:26:57.206376+00:00",
+      "original": "2026-12-17T11:21:02.136884+00:00",
+      "start": "2026-12-19",
+      "target": "2026-12-25",
+      "base": 14202.0,
+      "period": "2026-12-11",
+      "values": {
+        "hold": 14202.0,
+        "trend": 14189.0,
+        "mean": 14143.0,
+        "pilot": 14172.5
+      },
+      "window": 4,
+      "delta": -13.0,
+      "url": "https://ir.eia.gov/wpsr/psw02.2.csv",
+      "sign": -1,
+      "source_hash": "dd4dcc05132b29d8ac08114418d0cdf04d0ba33f8aca57923a864bac1d5df286",
+      "result": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "WCRRIUS2@2026-12-25",
+      "key": "WCRRIUS2",
+      "src": "flow",
+      "name": "Подача нефти на НПЗ",
+      "unit": "тыс. барр./сут",
+      "issued": "2026-12-17T11:26:57.206376+00:00",
+      "original": "2026-12-17T11:21:02.136884+00:00",
+      "start": "2026-12-19",
+      "target": "2026-12-25",
+      "base": 17170.0,
+      "period": "2026-12-11",
+      "values": {
+        "hold": 17170.0,
+        "trend": 16898.0,
+        "mean": 17341.0,
+        "pilot": 17255.5
+      },
+      "window": 4,
+      "delta": -272.0,
+      "url": "https://ir.eia.gov/wpsr/psw02.2.csv",
+      "sign": 1,
+      "source_hash": "dd4dcc05132b29d8ac08114418d0cdf04d0ba33f8aca57923a864bac1d5df286",
+      "result": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "WCRIMUS2@2026-12-25",
+      "key": "WCRIMUS2",
+      "src": "flow",
+      "name": "Импорт нефти",
+      "unit": "тыс. барр./сут",
+      "issued": "2026-12-17T11:26:57.206376+00:00",
+      "original": "2026-12-17T11:21:02.136884+00:00",
+      "start": "2026-12-19",
+      "target": "2026-12-25",
+      "base": 5500.0,
+      "period": "2026-12-11",
+      "values": {
+        "hold": 5500.0,
+        "trend": 4556.0,
+        "mean": 5974.0,
+        "pilot": 5737.0
+      },
+      "window": 4,
+      "delta": -944.0,
+      "url": "https://ir.eia.gov/wpsr/psw02.2.csv",
+      "sign": 1,
+      "source_hash": "dd4dcc05132b29d8ac08114418d0cdf04d0ba33f8aca57923a864bac1d5df286",
+      "result": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "WCREXUS2@2026-12-25",
+      "key": "WCREXUS2",
+      "src": "flow",
+      "name": "Экспорт нефти",
+      "unit": "тыс. барр./сут",
+      "issued": "2026-12-17T11:26:57.206376+00:00",
+      "original": "2026-12-17T11:21:02.136884+00:00",
+      "start": "2026-12-19",
+      "target": "2026-12-25",
+      "base": 4284.0,
+      "period": "2026-12-11",
+      "values": {
+        "hold": 4284.0,
+        "trend": 5030.0,
+        "mean": 3703.0,
+        "pilot": 3993.5
+      },
+      "window": 4,
+      "delta": 746.0,
+      "url": "https://ir.eia.gov/wpsr/psw02.2.csv",
+      "sign": -1,
+      "source_hash": "dd4dcc05132b29d8ac08114418d0cdf04d0ba33f8aca57923a864bac1d5df286",
+      "result": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "WRPUPUS2@2026-12-25",
+      "key": "WRPUPUS2",
+      "src": "flow",
+      "name": "Поставки нефтепродуктов всего",
+      "unit": "тыс. барр./сут",
+      "issued": "2026-12-17T11:26:57.206376+00:00",
+      "original": "2026-12-17T11:21:02.136884+00:00",
+      "start": "2026-12-19",
+      "target": "2026-12-25",
+      "base": 19910.0,
+      "period": "2026-12-11",
+      "values": {
+        "hold": 19910.0,
+        "trend": 19968.0,
+        "mean": 20594.0,
+        "pilot": 20252.0
+      },
+      "window": 4,
+      "delta": 58.0,
+      "url": "https://ir.eia.gov/wpsr/psw02.2.csv",
+      "sign": 1,
+      "source_hash": "dd4dcc05132b29d8ac08114418d0cdf04d0ba33f8aca57923a864bac1d5df286",
+      "result": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "WGFUPUS2@2026-12-25",
+      "key": "WGFUPUS2",
+      "src": "flow",
+      "name": "Поставки бензина",
+      "unit": "тыс. барр./сут",
+      "issued": "2026-12-17T11:26:57.206376+00:00",
+      "original": "2026-12-17T11:21:02.136884+00:00",
+      "start": "2026-12-19",
+      "target": "2026-12-25",
+      "base": 8457.0,
+      "period": "2026-12-11",
+      "values": {
+        "hold": 8457.0,
+        "trend": 8355.0,
+        "mean": 8596.0,
+        "pilot": 8526.5
+      },
+      "window": 4,
+      "delta": -102.0,
+      "url": "https://ir.eia.gov/wpsr/psw02.2.csv",
+      "sign": 1,
+      "source_hash": "dd4dcc05132b29d8ac08114418d0cdf04d0ba33f8aca57923a864bac1d5df286",
+      "result": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "WKJUPUS2@2026-12-25",
+      "key": "WKJUPUS2",
+      "src": "flow",
+      "name": "Поставки авиакеросина",
+      "unit": "тыс. барр./сут",
+      "issued": "2026-12-17T11:26:57.206376+00:00",
+      "original": "2026-12-17T11:21:02.136884+00:00",
+      "start": "2026-12-19",
+      "target": "2026-12-25",
+      "base": 1575.0,
+      "period": "2026-12-11",
+      "values": {
+        "hold": 1575.0,
+        "trend": 1157.0,
+        "mean": 1695.0,
+        "pilot": 1635.0
+      },
+      "window": 4,
+      "delta": -418.0,
+      "url": "https://ir.eia.gov/wpsr/psw02.2.csv",
+      "sign": 1,
+      "source_hash": "dd4dcc05132b29d8ac08114418d0cdf04d0ba33f8aca57923a864bac1d5df286",
+      "result": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "WDIUPUS2@2026-12-25",
+      "key": "WDIUPUS2",
+      "src": "flow",
+      "name": "Поставки дистиллятов",
+      "unit": "тыс. барр./сут",
+      "issued": "2026-12-17T11:26:57.206376+00:00",
+      "original": "2026-12-17T11:21:02.136884+00:00",
+      "start": "2026-12-19",
+      "target": "2026-12-25",
+      "base": 3809.0,
+      "period": "2026-12-11",
+      "values": {
+        "hold": 3809.0,
+        "trend": 4466.0,
+        "mean": 3757.0,
+        "pilot": 3783.0
+      },
+      "window": 4,
+      "delta": 657.0,
+      "url": "https://ir.eia.gov/wpsr/psw02.2.csv",
+      "sign": -1,
+      "source_hash": "dd4dcc05132b29d8ac08114418d0cdf04d0ba33f8aca57923a864bac1d5df286",
+      "result": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "png.nw2_epg0_swo_r48_bcf.w@2026-12-25",
+      "key": "png.nw2_epg0_swo_r48_bcf.w",
+      "src": "gas",
+      "name": "48 смежных штатов",
+      "unit": "млрд куб. футов",
+      "issued": "2026-12-17T11:26:57.206376+00:00",
+      "original": "2026-12-17T11:21:02.136884+00:00",
+      "start": "2026-12-19",
+      "target": "2026-12-25",
+      "base": 3811.0,
+      "period": "2026-12-04",
+      "values": {
+        "hold": 3811.0,
+        "trend": 3788.0,
+        "mean": 3822.5,
+        "pilot": 3799.5
+      },
+      "window": 2,
+      "delta": -23.0,
+      "url": "https://ir.eia.gov/ngs/wngsr.json",
+      "sign": -1,
+      "source_hash": "e672fee62423bf1d5192f226d84f00b5ec94be6015a606d09e12563d714c5973",
+      "result": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "png.nw2_epg0_swo_r31_bcf.w@2026-12-25",
+      "key": "png.nw2_epg0_swo_r31_bcf.w",
+      "src": "gas",
+      "name": "Восток",
+      "unit": "млрд куб. футов",
+      "issued": "2026-12-17T11:26:57.206376+00:00",
+      "original": "2026-12-17T11:21:02.136884+00:00",
+      "start": "2026-12-19",
+      "target": "2026-12-25",
+      "base": 904.0,
+      "period": "2026-12-04",
+      "values": {
+        "hold": 904.0,
+        "trend": 893.0,
+        "mean": 909.5,
+        "pilot": 898.5
+      },
+      "window": 2,
+      "delta": -11.0,
+      "url": "https://ir.eia.gov/ngs/wngsr.json",
+      "sign": -1,
+      "source_hash": "e672fee62423bf1d5192f226d84f00b5ec94be6015a606d09e12563d714c5973",
+      "result": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "png.nw2_epg0_swo_r32_bcf.w@2026-12-25",
+      "key": "png.nw2_epg0_swo_r32_bcf.w",
+      "src": "gas",
+      "name": "Средний Запад",
+      "unit": "млрд куб. футов",
+      "issued": "2026-12-17T11:26:57.206376+00:00",
+      "original": "2026-12-17T11:21:02.136884+00:00",
+      "start": "2026-12-19",
+      "target": "2026-12-25",
+      "base": 1085.0,
+      "period": "2026-12-04",
+      "values": {
+        "hold": 1085.0,
+        "trend": 1066.0,
+        "mean": 1094.5,
+        "pilot": 1075.5
+      },
+      "window": 2,
+      "delta": -19.0,
+      "url": "https://ir.eia.gov/ngs/wngsr.json",
+      "sign": -1,
+      "source_hash": "e672fee62423bf1d5192f226d84f00b5ec94be6015a606d09e12563d714c5973",
+      "result": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "png.nw2_epg0_swo_r34_bcf.w@2026-12-25",
+      "key": "png.nw2_epg0_swo_r34_bcf.w",
+      "src": "gas",
+      "name": "Горный регион",
+      "unit": "млрд куб. футов",
+      "issued": "2026-12-17T11:26:57.206376+00:00",
+      "original": "2026-12-17T11:21:02.136884+00:00",
+      "start": "2026-12-19",
+      "target": "2026-12-25",
+      "base": 256.0,
+      "period": "2026-12-04",
+      "values": {
+        "hold": 256.0,
+        "trend": 253.0,
+        "mean": 257.5,
+        "pilot": 254.5
+      },
+      "window": 2,
+      "delta": -3.0,
+      "url": "https://ir.eia.gov/ngs/wngsr.json",
+      "sign": -1,
+      "source_hash": "e672fee62423bf1d5192f226d84f00b5ec94be6015a606d09e12563d714c5973",
+      "result": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "png.nw2_epg0_swo_r35_bcf.w@2026-12-25",
+      "key": "png.nw2_epg0_swo_r35_bcf.w",
+      "src": "gas",
+      "name": "Тихоокеанский регион",
+      "unit": "млрд куб. футов",
+      "issued": "2026-12-17T11:26:57.206376+00:00",
+      "original": "2026-12-17T11:21:02.136884+00:00",
+      "start": "2026-12-19",
+      "target": "2026-12-25",
+      "base": 297.0,
+      "period": "2026-12-04",
+      "values": {
+        "hold": 297.0,
+        "trend": 295.0,
+        "mean": 298.0,
+        "pilot": 296.0
+      },
+      "window": 2,
+      "delta": -2.0,
+      "url": "https://ir.eia.gov/ngs/wngsr.json",
+      "sign": -1,
+      "source_hash": "e672fee62423bf1d5192f226d84f00b5ec94be6015a606d09e12563d714c5973",
+      "result": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "png.nw2_epg0_swo_r33_bcf.w@2026-12-25",
+      "key": "png.nw2_epg0_swo_r33_bcf.w",
+      "src": "gas",
+      "name": "Южный центр",
+      "unit": "млрд куб. футов",
+      "issued": "2026-12-17T11:26:57.206376+00:00",
+      "original": "2026-12-17T11:21:02.136884+00:00",
+      "start": "2026-12-19",
+      "target": "2026-12-25",
+      "base": 1269.0,
+      "period": "2026-12-04",
+      "values": {
+        "hold": 1269.0,
+        "trend": 1281.0,
+        "mean": 1263.0,
+        "pilot": 1275.0
+      },
+      "window": 2,
+      "delta": 12.0,
+      "url": "https://ir.eia.gov/ngs/wngsr.json",
+      "sign": 1,
+      "source_hash": "e672fee62423bf1d5192f226d84f00b5ec94be6015a606d09e12563d714c5973",
+      "result": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "ACP-2027-01-waters",
+      "key": "waters",
+      "src": "pan",
+      "name": "Время в водах канала",
+      "unit": "ч",
+      "issued": "2026-12-17T11:26:57.206376+00:00",
+      "original": "2026-12-17T10:37:15.438924+00:00",
+      "start": "2027-01-01",
+      "target": "2027-01",
+      "base": 20.24,
+      "period": "2026-10",
+      "values": {
+        "hold": 20.24,
+        "trend": 2.509999999999998,
+        "mean": 31.036666666666665,
+        "season": 20.3
+      },
+      "window": 3,
+      "delta": -17.73,
+      "url": "https://pancanal.com/wp-content/uploads/2026/12/ADV-44-26-Adjustment-to-the-Maximum-Allowable-Draft-in-the-Neopanamax-Locks.pdf",
+      "sign": 1,
+      "source_hash": "5e8f3192a303aff6b26b8d91ce95e79e529ae57c7789e80745e3fc4e14e46114",
+      "result": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "ACP-2027-01-traffic",
+      "key": "traffic",
+      "src": "pan",
+      "name": "Океанские транзиты",
+      "unit": "проходов/сут",
+      "issued": "2026-12-17T11:26:57.206376+00:00",
+      "original": "2026-12-17T10:37:15.438924+00:00",
+      "start": "2027-01-01",
+      "target": "2027-01",
+      "base": 33.193548387096776,
+      "period": "2026-10",
+      "values": {
+        "hold": 33.193548387096776,
+        "trend": 33.75376344086022,
+        "mean": 33.00681003584229,
+        "pilot": 34,
+        "season": 33.83870967741935
+      },
+      "window": 3,
+      "delta": 0.5602150537634429,
+      "url": "https://pancanal.com/wp-content/uploads/2026/11/ADV-42-2026-Increase-in-the-Number-of-Booking-Slots-at-the-Panamax-Locks-and-in-the-Maximum-Allowable-Draft-at-the-Neopanamax-Locks-.pdf",
+      "sign": 1,
+      "source_hash": "5e8f3192a303aff6b26b8d91ce95e79e529ae57c7789e80745e3fc4e14e46114",
+      "result": {
+        "status": "pending"
+      }
+    }
+  ],
+  "board": {},
+  "demo": {
+    "traffic": {
+      "name": "Транзиты",
+      "unit": "проходов/сут",
+      "n": 6,
+      "total": 6,
+      "mae": {
+        "hold": 2.67863543266769,
+        "mean": 2.906464413722477,
+        "trend": 3.8333973374295938
+      },
+      "best": [
+        "hold"
+      ],
+      "leader": null
+    },
+    "waters": {
+      "name": "Время в канале",
+      "unit": "ч",
+      "n": 6,
+      "total": 6,
+      "mae": {
+        "hold": 7.411666666666666,
+        "mean": 6.296666666666666,
+        "trend": 10.738333333333332
+      },
+      "best": [
+        "mean"
+      ],
+      "leader": null
+    }
+  },
+  "head": "2d64b7231fc48d1232815413f7936f9ad061e5ce017fd2984e038b668eaa4a28",
+  "models": {
+    "hold": "Последнее значение",
+    "trend": "Продолжение изменения",
+    "mean": "Возврат к среднему",
+    "pilot": "Правило пилота",
+    "season": "Год назад"
+  },
+  "health": {
+    "stocks": "Выпуск 2026-12-16",
+    "flow": "Выпуск 2026-12-16",
+    "gas": "Выпуск 2026-12-10"
+  },
+  "panama": "2026-12-17T10:38:02.684448+00:00",
+  "paused": false
+}
