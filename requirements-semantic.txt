@@ -1,0 +1,5 @@
+# Install PyTorch CPU separately from https://download.pytorch.org/whl/cpu.
+# Tested with Python 3.11 and torch 2.6.0+cpu.
+numpy==2.2.6
+transformers==4.51.3
+tokenizers==0.21.4
