@@ -236,7 +236,13 @@ class GraphRepository:
                 repeated = target in ns
                 reached.add(target)
                 info = self.edge_details(link)
-                dep = (info["registry"] or {}).get("Conditional_upstream_Link_ID")
+                # Check every prefix, not just the final edge. A dependency must
+                # already occur before the dependent edge, not later in the path.
+                unmet = []
+                for i, key in enumerate(new_links):
+                    dep = self._layers["registry"].get(key, {}).get("Conditional_upstream_Link_ID")
+                    if dep and dep not in new_links[:i]:
+                        unmet.append({"link_id": key, "required_link_id": dep})
                 path = {"event_ids": list(new_nodes), "link_ids": list(new_links),
                         "depth": len(new_links), "target_direction": info["target_direction"],
                         "target_node_direction": self._nodes[target].get("Direction") or UNKNOWN,
@@ -246,7 +252,8 @@ class GraphRepository:
                                           for k in new_links],
                         "status": "CONDITIONAL_HYPOTHESIS", "execution_allowed": False,
                         "feedback": feedback, "repeated_node": repeated,
-                        "dependency_status": UNKNOWN if dep and dep not in ls else "NO_UNMET_RECORDED_DEPENDENCY",
+                        "dependency_status": UNKNOWN if unmet else "NO_UNMET_RECORDED_DEPENDENCY",
+                        "unmet_dependencies": unmet,
                         "conditions": [{"link_id": k, "status": UNKNOWN,
                                         "text": self._edges[k].get("Condition") or None} for k in new_links],
                         "lags": [dict(link_id=k, **self.edge_details(k)["lag"]) for k in new_links],

@@ -99,6 +99,18 @@ class SyntheticTests(unittest.TestCase):
                              for p in r["causal_paths"]))
         self.assertEqual(self.g.explore("Z")["causal_paths"], [])
 
+    def test_dependency_status_survives_extension(self):
+        nodes = [node(k) for k in ("A", "B", "C", "D")]
+        edges = [edge("1","A","B"), edge("2","B","C"), edge("3","D","A")]
+        registry = [{"Link_ID": "1", "Conditional_upstream_Link_ID": "3"}]
+        g = GraphRepository(nodes, edges, registry=registry)
+        paths = {tuple(p["link_ids"]): p for p in g.explore("A")["causal_paths"]}
+        for key in (("1",), ("1","2")):
+            self.assertEqual(paths[key]["dependency_status"], "UNKNOWN")
+            self.assertEqual(paths[key]["unmet_dependencies"], [{"link_id":"1","required_link_id":"3"}])
+        p = next(p for p in g.explore("D")["causal_paths"] if p["link_ids"] == ["3","1","2"])
+        self.assertEqual(p["dependency_status"], "NO_UNMET_RECORDED_DEPENDENCY")
+
     def test_lag_unknown(self):
         e = edge("1","A","B")
         e["Lag_min_hours"] = ""
