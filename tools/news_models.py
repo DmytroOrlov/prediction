@@ -5,15 +5,17 @@ import urllib.request
 from .news_index import digest
 
 MODELS = {
+    "nli_strong":{"repo":"MoritzLaurer/mDeBERTa-v3-base-mnli-xnli","revision":"8adb042d524ecd5c26d3e3ba0e3fbcf7e2d0864c","license":"MIT","files":{"config.json":"4e4430c95100d613df80fa01276f231931e1b535557cf62fbb3cc50323e50cca","model.safetensors":"65af59b1ff4450b09ecbf13ca35c840dbf038b26ff8e10e5ea89ca724828ed1e","tokenizer.json":"3aca3ce69a0a35aeb144a52c4f1d41c4246b8785f8f398315cc8fb6b24057810"}},
     "rerank": {"repo":"cross-encoder/mmarco-mMiniLMv2-L12-H384-v1","revision":"1427fd652930e4ba29e8149678df786c240d8825","license":"Apache-2.0",
                "files":{"config.json":"cc2cfe51aa3fd759d21d21acf5dfd6994aa67a3c9210636d22e143699d336c77","model.safetensors":"5daeca2481a76b5976a2bdc32f0a78532b6716da4f8cd3ff59460ef8d2f359b4","tokenizer.json":"62c24cdc13d4c9952d63718d6c9fa4c287974249e16b7ade6d5a85e7bbb75626"}},
     "nli": {"repo":"MoritzLaurer/multilingual-MiniLMv2-L6-mnli-xnli","revision":"0a71e92a985b6e1ad1828cf67ce9c459639c1dca","license":"MIT",
             "files":{"config.json":"79862295be1538a947e0f56d495ef8d658c3eaebcfb42c7ad96229d195ca745d","model.safetensors":"91b323ccf247ec1e3b5925d566230bae7c52de8147e6062b42e250089a3fc80b","tokenizer.json":"098c131bb4423163db239755e309facaa6850059f850f9f3d88a78344a4b631c"}}
 }
 
-def prepare_models(cache):
+def prepare_models(cache,kinds=None):
     import shutil
     for name,spec in {**MODELS,"en-ru":TRANSLATION,"ru-en":TRANSLATION_REVERSE}.items():
+        if kinds is not None and name not in kinds:continue
         path=Path(cache)/name;path.mkdir(parents=True,exist_ok=True)
         for file,sha in spec["files"].items():
             target=path/file
@@ -37,7 +39,7 @@ class PairModel:
             if not (path/file).exists() or digest(path/file)!=sha:raise ValueError(f"{kind}: invalid {file}; prepare-models")
         self.tokenizer=Tokenizer.from_file(str(path/"tokenizer.json"))
         self.tokenizer.enable_truncation(max_length=192)
-        self.tokenizer.enable_padding(pad_id=1,pad_token="<pad>")
+        self.tokenizer.enable_padding(pad_id=0 if kind=="nli_strong" else 1,pad_token="[PAD]" if kind=="nli_strong" else "<pad>")
         model=AutoModelForSequenceClassification.from_pretrained(str(path),local_files_only=True,trust_remote_code=False,use_safetensors=True).eval()
         self.model=torch.ao.quantization.quantize_dynamic(model,{torch.nn.Linear},dtype=torch.qint8)
 

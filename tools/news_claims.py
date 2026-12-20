@@ -19,6 +19,14 @@ def assertion(text):
     if rate and state not in {"DENIED","DISCUSSED","PLANNED","POTENTIAL_CONSEQUENCE"}:
         # A rate change can be the assertion even with later announced bond plans.
         return "OCCURRED",rate.group()
+    if state=="UNKNOWN":
+        # A finite headline-predicate fallback, not an event lexicon.
+        m=re.search(r"\b(?:downgrades?|downgraded|suspends?|suspended|outage|disruption|disrupted|collapses?|fell|jumped|spikes?|spiked|hits?|halted|wipes? out|shuts? down|fines?|fined)\b",lead,re.I)
+        if m:return "OCCURRED",m.group()
+        m=re.search(r"\b(?:to buy|to merge|to acquire|unveils?|strikes? .*? deal|buys? .*? for)\b",lead,re.I)
+        if m:return "ANNOUNCED",m.group()
+        m=re.search(r"\b(?:calls? off|to terminate|abandon\w*|shelves?)\b",lead,re.I)
+        if m:return "CANCELLED",m.group()
     return state,cue
 
 def surprise_evidence(text):
@@ -33,7 +41,9 @@ def roles(graph,text):
         before=text[max(0,loc-65):loc]
         after=text[loc+len(original):loc+len(original)+65]
         role="UNKNOWN"
-        if re.search(r"\b(?:against|targeting|sanctions on|embargo on)\s*$",before,re.I):
+        if re.search(r"\b(?:affecting|impacting|hit)\s*$",before,re.I):
+            role="AFFECTED"
+        elif re.search(r"\b(?:against|targeting|sanctions on|embargo on)\s*$",before,re.I):
             role="OBJECT"
         elif re.search(r"\b(?:in|at|from|into|entering|leaving|out of)\s*$",before,re.I):
             role="LOCATION"
@@ -47,5 +57,16 @@ def roles(graph,text):
 def affected_context(mentions):
     # Reference context is never proof of economic exposure. Only an explicit
     # target or location can constrain exploration; initiator alone cannot.
-    eligible=[m for m in mentions if m["role"] in {"OBJECT","LOCATION"}]
+    eligible=[m for m in mentions if m["role"] in {"OBJECT","LOCATION","AFFECTED"}]
     return eligible[0] if len(eligible)==1 else None
+
+def candidate_assertion(text,label):
+    """Select a separately asserted relevant contrast clause, never erase denial."""
+    state,cue=assertion(text)
+    if state!="DENIED":return state,cue,text
+    node_actions,node_topics=features(label,True)
+    for part in BOUNDARY.split(text):
+        ps,pc=assertion(part);a,t=features(part)
+        if ps in {"ANNOUNCED","OCCURRED","PLANNED","CANCELLED"} and a&node_actions and t&node_topics:
+            return ps,pc,part
+    return state,cue,text
