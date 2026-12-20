@@ -22,6 +22,8 @@ python tools/graph.py link L01053
 python tools/graph.py bridge
 ```
 
+Для исследовательского обхода и офлайн-просмотра см. [Graph API & Explorer](EXPLORER.md). Функциональность подготовлена к ревью.
+
 Для повторной генерации каталога выполните `python tools/graph.py index`.
 
 ## Слои

@@ -143,10 +143,46 @@ def index(z):
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("action", choices=["verify","restore","find","event","link","bridge","index"])
+    p.add_argument("action", choices=["verify","restore","find","event","link","bridge","index","explore","coverage","viewer"])
     p.add_argument("query", nargs="?")
     p.add_argument("--limit", type=int,default=5)
+    p.add_argument("--depth", type=int, default=3)
+    p.add_argument("--geo")
+    p.add_argument("--max-paths", type=int, default=200)
+    p.add_argument("--max-nodes", type=int, default=300)
+    p.add_argument("--max-edges", type=int, default=600)
+    p.add_argument("--format", choices=["json", "html"], default="json")
+    p.add_argument("--output", type=Path)
+    p.add_argument("--port", type=int, default=8765)
     args = p.parse_args()
+    if args.action in ("explore", "coverage", "viewer"):
+        from graph_api import GraphRepository
+        g = GraphRepository.load()
+        try:
+            if args.action == "viewer":
+                from graph_viewer import serve
+                return serve(g, args.port)
+            if args.action == "coverage":
+                result = g.coverage()
+            else:
+                if not args.query:
+                    p.error("Provide Event_ID")
+                result = g.explore(args.query, args.depth, args.geo, args.max_paths,
+                                   args.max_nodes, args.max_edges)
+            if args.format == "html":
+                if args.action != "explore" or not args.output:
+                    p.error("HTML requires explore and --output")
+                from graph_viewer import standalone
+                args.output.write_text(standalone(result), encoding="utf-8")
+                return
+            output = json.dumps(result, ensure_ascii=False, indent=2)
+            if args.output:
+                args.output.write_text(output + "\n", encoding="utf-8")
+            else:
+                print(output)
+            return
+        except (KeyError, ValueError) as exc:
+            p.error(str(exc))
     if args.action in ("event","link","find") and not args.query:
         p.error("Provide search text or ID")
     if not 1 <= args.limit <= 100:
