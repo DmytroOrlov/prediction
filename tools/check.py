@@ -28,5 +28,5 @@ with zipfile.ZipFile(io.BytesIO(graph.archive())) as z:
         graph.INDEX = saved
 for folder in ("pilot","pilot/previous"):
     subprocess.run([sys.executable,"-m","unittest"],cwd=root/folder,check=True)
-subprocess.run([sys.executable, "-m", "unittest", "tools.test_graph_api", "tools.test_news"], cwd=root, check=True)
+subprocess.run([sys.executable, "-m", "unittest", "tools.test_graph_api", "tools.test_news", "tools.test_news_claims"], cwd=root, check=True)
 print("OK: graph, index, pilot joins, docs, pilot, historical and explorer tests")
