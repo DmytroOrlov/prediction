@@ -1,0 +1,978 @@
+{
+  "v2_sha256": "56d54404ded4d620f3ead773724eb573b825d1ad3187b0d7a5e76331e22d9cfc",
+  "selected": "selected",
+  "frozen_before_test": "8fe33ca",
+  "test": {
+    "phase_b": {
+      "recall_at_1": {
+        "numerator": 11,
+        "denominator": 36,
+        "value": 0.3055555555555556
+      },
+      "recall_at_5": {
+        "numerator": 21,
+        "denominator": 36,
+        "value": 0.5833333333333334
+      },
+      "recall_at_10": {
+        "numerator": 22,
+        "denominator": 36,
+        "value": 0.6111111111111112
+      },
+      "final_precision": {
+        "numerator": 3,
+        "denominator": 8,
+        "value": 0.375
+      },
+      "final_exact_record_accuracy": {
+        "numerator": 22,
+        "denominator": 56,
+        "value": 0.39285714285714285
+      },
+      "positive_final_accuracy": {
+        "numerator": 3,
+        "denominator": 36,
+        "value": 0.08333333333333333
+      },
+      "negative_false_match": {
+        "numerator": 1,
+        "denominator": 20,
+        "value": 0.05
+      },
+      "status_accuracy": {
+        "numerator": 24,
+        "denominator": 56,
+        "value": 0.42857142857142855
+      },
+      "latency_ms_mean": 385.58392857142854,
+      "latency_ms_median": 152.338,
+      "api_cost_usd": 0,
+      "episode_positive_recall": {
+        "numerator": 2,
+        "denominator": 12,
+        "value": 0.16666666666666666
+      },
+      "pair_precision": {
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1.0
+      },
+      "pair_recall": {
+        "numerator": 1,
+        "denominator": 36,
+        "value": 0.027777777777777776
+      }
+    },
+    "lexical": {
+      "recall_at_1": {
+        "numerator": 3,
+        "denominator": 36,
+        "value": 0.08333333333333333
+      },
+      "recall_at_5": {
+        "numerator": 8,
+        "denominator": 36,
+        "value": 0.2222222222222222
+      },
+      "recall_at_10": {
+        "numerator": 9,
+        "denominator": 36,
+        "value": 0.25
+      },
+      "final_precision": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "final_exact_record_accuracy": {
+        "numerator": 20,
+        "denominator": 56,
+        "value": 0.35714285714285715
+      },
+      "positive_final_accuracy": {
+        "numerator": 0,
+        "denominator": 36,
+        "value": 0.0
+      },
+      "negative_false_match": {
+        "numerator": 0,
+        "denominator": 20,
+        "value": 0.0
+      },
+      "status_accuracy": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "latency_ms_mean": 2217.205946428571,
+      "latency_ms_median": 1672.149,
+      "api_cost_usd": 0,
+      "episode_positive_recall": {
+        "numerator": 0,
+        "denominator": 12,
+        "value": 0.0
+      },
+      "pair_precision": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "pair_recall": {
+        "numerator": 0,
+        "denominator": 36,
+        "value": 0.0
+      }
+    },
+    "rules": {
+      "recall_at_1": {
+        "numerator": 11,
+        "denominator": 36,
+        "value": 0.3055555555555556
+      },
+      "recall_at_5": {
+        "numerator": 21,
+        "denominator": 36,
+        "value": 0.5833333333333334
+      },
+      "recall_at_10": {
+        "numerator": 22,
+        "denominator": 36,
+        "value": 0.6111111111111112
+      },
+      "final_precision": {
+        "numerator": 4,
+        "denominator": 10,
+        "value": 0.4
+      },
+      "final_exact_record_accuracy": {
+        "numerator": 22,
+        "denominator": 56,
+        "value": 0.39285714285714285
+      },
+      "positive_final_accuracy": {
+        "numerator": 4,
+        "denominator": 36,
+        "value": 0.1111111111111111
+      },
+      "negative_false_match": {
+        "numerator": 2,
+        "denominator": 20,
+        "value": 0.1
+      },
+      "status_accuracy": {
+        "numerator": 34,
+        "denominator": 56,
+        "value": 0.6071428571428571
+      },
+      "latency_ms_mean": 675.3242321428571,
+      "latency_ms_median": 210.691,
+      "api_cost_usd": 0,
+      "episode_positive_recall": {
+        "numerator": 2,
+        "denominator": 12,
+        "value": 0.16666666666666666
+      },
+      "pair_precision": {
+        "numerator": 4,
+        "denominator": 4,
+        "value": 1.0
+      },
+      "pair_recall": {
+        "numerator": 4,
+        "denominator": 36,
+        "value": 0.1111111111111111
+      }
+    },
+    "rerank": {
+      "recall_at_1": {
+        "numerator": 8,
+        "denominator": 36,
+        "value": 0.2222222222222222
+      },
+      "recall_at_5": {
+        "numerator": 22,
+        "denominator": 36,
+        "value": 0.6111111111111112
+      },
+      "recall_at_10": {
+        "numerator": 22,
+        "denominator": 36,
+        "value": 0.6111111111111112
+      },
+      "final_precision": {
+        "numerator": 4,
+        "denominator": 11,
+        "value": 0.36363636363636365
+      },
+      "final_exact_record_accuracy": {
+        "numerator": 21,
+        "denominator": 56,
+        "value": 0.375
+      },
+      "positive_final_accuracy": {
+        "numerator": 4,
+        "denominator": 36,
+        "value": 0.1111111111111111
+      },
+      "negative_false_match": {
+        "numerator": 3,
+        "denominator": 20,
+        "value": 0.15
+      },
+      "status_accuracy": {
+        "numerator": 34,
+        "denominator": 56,
+        "value": 0.6071428571428571
+      },
+      "latency_ms_mean": 742.0821607142857,
+      "latency_ms_median": 416.6405,
+      "api_cost_usd": 0,
+      "episode_positive_recall": {
+        "numerator": 2,
+        "denominator": 12,
+        "value": 0.16666666666666666
+      },
+      "pair_precision": {
+        "numerator": 4,
+        "denominator": 4,
+        "value": 1.0
+      },
+      "pair_recall": {
+        "numerator": 4,
+        "denominator": 36,
+        "value": 0.1111111111111111
+      }
+    },
+    "nli": {
+      "recall_at_1": {
+        "numerator": 11,
+        "denominator": 36,
+        "value": 0.3055555555555556
+      },
+      "recall_at_5": {
+        "numerator": 21,
+        "denominator": 36,
+        "value": 0.5833333333333334
+      },
+      "recall_at_10": {
+        "numerator": 22,
+        "denominator": 36,
+        "value": 0.6111111111111112
+      },
+      "final_precision": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "final_exact_record_accuracy": {
+        "numerator": 20,
+        "denominator": 56,
+        "value": 0.35714285714285715
+      },
+      "positive_final_accuracy": {
+        "numerator": 0,
+        "denominator": 36,
+        "value": 0.0
+      },
+      "negative_false_match": {
+        "numerator": 0,
+        "denominator": 20,
+        "value": 0.0
+      },
+      "status_accuracy": {
+        "numerator": 34,
+        "denominator": 56,
+        "value": 0.6071428571428571
+      },
+      "latency_ms_mean": 237.54794642857144,
+      "latency_ms_median": 181.09949999999998,
+      "api_cost_usd": 0,
+      "episode_positive_recall": {
+        "numerator": 0,
+        "denominator": 12,
+        "value": 0.0
+      },
+      "pair_precision": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "pair_recall": {
+        "numerator": 0,
+        "denominator": 36,
+        "value": 0.0
+      }
+    },
+    "selected": {
+      "recall_at_1": {
+        "numerator": 11,
+        "denominator": 36,
+        "value": 0.3055555555555556
+      },
+      "recall_at_5": {
+        "numerator": 21,
+        "denominator": 36,
+        "value": 0.5833333333333334
+      },
+      "recall_at_10": {
+        "numerator": 22,
+        "denominator": 36,
+        "value": 0.6111111111111112
+      },
+      "final_precision": {
+        "numerator": 3,
+        "denominator": 11,
+        "value": 0.2727272727272727
+      },
+      "final_exact_record_accuracy": {
+        "numerator": 21,
+        "denominator": 56,
+        "value": 0.375
+      },
+      "positive_final_accuracy": {
+        "numerator": 3,
+        "denominator": 36,
+        "value": 0.08333333333333333
+      },
+      "negative_false_match": {
+        "numerator": 2,
+        "denominator": 20,
+        "value": 0.1
+      },
+      "status_accuracy": {
+        "numerator": 34,
+        "denominator": 56,
+        "value": 0.6071428571428571
+      },
+      "latency_ms_mean": 158.62919642857142,
+      "latency_ms_median": 116.114,
+      "api_cost_usd": 0,
+      "episode_positive_recall": {
+        "numerator": 2,
+        "denominator": 12,
+        "value": 0.16666666666666666
+      },
+      "pair_precision": {
+        "numerator": 3,
+        "denominator": 3,
+        "value": 1.0
+      },
+      "pair_recall": {
+        "numerator": 3,
+        "denominator": 36,
+        "value": 0.08333333333333333
+      }
+    }
+  },
+  "v1": {
+    "phase_b": {
+      "recall_at_1": {
+        "numerator": 13,
+        "denominator": 27,
+        "value": 0.48148148148148145
+      },
+      "recall_at_5": {
+        "numerator": 20,
+        "denominator": 27,
+        "value": 0.7407407407407407
+      },
+      "recall_at_10": {
+        "numerator": 21,
+        "denominator": 27,
+        "value": 0.7777777777777778
+      },
+      "final_precision": {
+        "numerator": 10,
+        "denominator": 12,
+        "value": 0.8333333333333334
+      },
+      "final_exact_record_accuracy": {
+        "numerator": 16,
+        "denominator": 33,
+        "value": 0.48484848484848486
+      },
+      "positive_final_accuracy": {
+        "numerator": 10,
+        "denominator": 27,
+        "value": 0.37037037037037035
+      },
+      "negative_false_match": {
+        "numerator": 0,
+        "denominator": 6,
+        "value": 0.0
+      },
+      "status_accuracy": {
+        "numerator": 19,
+        "denominator": 33,
+        "value": 0.5757575757575758
+      },
+      "latency_ms_mean": 388.67427272727275,
+      "latency_ms_median": 342.978,
+      "api_cost_usd": 0,
+      "episode_positive_recall": {
+        "numerator": 6,
+        "denominator": 9,
+        "value": 0.6666666666666666
+      },
+      "pair_precision": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "pair_recall": {
+        "numerator": 0,
+        "denominator": 27,
+        "value": 0.0
+      }
+    },
+    "selected": {
+      "recall_at_1": {
+        "numerator": 13,
+        "denominator": 27,
+        "value": 0.48148148148148145
+      },
+      "recall_at_5": {
+        "numerator": 20,
+        "denominator": 27,
+        "value": 0.7407407407407407
+      },
+      "recall_at_10": {
+        "numerator": 21,
+        "denominator": 27,
+        "value": 0.7777777777777778
+      },
+      "final_precision": {
+        "numerator": 9,
+        "denominator": 10,
+        "value": 0.9
+      },
+      "final_exact_record_accuracy": {
+        "numerator": 15,
+        "denominator": 33,
+        "value": 0.45454545454545453
+      },
+      "positive_final_accuracy": {
+        "numerator": 9,
+        "denominator": 27,
+        "value": 0.3333333333333333
+      },
+      "negative_false_match": {
+        "numerator": 0,
+        "denominator": 6,
+        "value": 0.0
+      },
+      "status_accuracy": {
+        "numerator": 17,
+        "denominator": 33,
+        "value": 0.5151515151515151
+      },
+      "latency_ms_mean": 2226.5436666666665,
+      "latency_ms_median": 2028.069,
+      "api_cost_usd": 0,
+      "episode_positive_recall": {
+        "numerator": 5,
+        "denominator": 9,
+        "value": 0.5555555555555556
+      },
+      "pair_precision": {
+        "numerator": 3,
+        "denominator": 3,
+        "value": 1.0
+      },
+      "pair_recall": {
+        "numerator": 3,
+        "denominator": 27,
+        "value": 0.1111111111111111
+      }
+    }
+  },
+  "dev": {
+    "phase_b": {
+      "recall_at_1": {
+        "numerator": 5,
+        "denominator": 19,
+        "value": 0.2631578947368421
+      },
+      "recall_at_5": {
+        "numerator": 13,
+        "denominator": 19,
+        "value": 0.6842105263157895
+      },
+      "recall_at_10": {
+        "numerator": 13,
+        "denominator": 19,
+        "value": 0.6842105263157895
+      },
+      "final_precision": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "final_exact_record_accuracy": {
+        "numerator": 17,
+        "denominator": 36,
+        "value": 0.4722222222222222
+      },
+      "positive_final_accuracy": {
+        "numerator": 0,
+        "denominator": 19,
+        "value": 0.0
+      },
+      "negative_false_match": {
+        "numerator": 0,
+        "denominator": 17,
+        "value": 0.0
+      },
+      "status_accuracy": {
+        "numerator": 11,
+        "denominator": 36,
+        "value": 0.3055555555555556
+      },
+      "latency_ms_mean": 127.12477777777778,
+      "latency_ms_median": 128.3625,
+      "api_cost_usd": 0,
+      "episode_positive_recall": {
+        "numerator": 0,
+        "denominator": 7,
+        "value": 0.0
+      },
+      "pair_precision": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "pair_recall": {
+        "numerator": 0,
+        "denominator": 18,
+        "value": 0.0
+      }
+    },
+    "lexical": {
+      "recall_at_1": {
+        "numerator": 0,
+        "denominator": 19,
+        "value": 0.0
+      },
+      "recall_at_5": {
+        "numerator": 1,
+        "denominator": 19,
+        "value": 0.05263157894736842
+      },
+      "recall_at_10": {
+        "numerator": 1,
+        "denominator": 19,
+        "value": 0.05263157894736842
+      },
+      "final_precision": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "final_exact_record_accuracy": {
+        "numerator": 17,
+        "denominator": 36,
+        "value": 0.4722222222222222
+      },
+      "positive_final_accuracy": {
+        "numerator": 0,
+        "denominator": 19,
+        "value": 0.0
+      },
+      "negative_false_match": {
+        "numerator": 0,
+        "denominator": 17,
+        "value": 0.0
+      },
+      "status_accuracy": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "latency_ms_mean": 746.2338333333333,
+      "latency_ms_median": 671.3415,
+      "api_cost_usd": 0,
+      "episode_positive_recall": {
+        "numerator": 0,
+        "denominator": 7,
+        "value": 0.0
+      },
+      "pair_precision": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "pair_recall": {
+        "numerator": 0,
+        "denominator": 18,
+        "value": 0.0
+      }
+    },
+    "rules": {
+      "recall_at_1": {
+        "numerator": 5,
+        "denominator": 19,
+        "value": 0.2631578947368421
+      },
+      "recall_at_5": {
+        "numerator": 13,
+        "denominator": 19,
+        "value": 0.6842105263157895
+      },
+      "recall_at_10": {
+        "numerator": 13,
+        "denominator": 19,
+        "value": 0.6842105263157895
+      },
+      "final_precision": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "final_exact_record_accuracy": {
+        "numerator": 17,
+        "denominator": 36,
+        "value": 0.4722222222222222
+      },
+      "positive_final_accuracy": {
+        "numerator": 0,
+        "denominator": 19,
+        "value": 0.0
+      },
+      "negative_false_match": {
+        "numerator": 0,
+        "denominator": 17,
+        "value": 0.0
+      },
+      "status_accuracy": {
+        "numerator": 14,
+        "denominator": 36,
+        "value": 0.3888888888888889
+      },
+      "latency_ms_mean": 83.547,
+      "latency_ms_median": 81.238,
+      "api_cost_usd": 0,
+      "episode_positive_recall": {
+        "numerator": 0,
+        "denominator": 7,
+        "value": 0.0
+      },
+      "pair_precision": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "pair_recall": {
+        "numerator": 0,
+        "denominator": 18,
+        "value": 0.0
+      }
+    },
+    "rerank": {
+      "recall_at_1": {
+        "numerator": 8,
+        "denominator": 19,
+        "value": 0.42105263157894735
+      },
+      "recall_at_5": {
+        "numerator": 11,
+        "denominator": 19,
+        "value": 0.5789473684210527
+      },
+      "recall_at_10": {
+        "numerator": 13,
+        "denominator": 19,
+        "value": 0.6842105263157895
+      },
+      "final_precision": {
+        "numerator": 0,
+        "denominator": 1,
+        "value": 0.0
+      },
+      "final_exact_record_accuracy": {
+        "numerator": 16,
+        "denominator": 36,
+        "value": 0.4444444444444444
+      },
+      "positive_final_accuracy": {
+        "numerator": 0,
+        "denominator": 19,
+        "value": 0.0
+      },
+      "negative_false_match": {
+        "numerator": 1,
+        "denominator": 17,
+        "value": 0.058823529411764705
+      },
+      "status_accuracy": {
+        "numerator": 14,
+        "denominator": 36,
+        "value": 0.3888888888888889
+      },
+      "latency_ms_mean": 221.38044444444444,
+      "latency_ms_median": 220.46,
+      "api_cost_usd": 0,
+      "episode_positive_recall": {
+        "numerator": 0,
+        "denominator": 7,
+        "value": 0.0
+      },
+      "pair_precision": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "pair_recall": {
+        "numerator": 0,
+        "denominator": 18,
+        "value": 0.0
+      }
+    },
+    "nli": {
+      "recall_at_1": {
+        "numerator": 5,
+        "denominator": 19,
+        "value": 0.2631578947368421
+      },
+      "recall_at_5": {
+        "numerator": 13,
+        "denominator": 19,
+        "value": 0.6842105263157895
+      },
+      "recall_at_10": {
+        "numerator": 13,
+        "denominator": 19,
+        "value": 0.6842105263157895
+      },
+      "final_precision": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "final_exact_record_accuracy": {
+        "numerator": 17,
+        "denominator": 36,
+        "value": 0.4722222222222222
+      },
+      "positive_final_accuracy": {
+        "numerator": 0,
+        "denominator": 19,
+        "value": 0.0
+      },
+      "negative_false_match": {
+        "numerator": 0,
+        "denominator": 17,
+        "value": 0.0
+      },
+      "status_accuracy": {
+        "numerator": 14,
+        "denominator": 36,
+        "value": 0.3888888888888889
+      },
+      "latency_ms_mean": 168.9333611111111,
+      "latency_ms_median": 165.651,
+      "api_cost_usd": 0,
+      "episode_positive_recall": {
+        "numerator": 0,
+        "denominator": 7,
+        "value": 0.0
+      },
+      "pair_precision": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "pair_recall": {
+        "numerator": 0,
+        "denominator": 18,
+        "value": 0.0
+      }
+    },
+    "hybrid": {
+      "recall_at_1": {
+        "numerator": 5,
+        "denominator": 19,
+        "value": 0.2631578947368421
+      },
+      "recall_at_5": {
+        "numerator": 13,
+        "denominator": 19,
+        "value": 0.6842105263157895
+      },
+      "recall_at_10": {
+        "numerator": 13,
+        "denominator": 19,
+        "value": 0.6842105263157895
+      },
+      "final_precision": {
+        "numerator": 0,
+        "denominator": 5,
+        "value": 0.0
+      },
+      "final_exact_record_accuracy": {
+        "numerator": 13,
+        "denominator": 36,
+        "value": 0.3611111111111111
+      },
+      "positive_final_accuracy": {
+        "numerator": 0,
+        "denominator": 19,
+        "value": 0.0
+      },
+      "negative_false_match": {
+        "numerator": 4,
+        "denominator": 17,
+        "value": 0.23529411764705882
+      },
+      "status_accuracy": {
+        "numerator": 14,
+        "denominator": 36,
+        "value": 0.3888888888888889
+      },
+      "latency_ms_mean": 160.2830277777778,
+      "latency_ms_median": 163.4865,
+      "api_cost_usd": 0,
+      "episode_positive_recall": {
+        "numerator": 0,
+        "denominator": 7,
+        "value": 0.0
+      },
+      "pair_precision": {
+        "numerator": 0,
+        "denominator": 1,
+        "value": 0.0
+      },
+      "pair_recall": {
+        "numerator": 0,
+        "denominator": 18,
+        "value": 0.0
+      }
+    },
+    "aligned": {
+      "recall_at_1": {
+        "numerator": 6,
+        "denominator": 19,
+        "value": 0.3157894736842105
+      },
+      "recall_at_5": {
+        "numerator": 10,
+        "denominator": 19,
+        "value": 0.5263157894736842
+      },
+      "recall_at_10": {
+        "numerator": 10,
+        "denominator": 19,
+        "value": 0.5263157894736842
+      },
+      "final_precision": {
+        "numerator": 0,
+        "denominator": 3,
+        "value": 0.0
+      },
+      "final_exact_record_accuracy": {
+        "numerator": 15,
+        "denominator": 36,
+        "value": 0.4166666666666667
+      },
+      "positive_final_accuracy": {
+        "numerator": 0,
+        "denominator": 19,
+        "value": 0.0
+      },
+      "negative_false_match": {
+        "numerator": 2,
+        "denominator": 17,
+        "value": 0.11764705882352941
+      },
+      "status_accuracy": {
+        "numerator": 28,
+        "denominator": 36,
+        "value": 0.7777777777777778
+      },
+      "latency_ms_mean": 392.4318611111111,
+      "latency_ms_median": 371.3535,
+      "api_cost_usd": 0,
+      "episode_positive_recall": {
+        "numerator": 0,
+        "denominator": 7,
+        "value": 0.0
+      },
+      "pair_precision": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "pair_recall": {
+        "numerator": 0,
+        "denominator": 18,
+        "value": 0.0
+      }
+    },
+    "selected": {
+      "recall_at_1": {
+        "numerator": 5,
+        "denominator": 19,
+        "value": 0.2631578947368421
+      },
+      "recall_at_5": {
+        "numerator": 13,
+        "denominator": 19,
+        "value": 0.6842105263157895
+      },
+      "recall_at_10": {
+        "numerator": 13,
+        "denominator": 19,
+        "value": 0.6842105263157895
+      },
+      "final_precision": {
+        "numerator": 0,
+        "denominator": 1,
+        "value": 0.0
+      },
+      "final_exact_record_accuracy": {
+        "numerator": 16,
+        "denominator": 36,
+        "value": 0.4444444444444444
+      },
+      "positive_final_accuracy": {
+        "numerator": 0,
+        "denominator": 19,
+        "value": 0.0
+      },
+      "negative_false_match": {
+        "numerator": 1,
+        "denominator": 17,
+        "value": 0.058823529411764705
+      },
+      "status_accuracy": {
+        "numerator": 28,
+        "denominator": 36,
+        "value": 0.7777777777777778
+      },
+      "latency_ms_mean": 3970.8758888888888,
+      "latency_ms_median": 2572.39,
+      "api_cost_usd": 0,
+      "episode_positive_recall": {
+        "numerator": 0,
+        "denominator": 7,
+        "value": 0.0
+      },
+      "pair_precision": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "pair_recall": {
+        "numerator": 0,
+        "denominator": 18,
+        "value": 0.0
+      }
+    }
+  },
+  "limitations": [
+    "V2_NOT_INDEPENDENTLY_ANNOTATED",
+    "LEXICAL_RETRIEVAL_ONLY",
+    "TEST_SELECTED_TRANSLATION_CACHE_WARM",
+    "CONCURRENT_CPU_JOBS_DURING_PART_OF_RUN",
+    "NO_CAUSAL_EXECUTION"
+  ]
+}

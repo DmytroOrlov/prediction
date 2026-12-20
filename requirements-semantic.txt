@@ -3,3 +3,6 @@
 numpy==2.2.6
 transformers==4.51.3
 tokenizers==0.21.4
+
+# Phase B.1 optional Marian translation tokenizer
+sentencepiece==0.2.0

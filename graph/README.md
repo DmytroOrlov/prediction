@@ -54,3 +54,5 @@ python tools/graph.py bridge
 ## Семантическое распознавание новостей
 
 [Phase B: API, benchmark и ограничения](NEWS_RECOGNITION.md) — офлайн исследовательский прототип поверх Graph Explorer.
+
+[Phase B.1 — семантическая проверка и независимая оценка](NEWS_RECOGNITION_B1.md).
