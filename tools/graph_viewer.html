@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Predictions — Graph Explorer</title>
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}body{font:15px system-ui,sans-serif;background:#f4f6f8;color:#182433;margin:0}header,main{max-width:1250px;margin:auto;padding:20px}header{border-bottom:1px solid #d5dce3}h1{font-size:25px;margin:0 0 8px}h2{font-size:18px}button,input,select{font:inherit;padding:9px;border:1px solid #aebaca;border-radius:6px;background:white;color:inherit}button{cursor:pointer}button.primary{background:#174d76;color:white;border:0}label{display:flex;flex-direction:column;gap:4px}form{display:flex;gap:12px;flex-wrap:wrap;align-items:end}.wide{flex:1;min-width:220px}#matches{display:grid;gap:4px;margin:10px 0}.panel{background:white;border:1px solid #d5dce3;border-radius:10px;padding:16px;margin:14px 0}.notice{background:#fff3db;padding:10px;border-radius:6px}#graph{overflow:auto}#graph svg{display:block;min-width:650px}details{margin:8px 0;padding:8px;border-bottom:1px solid #e0e5ea}summary{cursor:pointer;font-weight:600}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}small{color:#536578}.legend{display:flex;gap:10px;flex-wrap:wrap}.legend span{border-left:5px solid var(--c);padding-left:6px}#status{min-height:20px}svg text{font:12px system-ui;pointer-events:none}svg g{cursor:pointer}
+</style>
+<header><h1>Predictions · Graph Explorer</h1><div class="notice">Исследовательские гипотезы, не прогнозы. Никакие связи не разрешены к исполнению.</div></header>
+<main><form id="form"><label class="wide">Событие или поиск по тексту<input id="query" placeholder="E0551 или нефтяной экспорт" value="E0551"></label><label>Глубина<input id="depth" type="number" min="0" max="20" value="3"></label><label>География<input id="geo" placeholder="Venezuela"></label><button type="button" id="search">Поиск</button><button class="primary">Исследовать</button></form>
+<div id="matches"></div><div id="status" role="status"></div><div id="summary"></div><div class="panel"><div class="legend" id="legend"></div><div id="graph"></div></div><div class="panel"><h2>Выбранный узел / связь</h2><div id="detail">Выберите элемент на графе.</div></div><div class="panel"><button id="export" disabled>Экспорт JSON</button><h2>Причинные пути и дополнительные связи</h2><div id="records"></div></div></main>
+<script>
+"use strict";
+const initial=/* INITIAL */null, local=initial!==null, $=id=>document.getElementById(id);
+const colors={CAUSAL_CANDIDATE:"#176eac",FEEDBACK_CANDIDATE:"#9b57b4",PREDICTOR:"#19866c",EDGE_MODIFIER:"#c48016",CONSISTENCY_CONSTRAINT:"#c14444"};
+let current=null,serial=0;
+function element(tag,text,parent){const x=document.createElement(tag);x.textContent=text;if(parent)parent.append(x);return x}
+Object.entries(colors).forEach(([k,c])=>{const el=element("span",k,$("legend"));el.style.setProperty("--c",c)});
+function record(parent,title,value){const d=element("details","",parent);element("summary",title,d);element("pre",JSON.stringify(value,null,2),d)}
+function inspect(title,item){$("detail").replaceChildren();element("strong",title,$("detail"));element("pre",JSON.stringify(item,null,2),$("detail"))}
+function draw(r){
+ current=r;$("export").disabled=false;$("summary").replaceChildren();
+ element("h2",r.root_event.event_id+" · "+r.root_event.source["Событие / триггер"],$("summary"));
+ element("p",r.summary.paths+" путей · "+r.summary.nodes+" узлов · "+r.summary.edges+" связей · "+r.warnings.join(", "),$("summary"));
+ element("small",r.limitations.join(" · "),$("summary"));
+ const depth=new Map([[r.root_event.event_id,0]]);
+ for(const p of r.causal_paths)p.event_ids.forEach((id,i)=>depth.set(id,Math.min(depth.get(id)??i,i)));
+ const groups={};for(const n of r.nodes){const level=depth.get(n.event_id)??(Math.max(0,...depth.values())+1);(groups[level]??=[]).push(n)}
+ const pos=new Map(), maxRows=Math.max(...Object.values(groups).map(x=>x.length)),width=Math.max(700,Object.keys(groups).length*240+30),height=Math.max(160,maxRows*76+30);
+ const ns="http://www.w3.org/2000/svg",svg=document.createElementNS(ns,"svg");svg.setAttribute("viewBox",`0 0 ${width} ${height}`);svg.style.width=width+"px";
+ function shape(tag,attrs,parent=svg){const el=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);parent.append(el);return el}
+ Object.values(groups).forEach((group,i)=>group.forEach((n,j)=>pos.set(n.event_id,[20+i*240,20+j*76])));
+ for(const e of r.edges){const s=e.source,a=pos.get(s.From_Event_ID),b=pos.get(s.To_Event_ID);if(!a||!b)continue;
+ const x=a[0]+103,y=a[1]+24,c=colors[s.Relation_Class];
+ let X=b[0]+103,Y=b[1]+24;
+ if(s.Relation_Class==="EDGE_MODIFIER"){
+   const target=r.edges.find(z=>z.link_id===s.Target_Link_ID);
+   const from=target&&pos.get(target.source.From_Event_ID),to=target&&pos.get(target.source.To_Event_ID);
+   if(from&&to){X=(from[0]+to[0])/2+118;Y=(from[1]+to[1])/2+12;}
+ }
+ const path=shape("path",{d:`M ${x} ${y} Q ${(x+X)/2+30} ${(y+Y)/2-25} ${X} ${Y}`,fill:"none",stroke:c,"stroke-width":3,"stroke-dasharray":s.Relation_Class==="CAUSAL_CANDIDATE"&&e.traversed?"none":"6 4",tabindex:0});
+ path.addEventListener("click",()=>inspect(e.link_id,e));path.addEventListener("keydown",ev=>{if(ev.key==="Enter")inspect(e.link_id,e)});shape("title",{},path).textContent=e.link_id+" "+s.Relation_Class;
+ if(s.Relation_Class!=="CONSISTENCY_CONSTRAINT"){const t=shape("text",{x:(x+X)/2+10,y:(y+Y)/2-8,fill:c});t.textContent="→"}
+ }
+ for(const n of r.nodes){const [x,y]=pos.get(n.event_id);const g=shape("g",{tabindex:0,role:"button"});shape("rect",{x,y,width:206,height:48,rx:7,fill:n.causally_reached?"#e6f1fa":"#f2f3f5",stroke:"#8296a8"},g);shape("text",{x:x+8,y:y+17,"font-weight":"bold"},g).textContent=n.event_id;
+ shape("text",{x:x+8,y:y+34},g).textContent=(n.source["Metric_or_Event"]||n.source["Событие / триггер"]||"").slice(0,29);shape("title",{},g).textContent=n.source["Событие / триггер"];g.addEventListener("click",()=>inspect(n.event_id,n));g.addEventListener("keydown",e=>{if(e.key==="Enter")inspect(n.event_id,n)})}
+ $("graph").replaceChildren(svg);$("records").replaceChildren();
+ for(const p of r.causal_paths)record($("records"),p.event_ids.join(" → ")+" · "+p.target_direction,p);
+ for(const e of r.edges)record($("records"),e.link_id+" · "+e.source.Relation_Class+" · "+e.source.From_Event_ID+" → "+e.source.To_Event_ID,e);
+ for(const k of ["alternatives","contradictions","cycles"])record($("records"),k,r[k]);
+}
+async function request(path,params){const r=await fetch(path+"?"+new URLSearchParams(params));if(!r.ok)throw Error("Ошибка запроса: "+r.status);return r.json()}
+async function explore(){const run=++serial;$("status").textContent="Исследование…";try{const r=await request("/explore",{id:$("query").value.trim(),depth:$("depth").value,geo:$("geo").value});if(run===serial){draw(r);$("status").textContent=""}}catch(e){if(run===serial)$("status").textContent=e.message}}
+$("form").addEventListener("submit",e=>{e.preventDefault();if(!local)explore()});
+$("search").addEventListener("click",async()=>{try{const hits=await request("/search",{q:$("query").value});$("matches").replaceChildren();for(const n of hits){const b=element("button",n.Event_ID+" · "+n["Событие / триггер"],$("matches"));b.type="button";b.onclick=()=>{$("query").value=n.Event_ID;$("matches").replaceChildren();explore()}}if(!hits.length)element("p","Нет совпадений",$("matches"))}catch(e){$("status").textContent=e.message}});
+$("export").onclick=()=>{if(!current)return;const u=URL.createObjectURL(new Blob([JSON.stringify(current,null,2)],{type:"application/json"})),a=document.createElement("a");a.href=u;a.download=current.root_event.event_id+".json";a.click();URL.revokeObjectURL(u)};
+if(local){$("form").hidden=true;$("status").textContent="Автономный снимок. Для другого события или глубины создайте новый снимок либо запустите viewer.";draw(initial)}else explore();
+</script></html>
