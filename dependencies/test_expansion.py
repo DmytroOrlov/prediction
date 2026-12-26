@@ -3,7 +3,7 @@ import re
 import unittest
 
 from .core import DATA, kits, load
-from .report import compare
+from .report import compare, coverage, explain
 from .scenario import allocate, receipts, receipts_by, remainder
 
 DOCS = DATA.parents[1] / "docs/dependencies"
@@ -77,6 +77,20 @@ class Expansion(unittest.TestCase):
             stock = receipts_by(day, shipped)
             self.assertEqual(stock["экран"], delivered)
             self.assertEqual(kits(100, {"экран": 1}, stock), output)
+
+    def test_billingham(self):
+        registry = load()
+        graph = registry.snapshot("2021-11-03")
+        answer = explain(graph, "CF-CO2", reverse=True, detailed=True)
+        for expected in ("CF-CO2 → AL-UK → NIP-RES", "CF-CO2 → BOC-UK",
+                         "CF-CO2 → NIP-UK", "CF01", "CF05", "CF06", "2021-11-29"):
+            self.assertIn(expected, answer)
+        self.assertIn("Биллингеме", compare(graph, "AL-UK", "NIP-UK"))
+        self.assertNotIn("B093", registry.snapshot("2021-11-02").facts)
+        self.assertNotIn("B090", registry.snapshot("2022-02-01").facts)
+        earlier = "2021-11-03T23:59:59Z"
+        self.assertFalse(registry.snapshot("2021-11-03", earlier).facts)
+        self.assertIn("Источников 0.", coverage(registry, earlier))
 
     def test_milford(self):
         # B031 и N005. Целые округлённые млн м³/сутки по UK26, не прогноз.

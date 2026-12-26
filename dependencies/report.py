@@ -2,14 +2,15 @@
 from collections import Counter
 
 
-def coverage(registry):
-    cases = registry.records()
+def coverage(registry, known=None):
+    cases = registry.records(known)
+    sources = {key for r in cases.values() for key in r["evidence"]}
     counts = Counter(r["status"] for r in cases.values())
     sectors = Counter(r["sector"] for r in cases.values() if r["status"] != "narrowed")
     return (f"Ограничений {sum(sectors.values())}, подтверждено {counts['confirmed']}, "
             f"отдельно сужено {counts['narrowed']}. "
             f"Направлений с ≥5 случаями {sum(n >= 5 for n in sectors.values())}. "
-            f"Источников {len(registry.refs)}.")
+            f"Источников {len(sources)}.")
 
 
 def explain(graph, start, reverse=False, detailed=False):
@@ -42,7 +43,9 @@ def explain(graph, start, reverse=False, detailed=False):
 def compare(graph, left, right):
     ids = graph.common(left, right) if left in graph.objects and right in graph.objects else []
     if ids:
-        return (f"{left} и {right} имеют общие звенья: {', '.join(ids)}. "
-                "Проверьте доступность независимой партии на нужную дату.")
+        shared = ", ".join(f"{key} ({graph.objects[key]['label']})" for key in ids)
+        return (f"У {left} и {right} есть общие входы — {shared}. "
+                "Смена продавца на этих путях сохраняет общий риск. "
+                "Происхождение других партий, их остатки и квоты нужно проверить отдельно.")
     return (f"{left} и {right} — независимость неизвестна. "
             "Нужны происхождение партий, отдельные квоты и маршрут.")
