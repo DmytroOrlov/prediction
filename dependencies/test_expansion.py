@@ -1,0 +1,61 @@
+"""Длинные пути и контрольные вопросы партий расширения."""
+import re
+import unittest
+
+from .core import DATA, kits, load
+from .report import compare
+from .scenario import receipts
+
+DOCS = DATA.parents[1] / "docs/dependencies"
+
+
+def examples():
+    paths, common = (DOCS / "PATHS.md").read_text(encoding="utf-8").split("## Общая причина")
+
+    def rows(section):
+        return [tuple(map(str.strip, line.strip("|").split("|")))
+                for line in section.splitlines() if line.startswith("| ")][1:]
+
+    return rows(paths), rows(common)
+
+
+class Expansion(unittest.TestCase):
+    def test_examples(self):
+        registry = load()
+        paths, common = examples()
+        mechanisms = set()
+        for sector, on, start, end, why in paths:
+            graph = registry.snapshot(on)
+            chains = [p for p in graph.paths(start) if p.nodes[-1] == end and len(p.facts) >= 3]
+            self.assertTrue(chains, (start, end, on))
+            chain = chains[0]
+            self.assertNotIn(chain.facts, mechanisms)
+            mechanisms.add(chain.facts)
+            self.assertTrue(any(p.nodes == chain.nodes[::-1] for p in graph.paths(end, True)))
+            if "Межотраслевая" in why:
+                self.assertGreater(len({graph.facts[k]["sector"] for k in chain.facts}), 1)
+        for on, left, right, shared, why in common:
+            graph = registry.snapshot(on)
+            self.assertIn(shared, graph.common(left, right))
+            self.assertIn(shared, compare(graph, left, right))
+
+    def test_dossiers(self):
+        records = load().records()
+        docs = (DOCS / "CASES.md").read_text(encoding="utf-8")
+        ids = re.findall(r"^## (B\d+) ", docs, flags=re.MULTILINE)
+        self.assertTrue(ids)
+        self.assertEqual(len(ids), len(set(ids)))
+        for key in ids:
+            self.assertEqual(records[key]["status"], "confirmed")
+        for key in re.findall(r"\b[BN]\d{3}\b", docs):
+            self.assertIn(key, records)
+
+    def test_partial_and_joint(self):
+        # Синтетика. Из 20 альтернативных экранов 6 приняты для этой линии.
+        stock = receipts([("A", "экран", 90), ("B1", "экран", 6),
+                          ("B2", "другая спецификация", 14), ("C", "чип", 120)])
+        needs = {"экран": 1, "чип": 1}
+        self.assertEqual(kits(100, needs, stock), 96)
+        # При двух равных дефицитах улучшение каждого по отдельности незаметно.
+        for screens, chips, result in [(90, 90, 90), (100, 90, 90), (90, 100, 90), (100, 100, 100)]:
+            self.assertEqual(kits(100, needs, {"экран": screens, "чип": chips}), result)

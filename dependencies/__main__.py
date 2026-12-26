@@ -32,7 +32,8 @@ def main():
         else:
             print(explain(graph, "EPYC9654P", detailed=args.details))
             print(explain(graph, "ZEISS-OPT", reverse=True, detailed=args.details))
-            print("По продавцам EPYC без данных о партиях независимость неизвестна.")
+            print(compare(graph, "DELL-R6615-P", "HPE-DL345-P"))
+            print("Независимость складов продавцов без данных о партиях неизвестна.")
         if args.compare:
             print(compare(graph, *args.compare))
     except (ValueError, KeyError) as error:

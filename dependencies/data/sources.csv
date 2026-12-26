@@ -16,3 +16,29 @@ EIA23,EIA,analysis,2023-10-31,2026-12-26T01:31:54Z,https://www.eia.gov/todayinen
 EIA24,EIA,analysis,2024-02-21,2026-12-26T01:31:54Z,https://www.eia.gov/todayinenergy/detail.php?id=61443,Потоки энергоносителей из США через Панаму в январе
 BW23,BW LPG,primary,2024-03-27,2026-12-26T01:31:54Z,https://www.bwlpg.com/wp-content/uploads/2024/03/BW-LPG-Integrated-Annual-Report-2023.pdf,Годовой отчёт BW LPG за 2023 год
 WWA24,WWA,analysis,2024-05-01,2026-12-26T01:31:54Z,https://www.worldweatherattribution.org/low-water-levels-in-panama-canal-due-to-increasing-demand-exacerbated-by-el-nino-event/,Гидрологический разбор Эль-Ниньо и спроса на воду Панамы
+DELL23,Dell,primary,2023,2026-12-26T01:40:48Z,https://www.spec.org/cpu2017/results/res2023q1/cpu2017-20230113-33353.html,"SPEC CPU2017, PowerEdge R6615"
+HPE23,HPE,primary,2023-05-08,2026-12-26T01:40:48Z,https://tpc.org/results/individual_results/HPE/hpe~tpce~hpe_proliant_dl345_gen11~es~2023-05-08~v01.pdf,"TPC-E, DL345 Gen11"
+NV25,NVIDIA,primary,2025-02-26,2026-12-26T01:40:48Z,https://www.sec.gov/Archives/edgar/data/1045810/000104581025000023/nvda-20250126.htm,10-K NVIDIA за год до 26 января 2025
+TS25,TSMC,primary,2025-01-16,2026-12-26T01:40:48Z,https://investor.tsmc.com/english/encrypt/files/encrypt_file/reports/2025-01/84aeb15bbe33894365d33f52e027c5268ba95dcf/TSMC%204Q24%20Transcript.pdf,Результаты TSMC за IV квартал 2024
+COWOS,TSMC,primary,,2026-12-26T01:40:48Z,https://3dfabric.tsmc.com/english/dedicatedFoundry/technology/cowos.htm,Семейство CoWoS
+TECH25,TechInsights,analysis,2025-04-14,2026-12-26T01:40:48Z,https://www.techinsights.com/blog/techinsights-nvidia-hgx-b200-analysis-reveals-hbm3e-supplier-and-advanced-packaging-innovation,Разбор HGX B200
+H200,NVIDIA,primary,2023-11-13,2026-12-26T01:40:48Z,https://nvidianews.nvidia.com/news/nvidia-supercharges-hopper-the-worlds-leading-ai-computing-platform,Спецификация Hopper H200 при анонсе
+MIC24,Micron,primary,2024-02-26,2026-12-26T01:40:48Z,https://investors.micron.com/news/press-release/2024/Micron-Commences-Volume-Production-of-Industry-Leading-HBM3E-Solution-to-Accelerate-the-Growth-of-AI-02-26-2024/default.aspx,Запуск серийного производства HBM3E
+MIC8,Micron,primary,,2026-12-26T01:40:48Z,https://www.micron.com/products/memory/hbm/hbm3e,Статус поставки HBM3E 8H
+SK24,SK hynix,primary,2024-09-26,2026-12-26T01:40:48Z,https://news.skhynix.com/en/sk-hynix-begins-volume-production-of-the-world-first-12-layer-hbm3e/,Запуск 12-слойной памяти
+FORM24,FormFactor,primary,2025-02-21,2026-12-26T01:40:48Z,https://www.sec.gov/Archives/edgar/data/1039399/000103939925000023/form-20241228.htm,10-K FormFactor за 2024 год
+TEK,Tektronix,primary,,2026-12-26T01:40:48Z,https://www.tek.com/en/documents/whitepaper/probe-card-tutorial,Устройство зондовых карт
+REN3,Renesas,primary,2021-03-21,2026-12-26T01:40:48Z,https://www.renesas.com/en/about/newsroom/update-3-notice-regarding-semiconductor-manufacturing-factory-naka-factory-fire,"Нака, сообщение 3 о пожаре"
+REN10,Renesas,primary,2021-06-25,2026-12-26T01:40:48Z,https://www.renesas.com/en/about/press-room/update-10-notice-regarding-semiconductor-manufacturing-factory-naka-factory-fire-production-capacity,"Нака, сообщение 10 о восстановлении"
+AUTO21,Reuters,analysis,2021-03-21,2026-12-26T01:40:48Z,https://www.investing.com/news/stock-market-news/japanese-carmakers-assess-impact-of-fire-at-renesas-chip-plant-2452916,Опрос автопроизводителей и правительства Японии
+FORD21,Ford,primary,2021-04-28,2026-12-26T01:40:48Z,https://media.ford.com/content/dam/fordmedia/North%20America/US/2021/04/28/2021-ford-1q.pdf,"I квартал 2021, прогноз выпуска Ford"
+NE22,Reuters,analysis,2022-03-11,2026-12-26T01:40:48Z,https://www.investing.com/news/coronavirus/exclusiveukraine-halts-half-of-worlds-neon-output-for-chips-clouding-outlook-2782831,Интервью с Ingas и Cryoin
+TS22,TSMC,primary,2022-04-14,2026-12-26T01:40:48Z,https://investor.tsmc.com/english/encrypt/files/encrypt_file/reports/2022-04/117efb70077c0b21504d3da6c93aad1b111df971/TSMC%201Q22%20Transcript.pdf,Результаты TSMC за I квартал 2022
+SIA24,SIA-BCG,analysis,2024-05,2026-12-26T01:40:48Z,https://www.semiconductors.org/wp-content/uploads/2024/05/Report_Emerging-Resilience-in-the-Semiconductor-Supply-Chain.pdf,Emerging Resilience in the Semiconductor Supply Chain
+INT22,Intel,primary,2022-05-26,2026-12-26T01:40:48Z,https://download.intel.com/newsroom/archive/2025/en-us-2022-05-26-intel-taps-factory-network-to-overcome-substrate-shortages.pdf,Перенос операций с подложками во Вьетнам
+AJI,Ajinomoto,primary,,2026-12-26T01:40:48Z,https://www.ajinomoto.com/stories/sprinting-a-marathon-the-pioneering-technology-behind-todays-computer-brains,История разработки ABF
+MITS21,Mitsui Chemicals,primary,2021-05-26,2026-12-26T01:40:48Z,https://eu.mitsuichemicals.com/en/mci/mci-news/2021/2021_0526/index.htm,Промышленное производство защитных мембран
+METI19,METI,primary,2019-07-01,2026-12-26T01:40:48Z,https://www.meti.go.jp/policy/anpo/law_document/tutatu/190701_gaiyo.pdf,Изменение порядка лицензирования в Японии
+RIETI23,Makioka-Zhang,analysis,2023-03,2026-12-26T01:40:48Z,https://www.rieti.go.jp/jp/publications/dp/23e017.pdf,"RIETI 23-E-017, экспортный контроль и торговля"
+TCL21,TSMC,primary,,2026-12-26T01:40:48Z,https://esg.tsmc.com/en-US/file/public/2021-TCFDReport-e.pdf,Отчёт TCFD за 2021 год
+MIC23,Micron,primary,2023-12-20,2026-12-26T01:40:56Z,https://investors.micron.com/index.php/index.php/static-files/25b84c7c-7959-49ef-abb4-e81dea252f32,"I финансовый квартал 2024, квалификация HBM3E"
