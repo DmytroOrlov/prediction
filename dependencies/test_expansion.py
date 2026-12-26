@@ -120,6 +120,19 @@ class Expansion(unittest.TestCase):
         self.assertIn("10 МВА", explain(ireland, "IE-DC"))
         self.assertFalse(list(registry.snapshot("2026-05-21").paths("IE-DC")))
 
+    def test_trade_finance(self):
+        registry = load()
+        self.assertFalse(registry.snapshot("2015-04-30").common("BZ-BBL", "BZ-BBIL"))
+        on = "2024-03-01"
+        self.assertFalse(registry.snapshot(on, on + "T23:59:59Z").common("UA-EXIM", "UA-GAS"))
+        unity = registry.snapshot(on)
+        self.assertEqual({p.nodes[-1] for p in unity.paths("UA-DZ", reverse=True)},
+                         {"UA-EXIM", "UA-GAS"})
+        self.assertEqual({p.facts for p in unity.paths("UA-DZ", reverse=True)}, {("B142",)})
+        self.assertNotIn("B145", registry.snapshot("2023-04-13").facts)
+        self.assertEqual([p.facts for p in registry.snapshot("2021-03-01").paths("GS-COVER", True)],
+                         [("B150",)])
+
     def test_milford(self):
         # B031 и N005. Целые округлённые млн м³/сутки по UK26, не прогноз.
         gross = 217 + 88 + 113 + 174
