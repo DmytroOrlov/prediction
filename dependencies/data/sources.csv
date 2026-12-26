@@ -1,0 +1,18 @@
+id,origin,kind,published,retrieved,url,title
+AMD23,AMD,primary,2024-01-31,2026-12-26T01:31:54Z,https://ir.amd.com/financial-information/sec-filings/content/0000002488-24-000012/amd-20231230.htm,10-K AMD за 2023 год
+EPYC22,AMD,primary,2022-11-10,2026-12-26T01:31:54Z,https://www.amd.com/en/newsroom/press-releases/2022-11-10-offering-unmatched-performance-leadership-energy-.html,Линейка EPYC поколения 4
+IBM23,IBM,analysis,2023,2026-12-26T01:31:54Z,https://fg-bs.gi.de/fileadmin/FG/BS/Slides/2023/GI-WS-2023-chiplets-ibm.pdf,"GI Winter School, Chiplets"
+TS5,TSMC,primary,2019-04-03,2026-12-26T01:31:54Z,https://pr.tsmc.com/system/files/newspdf/THPGWQTHTH/NEWS_FILE_EN.pdf,Инфраструктура проектирования для 5 нм
+TS20,TSMC,primary,,2026-12-26T01:31:54Z,https://investor.tsmc.com/sites/ir/annual-report/2020/2020%20Annual%20Report_E.pdf,Годовой отчёт TSMC за 2020 год
+NXE,ASML,primary,,2026-12-26T01:31:54Z,https://www.asml.com/en/products/euv-lithography-systems,EUV lithography systems
+OECD25,OECD,analysis,2025-06-24,2026-12-26T01:31:54Z,https://www.oecd.org/content/dam/oecd/en/publications/reports/2025/06/mapping-the-semiconductor-value-chain_5ba52971/4154cdbf-en.pdf,"Mapping the semiconductor value chain, №182"
+AS24,ASML,primary,2025-03-05,2026-12-26T01:31:54Z,https://ourbrand.asml.com/m/1d935e9653a216d7/original/2024-Annual-Report-based-on-IFRS.pdf,Отчёт за 2024 год по МСФО
+ZE20,ZEISS,primary,,2026-12-26T01:31:54Z,https://www.zeiss.com/semiconductor-manufacturing-technology/c/2020-deutscher-zukunftspreis-euv-won-by-zeiss-smt.html,"Deutscher Zukunftspreis 2020, разработчики EUV"
+TR24,TRUMPF,primary,2024-10-17,2026-12-26T01:31:54Z,https://www.trumpf.com/filestorage/TRUMPF_Master/Corporate/Annual_report/Current/TRUMPF-Annual-Report-2023-24.pdf,Отчёт за 2023/24 год
+IEA26,IEA,analysis,2026-07-16,2026-12-26T01:31:54Z,https://www.iea.org/reports/global-critical-minerals-outlook-2026/executive-summary,"Global Critical Minerals Outlook 2026, резюме"
+ACP48,ACP,primary,2023-10-30,2026-12-26T01:31:54Z,https://pancanal.com/wp-content/uploads/2023/01/ADV48-2023-Reduction-in-Transits-Due-to-the-Ongoing-Deficit-in-Precipitation-in-the-Canal-Watershed.pdf,Извещение A-48-2023
+ACP54,ACP,primary,2023-12-15,2026-12-26T01:31:54Z,https://pancanal.com/wp-content/uploads/2023/01/ADV54-2023-Increase-in-the-Number-of-Booking-Slots-in-the-Panamax-and-Neopanamax-Locks-and-Other-Modifications-to-the-Transit-Reservation-System.pdf,Извещение A-54-2023
+EIA23,EIA,analysis,2023-10-31,2026-12-26T01:31:54Z,https://www.eia.gov/todayinenergy/detail.php?id=60842,Задержки и ставки фрахта в Панаме
+EIA24,EIA,analysis,2024-02-21,2026-12-26T01:31:54Z,https://www.eia.gov/todayinenergy/detail.php?id=61443,Потоки энергоносителей из США через Панаму в январе
+BW23,BW LPG,primary,2024-03-27,2026-12-26T01:31:54Z,https://www.bwlpg.com/wp-content/uploads/2024/03/BW-LPG-Integrated-Annual-Report-2023.pdf,Годовой отчёт BW LPG за 2023 год
+WWA24,WWA,analysis,2024-05-01,2026-12-26T01:31:54Z,https://www.worldweatherattribution.org/low-water-levels-in-panama-canal-due-to-increasing-demand-exacerbated-by-el-nino-event/,Гидрологический разбор Эль-Ниньо и спроса на воду Панамы
