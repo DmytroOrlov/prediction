@@ -1,0 +1,94 @@
+Event_ID,scope,direction,degree,status
+E11213,передовая логика,UP,0,UNLINKED_REVIEW
+E11214,передовая логика,DOWN,0,UNLINKED_REVIEW
+E11215,HBM,UP,0,UNLINKED_REVIEW
+E11216,HBM,DOWN,0,UNLINKED_REVIEW
+E11217,литография EUV,UP,0,UNLINKED_REVIEW
+E11218,литография EUV,DOWN,0,UNLINKED_REVIEW
+E11219,неодимовые магниты,UP,0,UNLINKED_REVIEW
+E11220,неодимовые магниты,DOWN,0,UNLINKED_REVIEW
+E11221,галлий,UP,0,UNLINKED_REVIEW
+E11222,галлий,DOWN,0,UNLINKED_REVIEW
+E11223,германий,UP,0,UNLINKED_REVIEW
+E11224,германий,DOWN,0,UNLINKED_REVIEW
+E11225,графит анодного качества,UP,0,UNLINKED_REVIEW
+E11226,графит анодного качества,DOWN,0,UNLINKED_REVIEW
+E11227,литиевые химикаты,UP,0,UNLINKED_REVIEW
+E11228,литиевые химикаты,DOWN,0,UNLINKED_REVIEW
+E11229,кобальт рафинированный,UP,0,UNLINKED_REVIEW
+E11230,кобальт рафинированный,DOWN,0,UNLINKED_REVIEW
+E11231,трансформаторы высокой мощности,UP,0,UNLINKED_REVIEW
+E11232,трансформаторы высокой мощности,DOWN,0,UNLINKED_REVIEW
+E11233,инсулин,UP,0,UNLINKED_REVIEW
+E11234,инсулин,DOWN,0,UNLINKED_REVIEW
+E11235,вакцинные адъюванты,UP,0,UNLINKED_REVIEW
+E11236,вакцинные адъюванты,DOWN,0,UNLINKED_REVIEW
+E11315,межбанковские расчёты,UP,0,UNLINKED_REVIEW
+E11316,межбанковские расчёты,DOWN,0,UNLINKED_REVIEW
+E11317,электросети,UP,0,UNLINKED_REVIEW
+E11318,электросети,DOWN,0,UNLINKED_REVIEW
+E11319,водоснабжение,UP,0,UNLINKED_REVIEW
+E11320,водоснабжение,DOWN,0,UNLINKED_REVIEW
+E11321,авиационные системы,UP,0,UNLINKED_REVIEW
+E11322,авиационные системы,DOWN,0,UNLINKED_REVIEW
+E11323,облачные центры,UP,0,UNLINKED_REVIEW
+E11324,облачные центры,DOWN,0,UNLINKED_REVIEW
+E11325,морские порты,UP,0,UNLINKED_REVIEW
+E11326,морские порты,DOWN,0,UNLINKED_REVIEW
+E11327,железнодорожная сигнализация,UP,0,UNLINKED_REVIEW
+E11328,железнодорожная сигнализация,DOWN,0,UNLINKED_REVIEW
+E11329,больницы,UP,0,UNLINKED_REVIEW
+E11330,больницы,DOWN,0,UNLINKED_REVIEW
+E15109,полупроводники,UP,0,UNLINKED_REVIEW
+E15110,полупроводники,DOWN,0,UNLINKED_REVIEW
+E15111,автокомпоненты,UP,0,UNLINKED_REVIEW
+E15112,автокомпоненты,DOWN,0,UNLINKED_REVIEW
+E15113,медицинские изделия,UP,0,UNLINKED_REVIEW
+E15114,медицинские изделия,DOWN,0,UNLINKED_REVIEW
+E15115,фармацевтические субстанции,UP,0,UNLINKED_REVIEW
+E15116,фармацевтические субстанции,DOWN,0,UNLINKED_REVIEW
+E15117,силовые трансформаторы,UP,0,UNLINKED_REVIEW
+E15118,силовые трансформаторы,DOWN,0,UNLINKED_REVIEW
+E15119,авиационные компоненты,UP,0,UNLINKED_REVIEW
+E15120,авиационные компоненты,DOWN,0,UNLINKED_REVIEW
+E15121,специальная химия,UP,0,UNLINKED_REVIEW
+E15122,специальная химия,DOWN,0,UNLINKED_REVIEW
+E15123,промышленные контроллеры,UP,0,UNLINKED_REVIEW
+E15124,промышленные контроллеры,DOWN,0,UNLINKED_REVIEW
+E14343,фоторезисты EUV,UP,0,UNLINKED_REVIEW
+E14344,фоторезисты EUV,DOWN,0,UNLINKED_REVIEW
+E14345,кремниевые пластины 300 мм,UP,0,UNLINKED_REVIEW
+E14346,кремниевые пластины 300 мм,DOWN,0,UNLINKED_REVIEW
+E14347,фотошаблоны,UP,0,UNLINKED_REVIEW
+E14348,фотошаблоны,DOWN,0,UNLINKED_REVIEW
+E14349,специальные газы,UP,0,UNLINKED_REVIEW
+E14350,специальные газы,DOWN,0,UNLINKED_REVIEW
+E14351,CMP суспензии,UP,0,UNLINKED_REVIEW
+E14352,CMP суспензии,DOWN,0,UNLINKED_REVIEW
+E14353,медные мишени,UP,0,UNLINKED_REVIEW
+E14354,медные мишени,DOWN,0,UNLINKED_REVIEW
+E14355,диэлектрические прекурсоры,UP,0,UNLINKED_REVIEW
+E14356,диэлектрические прекурсоры,DOWN,0,UNLINKED_REVIEW
+E14357,травильные реагенты,UP,0,UNLINKED_REVIEW
+E14358,травильные реагенты,DOWN,0,UNLINKED_REVIEW
+E11277,Ормузский пролив,UP,0,UNLINKED_REVIEW
+E11278,Ормузский пролив,DOWN,0,UNLINKED_REVIEW
+E11279,Малаккский пролив,UP,0,UNLINKED_REVIEW
+E11280,Малаккский пролив,DOWN,0,UNLINKED_REVIEW
+E11281,Суэцкий канал,UP,0,UNLINKED_REVIEW
+E11282,Суэцкий канал,DOWN,0,UNLINKED_REVIEW
+E11283,Панамский канал,UP,0,UNLINKED_REVIEW
+E11284,Панамский канал,DOWN,0,UNLINKED_REVIEW
+E11285,Баб-эль-Мандебский пролив,UP,0,UNLINKED_REVIEW
+E11286,Баб-эль-Мандебский пролив,DOWN,0,UNLINKED_REVIEW
+E11287,Датские проливы,UP,0,UNLINKED_REVIEW
+E11288,Датские проливы,DOWN,0,UNLINKED_REVIEW
+E11289,Босфор и Дарданеллы,UP,0,UNLINKED_REVIEW
+E11290,Босфор и Дарданеллы,DOWN,0,UNLINKED_REVIEW
+E15069,Азия–Европа: морская и железнодорожная альтернатива,OCCURRENCE,0,UNLINKED_REVIEW
+E15070,США: железная дорога и баржи для зерна,OCCURRENCE,0,UNLINKED_REVIEW
+E15071,Европа: речной и железнодорожный путь,OCCURRENCE,0,UNLINKED_REVIEW
+E15072,Канада: альтернативные экспортные железнодорожные коридоры,OCCURRENCE,0,UNLINKED_REVIEW
+E15073,мультиоблачные платёжные сервисы,OCCURRENCE,0,UNLINKED_REVIEW
+E15074,мультиоблачные брокерские сервисы,OCCURRENCE,0,UNLINKED_REVIEW
+E15075,мультиоблачные логистические сервисы,OCCURRENCE,0,UNLINKED_REVIEW
