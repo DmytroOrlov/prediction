@@ -1,0 +1,51 @@
+"""Учебный суточный баланс R-003. Не использует эмпирический реестр."""
+from collections import Counter, namedtuple
+from datetime import date, timedelta
+from pathlib import Path
+
+from .core import Registry, kits, read_json, require
+
+EXAMPLE = Path(__file__).parent / "synthetic/r003.json"
+Result = namedtuple("Result", "output first_shortage remaining")
+
+
+def receipts(lots):
+    """Факт приёмки (ID накладной, группа, штуки). Повторное сообщение не пополняет склад."""
+    total, seen = Counter(), {}
+    for key, group, units in lots:
+        require(key and group and type(units) is int and units >= 0, "Некорректная партия")
+        if key in seen:
+            require(seen[key] == (group, units), f"{key}: противоречивые приёмки")
+            continue
+        seen[key] = (group, units)
+        total[group] += units
+    return total
+
+
+def r003(extra_from=None, *, normal=False, opening=None):
+    data = read_json(EXAMPLE)
+    registry = Registry(synthetic=True).add(data)
+    s = data["scenario"]
+    start = date.fromisoformat(s["start"])
+    stock = s["opening"] if opening is None else opening
+    total, first = 0, None
+    for d in range(1, s["days"] + 1):
+        graph = registry.snapshot((start + timedelta(days=d - 1)).isoformat())
+        quotas = s["quotas"].copy()
+        if normal:
+            quotas["F"] = s["normal"]
+        if extra_from is None or d < extra_from:
+            quotas["H"] = 0
+        amount = graph.available("LINE", "чип", quotas)
+        require(amount is not None, "В учебном примере не задано поступление")
+        stock += receipts([(f"приёмка-{d}", "чип", amount)])["чип"]
+        output = kits(min(s["plan"], s["capacity"]), {"чип": s["need"]}, {"чип": stock})
+        stock -= output * s["need"]
+        total += output
+        if output < s["plan"] and first is None:
+            first = d
+    return Result(total, first, stock)
+
+
+def deadline():
+    return r003().first_shortage - read_json(EXAMPLE)["scenario"]["delay"]

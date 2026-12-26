@@ -1,0 +1,164 @@
+{
+  "objects": {
+    "LINE": {
+      "role": "process",
+      "label": "Сборка"
+    },
+    "A": {
+      "role": "process",
+      "label": "Продавец A"
+    },
+    "B": {
+      "role": "process",
+      "label": "Продавец B"
+    },
+    "C": {
+      "role": "process",
+      "label": "Резерв"
+    },
+    "F": {
+      "role": "resource",
+      "label": "Общая квота"
+    },
+    "H": {
+      "role": "resource",
+      "label": "Независимая квота"
+    }
+  },
+  "records": [
+    {
+      "id": "T-LINE-A",
+      "sector": "Учебный пример",
+      "family": "R-003",
+      "product": "Чип",
+      "stage": "чип",
+      "scope": "LINE через A",
+      "since": "2000-01-01",
+      "until": "2000-01-15",
+      "status": "test",
+      "recorded": "2000-01-01T00:00:00Z",
+      "use": "Совместимая деталь",
+      "limit": "Квота на сутки",
+      "check": "Проверить срок переключения",
+      "evidence": {},
+      "consumers": [
+        "LINE"
+      ],
+      "source": "A"
+    },
+    {
+      "id": "T-LINE-B",
+      "sector": "Учебный пример",
+      "family": "R-003",
+      "product": "Чип",
+      "stage": "чип",
+      "scope": "LINE через B",
+      "since": "2000-01-01",
+      "until": "2000-01-15",
+      "status": "test",
+      "recorded": "2000-01-01T00:00:00Z",
+      "use": "Совместимая деталь",
+      "limit": "Квота на сутки",
+      "check": "Проверить срок переключения",
+      "evidence": {},
+      "consumers": [
+        "LINE"
+      ],
+      "source": "B"
+    },
+    {
+      "id": "T-LINE-C",
+      "sector": "Учебный пример",
+      "family": "R-003",
+      "product": "Чип",
+      "stage": "чип",
+      "scope": "LINE через C",
+      "since": "2000-01-01",
+      "until": "2000-01-15",
+      "status": "test",
+      "recorded": "2000-01-01T00:00:00Z",
+      "use": "Совместимая деталь",
+      "limit": "Квота на сутки",
+      "check": "Проверить срок переключения",
+      "evidence": {},
+      "consumers": [
+        "LINE"
+      ],
+      "source": "C"
+    },
+    {
+      "id": "T-A-F",
+      "sector": "Учебный пример",
+      "family": "R-003",
+      "product": "Чип",
+      "stage": "чип",
+      "scope": "A через F",
+      "since": "2000-01-01",
+      "until": "2000-01-15",
+      "status": "test",
+      "recorded": "2000-01-01T00:00:00Z",
+      "use": "Совместимая деталь",
+      "limit": "Квота на сутки",
+      "check": "Проверить срок переключения",
+      "evidence": {},
+      "consumers": [
+        "A"
+      ],
+      "source": "F"
+    },
+    {
+      "id": "T-B-F",
+      "sector": "Учебный пример",
+      "family": "R-003",
+      "product": "Чип",
+      "stage": "чип",
+      "scope": "B через F",
+      "since": "2000-01-01",
+      "until": "2000-01-15",
+      "status": "test",
+      "recorded": "2000-01-01T00:00:00Z",
+      "use": "Совместимая деталь",
+      "limit": "Квота на сутки",
+      "check": "Проверить срок переключения",
+      "evidence": {},
+      "consumers": [
+        "B"
+      ],
+      "source": "F"
+    },
+    {
+      "id": "T-C-H",
+      "sector": "Учебный пример",
+      "family": "R-003",
+      "product": "Чип",
+      "stage": "чип",
+      "scope": "C через H",
+      "since": "2000-01-01",
+      "until": "2000-01-15",
+      "status": "test",
+      "recorded": "2000-01-01T00:00:00Z",
+      "use": "Совместимая деталь",
+      "limit": "Квота на сутки",
+      "check": "Проверить срок переключения",
+      "evidence": {},
+      "consumers": [
+        "C"
+      ],
+      "source": "H"
+    }
+  ],
+  "scenario": {
+    "start": "2000-01-01",
+    "days": 14,
+    "plan": 100,
+    "capacity": 100,
+    "need": 1,
+    "opening": 200,
+    "normal": 100,
+    "quotas": {
+      "F": 80,
+      "H": 20
+    },
+    "delay": 4
+  }
+}

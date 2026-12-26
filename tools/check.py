@@ -28,4 +28,6 @@ with zipfile.ZipFile(io.BytesIO(graph.archive())) as z:
         graph.INDEX = saved
 for folder in ("pilot","pilot/previous"):
     subprocess.run([sys.executable,"-m","unittest"],cwd=root/folder,check=True)
-print("OK: graph, index, pilot joins, docs, pilot and historical tests")
+subprocess.run([sys.executable, "-m", "unittest", "discover", "-v", "-s", "dependencies", "-t", "."],
+               cwd=root, check=True)
+print("OK: graph, index, pilot joins, docs, pilot and historical tests, dependencies")
