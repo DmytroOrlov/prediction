@@ -70,3 +70,26 @@ CEC19,CEC,primary,2019-05-15,2026-12-26T01:46:52Z,https://efiling.energy.ca.gov/
 CEC16,CEC,primary,2016-01,2026-12-26T01:46:52Z,https://www.energy.ca.gov/sites/default/files/2020-01/2016-01_Petroleum_Watch_ada.pdf,Petroleum Watch за январь 2016
 CSB17,CSB,primary,2017-05,2026-12-26T01:46:52Z,https://www.csb.gov/assets/1/20/exxonmobil_report_for_public_release.pdf?15813=,Расследование аварии в Торрансе
 EIA26,EIA,analysis,2026-03-03,2026-12-26T01:46:52Z,https://www.eia.gov/international/analysis/special-topics/World_Oil_Transit_Chokepoints,"Морские проходы, нефть и СПГ"
+ZRA23,Zambezi River Authority,primary,2023-12-28,2026-12-26T01:53:57Z,https://www.zambezira.org/media-centre/press-release/water-allocation-power-generation-kariba-20232024-hydrological-year,Распределение воды на 2024 год
+ZRA24,Zambezi River Authority,primary,,2026-12-26T01:53:57Z,https://www.zambezira.org/sites/default/files/ZAMBEZI%20RIVER%20AUTHORITY%202024%20ANNUAL%20REPORT_FINAL.pdf,Отчёт за 2024 год
+ZES24,ZESCO,primary,,2026-12-26T01:53:57Z,https://www.zesco.co.zm/assets/documents/annual_reports/2024_Integrated_Report_ZESCO.pdf,Интегрированный отчёт за 2024 год
+ZMIN24,Минэнерго Замбии,primary,2024-05-24,2026-12-26T01:53:57Z,https://www.cabinet.gov.zm/newsite/wp-content/uploads/2024/05/PRESS-RELEASE-on-Loadshedding-24.05.241.pdf,Баланс мощности и ограничение нагрузки
+ZWB25,World Bank,analysis,2025-07,2026-12-26T01:53:57Z,https://documents1.worldbank.org/curated/en/099062725095023804/pdf/P507170-f1945747-24af-4b28-9cd0-697e4db7b237.pdf,Экономика Замбии и последствия засухи
+ZQ2,First Quantum,primary,2024-07-24,2026-12-26T01:53:57Z,https://www.first-quantum.com/wp-content/uploads/2025/04/FINAL-CORRECTED-TRANSCRIPT_-First-Quantum-Minerals-Ltd-FM-CA-Q2-2024-Earnings-Call-24-July-2024-9_00-AM-ET.pdf,Вопросы по итогам II квартала 2024
+ZQ3,First Quantum,primary,2024-10-23,2026-12-26T01:53:57Z,https://www.first-quantum.com/wp-content/uploads/2025/04/20241023-Q3-2024-Earnings-Transcript.pdf,Вопросы по итогам III квартала 2024
+ZES8,ZESCO,primary,2024-08-27,2026-12-26T01:53:57Z,https://zesco.co.zm/assets/documents/media_releases/ZESCO_POWER_SUPPLY_UPDATE_OF_27_AUGUST_2024.pdf,Доступность импорта через Намибию
+ZES9,ZESCO,primary,2024-09-11,2026-12-26T01:53:57Z,https://zesco.co.zm/assets/documents/media_releases/ZESCO_Power_Supply_Update_and_Outlook_Final.pdf,Поставки из Мозамбика и ремонт Maamba
+FR22,EDF,primary,2022-11,2026-12-26T01:53:57Z,https://www.edf.fr/sites/groupe/files/2022-11/EDF%20-%20Note%20de%20synth%C3%A8se%20-%20Bilan%20%C3%A9t%C3%A9%202022.pdf,Летняя выработка и водные ограничения
+ASN22,ASN,primary,2022-08-08,2026-12-26T01:53:57Z,https://reglementation-controle.asnr.fr/information/archives-des-actualites/modification-temporaire-des-prescriptions-encadrant-les-rejets-thermiques-de-5-centrales-nucleaires,Временные условия тепловых сбросов
+TX20,ERCOT,primary,2020-11-05,2026-12-26T01:53:57Z,https://www.ercot.com/files/docs/2020/11/05/SARA-FinalWinter2020-2021.pdf,Оценка достаточности мощности на зиму 2020/21
+TX21,ERCOT,primary,2021-04-27,2026-12-26T01:53:57Z,https://www.ercot.com/files/docs/2021/04/28/ERCOT_Winter_Storm_Generator_Outages_By_Cause_Updated_Report_4.27.21.pdf,Уточнённая разбивка причин простоя в феврале
+TXFED,Federal Reserve Bank of Dallas,analysis,2021-04-01,2026-12-26T01:53:57Z,https://www.dallasfed.org/research/economics/2021/0401,Причины продолжительных отключений
+TXEIA,IHS Markit,analysis,2021-02-25,2026-12-26T01:53:57Z,https://www.eia.gov/TodayinEnergy/detail.php?id=46896,EIA о суточных оценках добычи газа в Техасе
+TXFER,FERC-NERC,primary,2021-11,2026-12-26T01:53:57Z,https://www.ferc.gov/sites/default/files/2021-12/Cold%20Weather%20Report_%202021_120821.pdf,Расследование зимнего спада выработки в южных штатах
+GR25,IEA,primary,2025-02-25,2026-12-26T01:53:57Z,https://www.iea.org/reports/building-the-future-transmission-grid/executive-summary,Опрос поставщиков оборудования сетей передачи
+DIST,DOE,primary,,2026-12-26T01:53:57Z,https://www.energy.gov/oe/supply-chain-and-market-analysis,Ассортимент распределительных трансформаторов
+LPT24,DOE,analysis,2024-07,2026-12-26T01:53:57Z,https://www.energy.gov/sites/default/files/2024-10/EXEC-2022-001242%20-%20Large%20Power%20Transformer%20Resilience%20Report%20signed%20by%20Secretary%20Granholm%20on%207-10-24.pdf,Устойчивость поставок крупных силовых трансформаторов
+NESO25,NESO,primary,2025-12-08,2026-12-26T01:53:57Z,https://www.neso.energy/neso-implements-electricity-grid-connection-reforms-unlock-investment-great-britain,Новая очередь подключения в Великобритании
+CMP435,Ofgem,primary,2025-04-15,2026-12-26T01:53:57Z,https://www.ofgem.gov.uk/sites/default/files/2025-04/CMP435-Final-Decision.pdf,Правила Gate 2 для существующей очереди
+SPP23,Berkeley Lab,analysis,2023-04-27,2026-12-26T01:53:57Z,https://emp.lbl.gov/news/spp-data-show-rising-network-upgrade,Оценка затрат на присоединение в SPP
+BAL25,NESO,primary,2025-06,2026-12-26T01:53:57Z,https://www.neso.energy/document/362561/download,Затраты на балансирование за 2024/25
