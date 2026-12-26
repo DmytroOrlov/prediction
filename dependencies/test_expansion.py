@@ -92,6 +92,34 @@ class Expansion(unittest.TestCase):
         self.assertFalse(registry.snapshot("2021-11-03", earlier).facts)
         self.assertIn("Источников 0.", coverage(registry, earlier))
 
+    def test_tonga_repairs(self):
+        registry = load()
+        on = "2022-02-23"
+        graph = registry.snapshot(on)
+        self.assertIn("неизвестна", compare(graph, "TO-DIGI", "TO-TCC"))
+        self.assertEqual([p.facts for p in graph.paths("TO-OUT")], [("B122",)])
+        self.assertFalse(list(graph.paths("TO-SPEC", reverse=True)))
+        # Отзыв допуска B123 не должен менять результат до записи исправления.
+        prior = registry.snapshot(on, "2026-12-26T11:47:59Z")
+        self.assertIn(("B122", "B123"), [p.facts for p in prior.paths("TO-OUT")])
+        self.assertNotIn("B123", registry.snapshot(on, "2026-12-26T11:48:00Z").facts)
+        self.assertNotIn("B122", registry.snapshot("2023-07-12").facts)
+
+    def test_service_limits(self):
+        registry = load()
+        ghana = registry.snapshot("2024-03-14")
+        self.assertEqual(ghana.common("GH-TEL", "GH-MTN"), ["GH-ACE"])
+        self.assertNotIn("B127", ghana.facts)
+        self.assertNotIn("N009", ghana.facts)
+        self.assertFalse(registry.snapshot("2024-03-15").common("GH-TEL", "GH-MTN"))
+        delta = registry.snapshot("2024-07-20")
+        self.assertEqual([p.facts for p in delta.paths("DA-FLT")], [("B129",)])
+        ireland = registry.snapshot("2026-05-20")
+        self.assertEqual({p.nodes[-1] for p in ireland.paths("IE-DC")},
+                         {"IE-DISP", "IE-GREEN", "IE-SITE"})
+        self.assertIn("10 МВА", explain(ireland, "IE-DC"))
+        self.assertFalse(list(registry.snapshot("2026-05-21").paths("IE-DC")))
+
     def test_milford(self):
         # B031 и N005. Целые округлённые млн м³/сутки по UK26, не прогноз.
         gross = 217 + 88 + 113 + 174
