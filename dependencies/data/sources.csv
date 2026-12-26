@@ -93,3 +93,36 @@ NESO25,NESO,primary,2025-12-08,2026-12-26T01:53:57Z,https://www.neso.energy/neso
 CMP435,Ofgem,primary,2025-04-15,2026-12-26T01:53:57Z,https://www.ofgem.gov.uk/sites/default/files/2025-04/CMP435-Final-Decision.pdf,Правила Gate 2 для существующей очереди
 SPP23,Berkeley Lab,analysis,2023-04-27,2026-12-26T01:53:57Z,https://emp.lbl.gov/news/spp-data-show-rising-network-upgrade,Оценка затрат на присоединение в SPP
 BAL25,NESO,primary,2025-06,2026-12-26T01:53:57Z,https://www.neso.energy/document/362561/download,Затраты на балансирование за 2024/25
+MMGR,MMG,primary,2015-06-10,2026-12-26T01:59:44Z,https://www.mmg.com/investors/news-centre/las-bambas-rail-transportation-agreement-signed-d16/,Соглашение о вывозе концентрата
+MMLB,MMG,primary,,2026-12-26T01:59:44Z,https://www.mmg.com/operations/las-bambas/,Транспорт и инфраструктура Las Bambas
+PE23,OSITRAN,primary,2024-06,2026-12-26T01:59:44Z,https://www.ositran.gob.pe/anterior/wp-content/uploads/2024/07/id-fetransa-2023.pdf,Регулятор о Ferrocarril del Sur за 2023 год
+MAT23,OSITRAN,primary,2024-06,2026-12-26T01:59:44Z,https://www.ositran.gob.pe/anterior/wp-content/uploads/2024/07/id-tisur-2023.pdf,Регулятор о терминале Матарани за 2023 год
+PRC,PeruRail,primary,,2026-12-26T01:59:44Z,https://www.perurail.com/es/cargo/preguntas-frecuentes/,Стыковка автомобильной и железнодорожной перевозки
+CEP19,CEPLAN,analysis,2019-12,2026-12-26T01:59:44Z,https://geo.ceplan.gob.pe/uploads/2019_CEPLAN_El_cluster_productivo_del_cobre_en_el_sur_del_Peru.pdf,Медный кластер юга Перу
+MMQ4,MMG,primary,2023-01-31,2026-12-26T01:59:44Z,https://www.mmg.com/content/uploads/2023/01/e_2023-01-31_4QTR-Production-Report.pdf,Вывоз и запасы на конец 2022 года
+MMQ1,MMG,primary,2023-04-26,2026-12-26T01:59:44Z,https://www.mmg.com/content/uploads/2023/04/e_2023-04-26_1QTR-Production-Report.pdf,Операции I квартала 2023 года
+MM23,MMG,primary,2024,2026-12-26T01:59:44Z,https://www.mmg.com/content/uploads/2024/05/e_c-Annual-Report-for-the-year-ended-31-December-2023.pdf,Годовой отчёт MMG за 2023 год
+INE23,INEI,analysis,2024-02,2026-12-26T01:59:44Z,https://www1.inei.gob.pe/media/MenuRecursivo/boletines/02-informe-tecnico-produccion-nacional-diciembre-2023.pdf,Национальное производство Перу в декабре и за 2023 год
+CV24,Freeport-McMoRan,primary,2025,2026-12-26T01:59:44Z,https://www.sec.gov/Archives/edgar/data/831259/000083125925000006/a2024trscerroverde-finalxp.pdf,Технический отчёт Cerro Verde на конец 2024 года
+SEDAR,SEDAPAR,primary,,2026-12-26T01:59:44Z,https://cdn.www.gob.pe/uploads/document/file/5413543/4840120-plan-maestro-optimizado-pmo-2020-2049%282%29.pdf?v=1746021023,Система водоотведения Арекипы на 2020–2049 годы
+CVWB,World Bank,analysis,2019,2026-12-26T01:59:44Z,https://documents1.worldbank.org/curated/en/919231576609000366/pdf/Wastewater-From-Waste-to-Resource-The-Case-of-Arequipa-Peru.pdf,Повторное использование воды в Арекипе
+PA06,First Quantum,primary,2023-02-06,2026-12-26T01:59:44Z,https://www.first-quantum.com/news/first-quantum-minerals-provides-update-on-status-of-cobre-panama-and-the-punta-rincon-port/,Уведомление о распоряжении портовой администрации
+PA20,First Quantum,analysis,2023-02-20,2026-12-26T01:59:44Z,https://www.tvn-2.com/nacionales/minera-panama-pide-autorizacion-cargar-cobre-puerto-gobierno_1_2037106.html,TVN Panamá о письме Minera от 19 февраля
+PA23,First Quantum,primary,2023-02-23,2026-12-26T01:59:44Z,https://www.first-quantum.com/news/first-quantum-minerals-announces-the-suspension-of-ore-processing-operations-at-cobre-panama/,Приостановка переработки руды в Панаме
+PAQ2,First Quantum,primary,2023-07-25,2026-12-26T01:59:44Z,https://www.first-quantum.com/wp-content/uploads/2025/04/Q2-2023-FQM-Management-s-Discussion-Analysis-FINAL.pdf,Обзор полугодия и восстановление экспорта
+PAES,La Estrella de Panamá,analysis,2023-02-03,2026-12-26T01:59:44Z,https://www.laestrella.com.pa/panama/nacional/ordena-minera-suspender-operaciones-BFLE485488,Позиция AMP и обжалование предписания
+PAUN,Utramipa,primary,2023-03-01,2026-12-26T01:59:44Z,https://www.prensa.com/economia/trabajadores-de-minera-panama-piden-la-reanudacion-de-operaciones/,La Prensa о свидетельстве профсоюза в порту
+PAMEF,MEF Panamá,primary,,2026-12-26T01:59:44Z,https://www.mef.gob.pa/wp-content/uploads/2024/06/MEF-DAES-Informe-Economico-y-Social-primer-trimestre-2023.pdf,Панамская внешняя торговля за I квартал 2023 года
+PACP,First Quantum,primary,2023-11-13,2026-12-26T01:59:44Z,https://www.first-quantum.com/news/first-quantum-provides-operational-update-at-cobre-panama/,Ограничение работы обогатительных линий
+PANOV,First Quantum,primary,2023-11-28,2026-12-26T01:59:44Z,https://www.first-quantum.com/news/first-quantum-provides-update-on-cobre-panama-2/,Остановка и режим поддержания оборудования
+PACS,Corte Suprema de Justicia de Panamá,primary,2023,2026-12-26T01:59:44Z,https://www.organojudicial.gob.pa/uploads/blogs.dir/1/2024/01/430/fotos-frecuentes/ivstitia-sep-dic-2023.pdf,Бюллетень судебной власти Панамы за сентябрь–декабрь
+PATV,TVN Panamá,analysis,2023-11-07,2026-12-26T01:59:44Z,https://www.tvn-2.com/nacionales/lancha-productores-volcan-transportaron-mercancia-merca-chitre-por-mar_1_2090016.html,Состояние овощей на разгрузке в Читре
+LY25,Lynas,primary,2025-08-28,2026-12-26T01:59:44Z,https://announcements.asx.com.au/asxpdf/20250828/pdf/06ngtkbmf2fb5g.pdf,Годовая отчётность Lynas 2025
+LYOUT,Lynas,primary,2025-11-25,2026-12-26T01:59:44Z,https://announcements.asx.com.au/asxpdf/20251125/pdf/06sg359jtpncc0.pdf,Предупреждение о потерях производства в Калгурли
+LYQ,Lynas,primary,2026-01-21,2026-12-26T01:59:44Z,https://announcements.asx.com.au/asxpdf/20260121/pdf/06vftmrczy22tp.pdf,Производство за октябрь–декабрь 2025
+LY22,Lynas,primary,2022-10-27,2026-12-26T01:59:44Z,https://announcements.asx.com.au/asxpdf/20221027/pdf/45gtbj5pd297zy.pdf,Производство за июль–сентябрь 2022
+AU25,Department of Industry Australia,analysis,2025-03,2026-12-26T01:59:44Z,https://www.industry.gov.au/sites/default/files/2025-03/resources-and-energy-quarterly-march-2025.pdf,Обзор сырьевых рынков и вывоза редкоземельных продуктов
+WPOW,Western Power,primary,2023-09,2026-12-26T01:59:44Z,https://www.westernpower.com.au/siteassets/documents/transmission-system-plan-2023-20230929.pdf,План развития передачи в Западной Австралии 2023
+ABCK,ABC Goldfields,analysis,2026-07-29,2026-12-26T01:59:44Z,https://www.abc.net.au/news/2026-07-29/northern-star-spearheads-energy-transition-at-kalgoorlie/106966380,Электропитание района Калгурли
+SOJ26,Sojitz,primary,2026-03-13,2026-12-26T01:59:44Z,https://www.sojitz.com/en/news/article/20260313.html,Соглашения JARE и импорт из Австралии
+JOG23,JOGMEC,primary,2023-03-07,2026-12-26T01:59:44Z,https://www.jogmec.go.jp/news/release/release_01075.html,Распределение диспрозия и тербия для Японии

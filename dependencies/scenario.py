@@ -22,6 +22,19 @@ def receipts(lots):
     return total
 
 
+def receipts_by(day, shipments):
+    """Накопленные поступления к сборке. Без отметки приёмки груз остаётся в пути."""
+    require(type(day) is int and day > 0, "День среза")
+    accepted = []
+    for received, key, group, units in shipments:
+        if received is None:
+            continue
+        require(type(received) is int and received > 0, "День приёмки")
+        if received <= day:
+            accepted.append((key, group, units))
+    return receipts(accepted)
+
+
 def r003(extra_from=None, *, normal=False, opening=None):
     data = read_json(EXAMPLE)
     registry = Registry(synthetic=True).add(data)

@@ -4,7 +4,7 @@ import unittest
 
 from .core import DATA, kits, load
 from .report import compare
-from .scenario import allocate, receipts, remainder
+from .scenario import allocate, receipts, receipts_by, remainder
 
 DOCS = DATA.parents[1] / "docs/dependencies"
 
@@ -67,6 +67,16 @@ class Expansion(unittest.TestCase):
         self.assertEqual(allocate(80, reversed(orders)), {"второй": 50, "первый": 30})
         with self.assertRaises(ValueError):
             allocate(80, orders * 2)
+
+    def test_in_transit(self):
+        # Синтетика. Отгрузка и приёмка по одной накладной, ещё один груз в дороге.
+        shipped = [(1, "A", "экран", 90), (None, "B", "экран", 20),
+                   (3, "B", "экран", 20), (3, "B", "экран", 20),
+                   (None, "C", "экран", 10)]
+        for day, delivered, output in [(1, 90, 90), (2, 90, 90), (3, 110, 100)]:
+            stock = receipts_by(day, shipped)
+            self.assertEqual(stock["экран"], delivered)
+            self.assertEqual(kits(100, {"экран": 1}, stock), output)
 
     def test_milford(self):
         # B031 и N005. Целые округлённые млн м³/сутки по UK26, не прогноз.
