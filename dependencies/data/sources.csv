@@ -42,3 +42,31 @@ METI19,METI,primary,2019-07-01,2026-12-26T01:40:48Z,https://www.meti.go.jp/polic
 RIETI23,Makioka-Zhang,analysis,2023-03,2026-12-26T01:40:48Z,https://www.rieti.go.jp/jp/publications/dp/23e017.pdf,"RIETI 23-E-017, экспортный контроль и торговля"
 TCL21,TSMC,primary,,2026-12-26T01:40:48Z,https://esg.tsmc.com/en-US/file/public/2021-TCFDReport-e.pdf,Отчёт TCFD за 2021 год
 MIC23,Micron,primary,2023-12-20,2026-12-26T01:40:56Z,https://investors.micron.com/index.php/index.php/static-files/25b84c7c-7959-49ef-abb4-e81dea252f32,"I финансовый квартал 2024, квалификация HBM3E"
+OS22,Osaka Gas,primary,2022-07-04,2026-12-26T01:46:52Z,https://www.osakagas.co.jp/en/whatsnew/__icsFiles/afieldfile/2022/07/04/220704_2_2.pdf,Замещение СПГ после пожара Freeport
+OS23,Osaka Gas,primary,2023-05-08,2026-12-26T01:46:52Z,https://www.osakagas.co.jp/en/whatsnew/__icsFiles/afieldfile/2023/05/19/230508.pdf,Результаты года по 31 марта 2023
+JERA19,JERA,primary,2019-12-10,2026-12-26T01:46:52Z,https://www.jera.co.jp/en/news/information/20191210_439,Начало коммерческой работы Freeport Train 1
+JERA23,JERA,primary,2023,2026-12-26T01:46:52Z,https://www.jera.co.jp/static/files/english/corporate/ir/pdf/%E3%80%90%E4%BF%AE%E6%AD%A3%E7%89%88%E3%80%9120224Q_Investors%20Meeting_fix_r.pdf,Годовые результаты JERA за FY2022
+FL22,Freeport LNG,primary,2022-08-03,2026-12-26T01:46:52Z,https://freeportlng.com/files/docs/Final-PHSMA-FLNG-Consent-Agreement-press-release-080222.pdf,План возобновления работы Freeport
+FL23,Freeport LNG,primary,2023-02-21,2026-12-26T01:46:52Z,https://freeportlng.com/files/docs/FINAL-Restart-Press-Release-022123-2.pdf,Возобновление работы первых линий
+FL1,Freeport LNG,primary,2023-03-08,2026-12-26T01:46:52Z,https://freeportlng.com/files/docs/FINAL-Train-1-Restart-Approval-Press-Release.pdf,Разрешение пуска Train 1
+PH22,PHMSA,primary,2022-08-03,2026-12-26T01:46:52Z,https://www.phmsa.dot.gov/sites/phmsa.dot.gov/files/2022-08/42022051NOPSO-Consent-Agreement-and-Order-08032022-22-245663.pdf,Соглашение и распоряжение 4-2022-051-NOPSO
+PHQA,PHMSA,primary,2022-11-23,2026-12-26T01:46:52Z,https://www.phmsa.dot.gov/foia/freeport-lng-frequently-asked-questions,Контроль исполнения во Freeport
+FPEIA,EIA,analysis,2022-06-23,2026-12-26T01:46:52Z,https://www.eia.gov/TODAYinEnergy/detail.php?id=52859,Выпавшая мощность экспорта СПГ США
+CPC02,КТК,primary,2022-02-10,2026-12-26T01:46:52Z,https://www.cpc.ru/EN/press/releases/2022/Pages/20220210.aspx,База транспортировки до шторма
+CPC03,КТК,primary,2022-03-28,2026-12-26T01:46:52Z,https://www.cpc.ru/EN/press/releases/2022/Pages/20220328.aspx,Ограничение приёма нефти КТК
+CPC04,КТК,primary,2022-04-25,2026-12-26T01:46:52Z,https://www.cpc.ru/en/press/releases/2022/pages/20220425.aspx,Восстановление ВПУ-3
+KMG22,КазМунайГаз,primary,2023,2026-12-26T01:46:52Z,https://ar2022.kmg.kz/en/strategic-report/operating-review/oil-transportation,"Годовой отчёт 2022, транспортировка нефти"
+CVX22,Chevron,primary,2023-02-23,2026-12-26T01:46:52Z,https://www.sec.gov/Archives/edgar/data/93410/000009341023000009/cvx-20221231.htm,10-K Chevron за 2022 год
+KPO22,KPO,primary,2023,2026-12-26T01:46:52Z,https://www.kpo.kz/docs/sustainability_report_2023/en/008-produkciya_eksportnye_marshruty.php,Продукция и экспортные маршруты Карачаганака за 2022
+CAS25,EIA,analysis,2025-02-06,2026-12-26T01:46:52Z,https://www.eia.gov/international/content/analysis/regions_of_interest/Caspian_Sea/pdf/Caspian%20Sea%20Regional%20Analysis%20Brief%202025.pdf,Энергетика Каспия
+UK26,DESNZ,primary,2026-10-23,2026-12-26T01:46:52Z,https://assets.publishing.service.gov.uk/media/6adb6893d798ae11e9bc5c6e/National_Risk_Assessment_on_Security_of_Gas_Supply_2026.pdf,Британская оценка надёжности поставок газа
+OF21,Ofgem,primary,2021-10-14,2026-12-26T01:46:52Z,https://www.ofgem.gov.uk/sites/default/files/2021-10/WGN%20Needs%20Case%20Consultation_Final.pdf,Запрос мощности и сеть Южного Уэльса
+NG26,National Gas,primary,2026-12,2026-12-26T01:46:52Z,https://www.nationalgas.com/sites/default/files/documents/NGT_GTYS_2026.pdf,Десятилетний план газовой сети
+GNI25,Gas Networks Ireland,primary,2025,2026-12-26T01:46:52Z,https://www.gasnetworks.ie/sites/default/files/2025-11/Winter-Outlook-2025_0.pdf,Баланс газа Ирландии зимой 2025/26
+COL21,EIA,analysis,2021-05-11,2026-12-26T01:46:52Z,https://www.eia.gov/todayinenergy/detail.php?id=47917,Рынки топлива после приостановки Colonial
+DOE21,DOE,primary,,2026-12-26T01:46:52Z,https://www.energy.gov/ceser/colonial-pipeline-cyber-incident,Действия по резервному снабжению Colonial
+CAL25,EIA,analysis,2025-05-05,2026-12-26T01:46:52Z,https://www.eia.gov/todayinenergy/detail.php?id=65184,Формирование цен на калифорнийский бензин
+CEC19,CEC,primary,2019-05-15,2026-12-26T01:46:52Z,https://efiling.energy.ca.gov/GetDocument.aspx?DocumentContentId=78511&tn=244450,"Калифорния, меморандум о ценах бензина"
+CEC16,CEC,primary,2016-01,2026-12-26T01:46:52Z,https://www.energy.ca.gov/sites/default/files/2020-01/2016-01_Petroleum_Watch_ada.pdf,Petroleum Watch за январь 2016
+CSB17,CSB,primary,2017-05,2026-12-26T01:46:52Z,https://www.csb.gov/assets/1/20/exxonmobil_report_for_public_release.pdf?15813=,Расследование аварии в Торрансе
+EIA26,EIA,analysis,2026-03-03,2026-12-26T01:46:52Z,https://www.eia.gov/international/analysis/special-topics/World_Oil_Transit_Chokepoints,"Морские проходы, нефть и СПГ"

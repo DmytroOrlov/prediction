@@ -4,7 +4,7 @@ import unittest
 
 from .core import DATA, kits, load
 from .report import compare
-from .scenario import receipts
+from .scenario import allocate, receipts, remainder
 
 DOCS = DATA.parents[1] / "docs/dependencies"
 
@@ -59,3 +59,21 @@ class Expansion(unittest.TestCase):
         # При двух равных дефицитах улучшение каждого по отдельности незаметно.
         for screens, chips, result in [(90, 90, 90), (100, 90, 90), (90, 100, 90), (100, 100, 100)]:
             self.assertEqual(kits(100, needs, {"экран": screens, "чип": chips}), result)
+
+    def test_competing_buyers(self):
+        # Синтетика. Ни приоритет, ни квота не приписаны двум реальным покупателям.
+        orders = [("первый", 60), ("второй", 50)]
+        self.assertEqual(allocate(80, orders), {"первый": 60, "второй": 20})
+        self.assertEqual(allocate(80, reversed(orders)), {"второй": 50, "первый": 30})
+        with self.assertRaises(ValueError):
+            allocate(80, orders * 2)
+
+    def test_milford(self):
+        # B031 и N005. Целые округлённые млн м³/сутки по UK26, не прогноз.
+        gross = 217 + 88 + 113 + 174
+        net = remainder(gross, {"Milford": 81})
+        self.assertEqual((gross, net, net - 493), (592, 511, 18))
+        self.assertEqual(net + 81, gross)
+        self.assertIsNone(remainder(gross, {"Milford": None}))
+        with self.assertRaises(ValueError):
+            remainder(81, {"вход": 81, "дубль": 81})

@@ -49,3 +49,24 @@ def r003(extra_from=None, *, normal=False, opening=None):
 
 def deadline():
     return r003().first_shortage - read_json(EXAMPLE)["scenario"]["delay"]
+
+
+def allocate(quota, requests):
+    """Однородный пул на один срок. Очерёдность заявок задана сценарием."""
+    require(type(quota) is int and quota >= 0, "Квота пула")
+    grants = {}
+    for client, requested in requests:
+        require(client and client not in grants and type(requested) is int and requested >= 0,
+                "Повтор клиента или неверная заявка")
+        grants[client] = min(quota, requested)
+        quota -= grants[client]
+    return grants
+
+
+def remainder(total, included):
+    """Остаток после выделения непересекающихся частей одного агрегата."""
+    if total is None or any(n is None for n in included.values()):
+        return None
+    require(all(type(n) is int and n >= 0 for n in [total, *included.values()])
+            and sum(included.values()) <= total, "Части несовместимы с агрегатом")
+    return total - sum(included.values())
