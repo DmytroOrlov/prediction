@@ -78,6 +78,8 @@ class Trial:
         self.assertEqual(g.possible("E0001"), {"E1001"})
         self.assertEqual(set(g.rows["L10001"].ports.values()), {"E0001", "E0002"})
         self.assertEqual(g.rows["L10001"].p["timing"], "SAME_WINDOW")
+        self.assertEqual(g.conflicts("E0002"), {"E0001"})
+        self.assertEqual(g.conflicts("E0001"), {"E0002"})
         self.assertEqual(g.rows["E0001"].p["opposite"], "E0002")
         self.assertIn("Прогноз", g.rows["E0751"].p["definition"])
         self.assertEqual(g.rows["E0951"].p["kind"], "scenario")
@@ -97,6 +99,9 @@ class Trial:
         self.assertEqual(g.common("NIP-RES", "NIP-UK"), {"CF-CO2", "CF-NH3", "CF-GAS"})
         self.assertEqual(set(g.rows["B093"].p["evidence"]), {"doc/CF01", "doc/CF05"})
         self.assertIn("предложить", g.rows["B093"].p["use"])
+        self.assertEqual(g.availability("B093"), (True,))
+        with self.assertRaises(ValueError):
+            g.availability("B093", ended=True)
         self.assertIn("не установлена", g.rows["B093"].p["check"])
         records = [r for r in self.records if r.p["origin"] == "M1"]
         early = self.graph(records, known="2021-11-03T23:59:59Z")
@@ -104,8 +109,15 @@ class Trial:
         self.assertEqual(early.upstream("NIP-UK"), early.upstream("absent"))
         self.assertEqual(early.common("NIP-UK", "NIP-RES"), set())
         for on in ("2021-11-04", "2026-12-26"):
-            self.assertNotIn("B093", self.graph(records, on).rows)
+            later = self.graph(records, on)
+            self.assertNotIn("B093", later.rows)
+            self.assertEqual(later.availability("B093"), (False, True))
+            self.assertEqual(later.availability("B093", ended=True), (False,))
         self.assertFalse(self.graph(records, "2026-12-26").up)
+        registered = self.graph(records, known=g.rows["B093"].p["known"])
+        self.assertIn("CF-CO2", registered.common("NIP-RES", "NIP-UK"))
+        self.assertNotIn("label", registered.rows["NIP-RES"].p)
+        self.assertFalse(any(r.p["known"] > registered.known for r in registered.rows.values()))
         new = self.graph(ex.switch(records, "B093", "BOC-UK"))
         self.assertEqual(new.up["NIP-RES"], [("BOC-UK", "B093")])
         self.assertIn("CF-CO2", new.upstream("NIP-RES"))
@@ -150,6 +162,11 @@ class Trial:
             self.assertIn(word, g.rows[key].p["definition"])
             self.assertEqual(g.rows[key].p["direction"], direction)
         self.assertEqual(g.common("A", "B"), {"F"})
+        self.assertEqual(g.trace("quake"), ({"E2271"}, {"A", "B", "LINE"}))
+        self.assertEqual(g.upstream("LINE"), {"A", "B", "C", "F", "H"})
+        self.assertEqual({k for _, k in g.up["LINE"]}, {"T-LINE-A", "T-LINE-B", "T-LINE-C"})
+        for key in ("T-LINE-A", "T-LINE-B", "T-LINE-C"):
+            self.assertEqual(g.rows[key].op, "order")
         s = "stock/LINE"
         for normal, opening, start, target in [
                 (True, 200, None, (1400, None, 200)), (False, 200, None, (1320, 11, 0)),
@@ -157,12 +174,20 @@ class Trial:
                 (False, 280, None, (1400, None, 0)), (False, 200, 11, (1400, None, 0)),
                 (False, 200, 12, (1380, 11, 0))]:
             runner = Experiment(g if normal else self.graph(rows + [assumption]))
-            run = runner.run(14, {s: opening}, starts={"extra": start or 15})
+            run = runner.run(14, {s: opening}, starts={"T-LINE-C": start or 15})
             first = next((i for i, d in enumerate(run.rows[s], 1) if d.unmet), None)
             self.assertEqual((run.total(s), first, run.rows[s][-1].closing), target)
             self.assertEqual(target, scenario.r003(start, normal=normal, opening=opening))
             if first and start is None:
                 self.assertEqual(first - data["scenario"]["delay"], 7)
+
+        # Замена ровно одной позиции входа у заказа меняет и путь, и баланс.
+        substitute = [replace(f, ports=dict(f.ports, via="A")) if f.uid == "T-LINE-C" else f
+                      for f in [*rows, assumption]]
+        through_same = self.graph(substitute)
+        self.assertNotIn("H", through_same.upstream("LINE"))
+        self.assertEqual(Experiment(through_same).run(14, {s: 200},
+                         starts={"T-LINE-C": 8}).total(s), 1320)
 
     def test_s4(self):
         old = m2.examples()
@@ -207,6 +232,8 @@ class Trial:
                 for index, d in enumerate(days):
                     self.assertEqual(d.closing + d.transit, d.opening + previous + sum(d.sent.values()) - d.used)
                     self.assertGreaterEqual(min(d.closing, d.transit, d.unmet), 0)
+                    self.assertEqual(d.transit, sum(q for _, q in d.pending))
+                    self.assertTrue(all(k > index + 1 and q > 0 for k, q in d.pending))
                     previous = d.transit
                     if name:
                         ref = old[name][index]
@@ -234,6 +261,10 @@ class Trial:
             for data, opening, common, total in cases:
                 g = self.graph(data)
                 self.assertEqual(bool(g.common("NIP-UK", "NIP-RES")), common)
+                possible, exposed = g.trace("strike")
+                self.assertEqual(possible, {"E2130"})
+                self.assertIn("drink", exposed)
+                self.assertEqual("NIP-RES" in exposed, common)
                 self.assertEqual(Experiment(g).run(7, {stock: opening}, starts={"reserve": 2}).total(stock),
                                  total)
             for excluded, expected in [({"stop"}, 70), ({"copy"}, 42)]:
@@ -287,6 +318,20 @@ class Trial:
             self.assertTrue(all(v == {"in-transit"} for v in graph.members.values()))
 
     def test_guards(self):
+        with self.assertRaises(ValueError):
+            Experiment(View(ex.customers(), None))
+        with self.assertRaises(ValueError):
+            self.graph([ex.ref("a"), ex.needs("loop", "a", "a")])
+        with self.assertRaises(ValueError):
+            self.graph([ex.ref("a"), ex.ref("b"), ex.needs("f", "a", "b").revise(
+                since="2026-12-30", until="2026-12-29")])
+        with self.assertRaises(ValueError):
+            self.graph([ex.ref("a"), ex.pool("a", 100).revise(status=HYPOTHESIS)])
+        with self.assertRaises(ValueError):
+            Experiment(self.graph(ex.monetary(self.view) + [ex.pool("E0001", 1)]))
+        with self.assertRaises(ValueError):
+            self.graph(ex.revise(ex.monetary(self.view), "unexpected", origin="4.4.1"))
+
         self.assertEqual(len(self.graph([ex.ref("lot"), ex.ref("lot")]).rows), 1)
         cycle = self.graph([ex.ref("a"), ex.ref("b"), ex.needs("ab", "a", "b"),
                             ex.needs("ba", "b", "a")])

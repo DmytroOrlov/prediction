@@ -3,7 +3,7 @@ import json
 from collections import defaultdict
 from copy import deepcopy
 
-from .model import Fact, WITH_RESULT, check, encode, unique
+from .model import Fact, WITH_RESULT, check, encode, shape, unique
 
 
 class Actors:
@@ -15,6 +15,7 @@ class Actors:
         self.edges = defaultdict(list)
         for item in unique(facts):
             f = deepcopy(item)
+            shape(f)
             if f.op == "needs":
                 self.headers.append([f.uid, f.p])
                 for user in f.ports["user"]:

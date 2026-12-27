@@ -34,8 +34,9 @@ def switch(facts, uid, source):
     result = []
     for row in facts:
         if row.uid == uid:
+            validity = {k: row.p[k] for k in ("since", "until") if k in row.p}
             row = sample(uid, "needs", user=row.ports["user"], input=source).revise(
-                status="test", replaces=[row.uid, row.p["known"], row.p["origin"]])
+                status="test", replaces=[row.uid, row.p["known"], row.p["origin"]], **validity)
         result.append(row)
     return result
 
@@ -100,15 +101,22 @@ def strike():
 def electronics(view, data):
     """Именно пути и входы учебного R-003. Предполагается приёмка до сборки."""
     s = data["scenario"]
+    # Каждая строка T имеет ровно одного носителя в G. Три первых плеча
+    # дополнены параметрами заявок, продавец берётся только из той же строки.
+    requests = {"T-LINE-A": (1, 60), "T-LINE-B": (2, 40), "T-LINE-C": (3, 20)}
     rows = fragment(view, CHIPS) + [
         *job("LINE", s["plan"], s["capacity"], s["need"]),
         *(ref(k, obj["role"]) for k, obj in data["objects"].items() if k != "LINE"),
-        *(needs(r["id"], r["consumers"][0], r["source"]) for r in data["records"]),
         pool("F", s["normal"]), pool("H", s["quotas"]["H"]),
-        order("first", "LINE", "A", 1, 60, 0), order("next", "LINE", "B", 2, 40, 0),
-        order("extra", "LINE", "C", 3, 20, 0),
         ref("quake/TW", "pattern"), *episode("quake", "quake/TW", 1, s["days"] + 1),
         sample("inspect", "question", event="quake", at="F", concept="E0651")]
+    for r in data["records"]:
+        key, via = r["id"], r["source"]
+        owner, = r["consumers"]
+        if key in requests:
+            rows.append(order(key, owner, via, *requests[key], delay=0))
+        else:
+            rows.append(needs(key, owner, via))
     return rows, effect("reduced", "quake", "F", s["quotas"]["F"])
 
 

@@ -86,14 +86,25 @@ SIGNATURES = {
 WITH_RESULT = {**SIGNATURES, "modify": {**SIGNATURES["modify"], "y": "ref"}}
 
 
+def shape(f):
+    check(f.op in SIGNATURES, "Неизвестный оператор")
+    spec = (WITH_RESULT if "y" in f.ports else SIGNATURES)[f.op]
+    check(f.uid and f.ports.keys() == spec.keys() and f.p.get("origin"), f.uid)
+    return spec
+
+
 def validate(rows):
     for uid, f in rows.items():
-        spec = (WITH_RESULT if "y" in f.ports else SIGNATURES)[f.op]
-        check(uid and f.ports.keys() == spec.keys() and f.p["origin"], uid)
+        spec = shape(f)
+        groups = f.p.get("groups", [])
+        check(isinstance(groups, list) and all(isinstance(k, str) and k for k in groups)
+              and len(groups) == len(set(groups)), uid)
         for key, target in f.ports.items():
             refs = target if key == "user" else [target]
             check(isinstance(refs, list) and refs and len(refs) == len(set(refs)), uid)
             check(all(k in rows and rows[k].op == spec[key] for k in refs), uid)
+        if f.op == "value":
+            check(f.p.get("unit") and f.p.get("time") in ("memory", "step", "instant"), uid)
         if f.op in LINKS:
             check(f.p["status"] == HYPOTHESIS and f.p["policy"] == BLOCKED, uid)
             if f.op == "modify" and "y" in f.ports:
@@ -101,6 +112,8 @@ def validate(rows):
         if f.op == "needs":
             check(f.p["status"] in ("confirmed", "test") and
                   f.ports["input"] not in f.ports["user"], uid)
+            if f.p["status"] == "test":
+                check(f.p["origin"] == SYNTHETIC, uid)
             if f.p["status"] == "confirmed":
                 check(all(rows[u].p["role"] == "process" for u in f.ports["user"]), uid)
         if f.op == "open":
@@ -113,7 +126,7 @@ def validate(rows):
                 check(len({r["publisher"] for r in evidence}) >= 2 and
                       any(r["kind"] == "primary" for r in evidence), uid)
         if f.op in ("job", "order", "effect", "pool", "difference"):
-            check(f.p["origin"] == SYNTHETIC and "status" not in f.p, uid)
+            check(f.p["origin"] == SYNTHETIC and "status" not in f.p and "policy" not in f.p, uid)
 
 
 def visible(records, known, on=None):
@@ -126,22 +139,45 @@ def visible(records, known, on=None):
     for f in unique(records):
         if f.key[1] not in stamps:
             stamps.add(utc(f.key[1]))
+        if "since" in f.p or "until" in f.p:
+            check(date.fromisoformat(f.p["since"]) < date.fromisoformat(f.p["until"]), f.uid)
         if f.key[1] <= known and (f.uid not in latest or latest[f.uid].key < f.key):
             latest[f.uid] = f
     ready = {k: f for k, f in latest.items()
              if on is None or "since" not in f.p or f.p["since"] <= on < f.p["until"]}
-    # Скрываем также факты, ссылающиеся на ещё недоступный словарь или источник.
-    while True:
-        absent = [k for k, f in ready.items() if not all(v in ready for v in f.refs())]
-        if not absent:
-            return ready
-        for k in absent:
-            del ready[k]
+    # Из уже зарегистрированного документа известны его участники по ID.
+    # Их имена и роль источника из более позднего словаря не читаем.
+    anonymous = {}
+    for f in ready.values():
+        if f.op != "needs" or f.p.get("status") != "confirmed":
+            continue
+        if not f.p.get("evidence") or not f.p["evidence"].keys() <= ready.keys():
+            continue
+        anonymous.setdefault(f.ports["input"], "endpoint")
+        for user in f.ports["user"]:
+            anonymous[user] = "process"
+    for uid, role in anonymous.items():
+        if uid not in ready:
+            ready[uid] = Fact(uid, "ref", {}, dict(known=known, origin="из документа", role=role))
+    # Оставляем замкнутый срез. Ссылки на будущие версии не дают подсказок.
+    users, absent = defaultdict(list), deque()
+    for k, f in ready.items():
+        for ref in f.refs():
+            if ref not in ready:
+                absent.append(k)
+            else:
+                users[ref].append(k)
+    while absent:
+        key = absent.popleft()
+        if ready.pop(key, None) is not None:
+            absent.extend(users[key])
+    return ready
 
 
 class View:
     """Одноразовые индексы среза. Ни один индекс не редактируется вручную."""
     def __init__(self, records, on, known=SNAPSHOT):
+        self.on, self.known = on, known
         self.rows = visible(records, known, on)
         validate(self.rows)
         self.by_op = defaultdict(list)
@@ -156,6 +192,12 @@ class View:
                 for user in item.ports["user"]:
                     self.up[user].append((source, item.uid))
                     self.down[source].append((user, item.uid))
+            elif item.op == "order":
+                # Структура допустимой заявки выводится из того же механизма.
+                user = self.rows[item.ports["to"]].ports["owner"]
+                source = item.ports["via"]
+                self.up[user].append((source, item.uid))
+                self.down[source].append((user, item.uid))
             elif item.op in LINKS or item.op == "geo":
                 for role, endpoint in item.ports.items():
                     self.related[endpoint, item.op, role].append(item.uid)
@@ -196,6 +238,31 @@ class View:
 
     def possible(self, uid):
         return {self.rows[key].ports["y"] for key in self.links(uid, "cause", "x")}
+
+    def conflicts(self, uid):
+        return {self.rows[k].ports[other] for role, other in (("left", "right"), ("right", "left"))
+                for k in self.links(uid, "conflict", role)}
+
+    def trace(self, episode):
+        """Вопросы к каталогу и местные пути. Ни один путь не активирует эффект."""
+        topics = {self.rows[episode].ports["pattern"]}
+        places = set()
+        for q in self.by_op["question"]:
+            if q.ports["event"] == episode:
+                topics.add(q.ports["concept"])
+                places.add(q.ports["at"])
+        places.update(f.ports["on"] for f in self.by_op["effect"] if f.ports["event"] == episode)
+        exposed = {v for site in places for _, v, _ in self.walk(site, reverse=True)}
+        return {y for x in topics for y in self.possible(x)}, exposed
+
+    def availability(self, uid, *, ended=False):
+        """Возможные состояния конкретного права. Подтверждение и объём различны."""
+        check(type(ended) is bool, "Нужно явное основание прекращения")
+        fact = self.rows.get(uid)
+        if fact and fact.op == "needs" and fact.p["status"] == "confirmed":
+            check(not ended, "Противоречивые основания")
+            return (True,)
+        return (False,) if ended else (False, True)
 
     def alternatives(self, stock):
         return {r.ports["via"] for r in self.by_op["order"] if r.ports["to"] == stock}

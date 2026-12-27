@@ -12,6 +12,7 @@ def natural(x, positive=False):
 
 def differences(view, inputs):
     """Ациклический фрагмент над величинами одной размерности."""
+    check(view.on is not None, "Нужен срез на дату")
     values = dict(inputs)
     pending = {}
     for key, x in inputs.items():
@@ -19,6 +20,7 @@ def differences(view, inputs):
     for f in view.by_op["difference"]:
         out, a, b = (f.ports[k] for k in ("out", "a", "b"))
         check(out not in pending and out not in inputs, "Повторный расчёт")
+        check(all(view.rows[k].p["time"] == "instant" for k in (out, a, b)), "Нужны уровни")
         check(len({view.rows[k].p["unit"] for k in (out, a, b)}) == 1, "Разные единицы")
         pending[out] = (a, b)
     while pending:
@@ -52,6 +54,7 @@ class Day:
     transit: int
     output: int
     unmet: int
+    pending: tuple
 
 
 @dataclass(frozen=True)
@@ -73,6 +76,7 @@ class Run:
 class Experiment:
     """Производный план чтения G. Поставщика нельзя указать при запуске времени."""
     def __init__(self, view):
+        check(view.on is not None, "Нужен срез на дату")
         self.pools, self.jobs, self.effects = {}, {}, {}
         self.orders, self.supplier = {}, {}
         self.clients, self.inputs = defaultdict(set), defaultdict(set)
@@ -81,6 +85,7 @@ class Experiment:
         for f in view.by_op["pool"]:
             place = f.ports["at"]
             check(place not in self.pools, "Две квоты на один адрес")
+            check(view.rows[place].p.get("status") is None, "Квота не определена на гипотезе")
             natural(f.p["quota"])
             natural(f.p["held"])
             self.pools[place] = f.p
@@ -159,14 +164,16 @@ class Experiment:
         due, in_flight = defaultdict(int), 0
         for t, sent in enumerate(deliveries, 1):
             for key, amount in sent.items():
-                due[t + self.orders[key].p["delay"]] += amount
-                in_flight += amount
+                if amount:
+                    due[t + self.orders[key].p["delay"]] += amount
+                    in_flight += amount
             received = due.pop(t, 0)
             in_flight -= received
             actual = min(p["plan"], p["capacity"], p["packs"], (opening + received) // p["norm"])
             used = actual * p["norm"]
             closing = opening + received - used
-            yield Day(opening, sent, received, used, closing, in_flight, actual, p["plan"] - actual)
+            yield Day(opening, sent, received, used, closing, in_flight, actual, p["plan"] - actual,
+                      tuple(sorted(due.items())))
             opening = closing
 
     def run(self, days, opening, *, starts=None, limits=None, previous=None):

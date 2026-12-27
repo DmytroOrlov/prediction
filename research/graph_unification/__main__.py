@@ -5,7 +5,7 @@ import sys
 import unittest
 from pathlib import Path
 
-from . import test_limits, test_trials
+from . import test_isolated, test_trials
 from .actors import Actors
 from .incidence import Compact, Incidence, Keyed
 from .audit import audit
@@ -17,14 +17,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, help="новый каталог для ведомости по каждой версии ID")
     args = parser.parse_args()
-    suite = unittest.defaultTestLoader.loadTestsFromModule(test_trials)
-    suite.addTests(unittest.defaultTestLoader.loadTestsFromModule(test_limits))
+    folder = Path(__file__).resolve().parent
+    suite = unittest.defaultTestLoader.discover(str(folder), top_level_dir=str(folder.parents[1]))
     result = unittest.TextTestRunner(verbosity=2).run(suite)
     if not result.wasSuccessful() or result.skipped:
         return 1
     data, rows = test_trials.source()
     if args.out:
         args.out.mkdir(parents=True, exist_ok=False)
+        test_isolated.save_mixed(args.out)
     for cls in VARIANTS:
         graph = cls(rows)
         print(cls.name, "байт JSON", len(graph.dump().encode()), json.dumps(graph.counts(), sort_keys=True))
