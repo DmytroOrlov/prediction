@@ -3,7 +3,7 @@ import json
 from collections import defaultdict
 from copy import deepcopy
 
-from .model import Fact, SIGNATURES, check, encode, unique
+from .model import Fact, WITH_RESULT, check, encode, unique
 
 
 class Actors:
@@ -20,7 +20,7 @@ class Actors:
                 for user in f.ports["user"]:
                     self.edges[user].append([f.uid, f.p["known"], f.ports["input"]])
                 continue
-            spec = SIGNATURES[f.op]
+            spec = WITH_RESULT[f.op]
             owner = f.ports[next(iter(spec))] if spec else f.uid
             local = [f.ports[k] for k in list(spec)[1:]]
             self.objects[owner].append([f.uid, f.op, local, f.p])
@@ -28,7 +28,7 @@ class Actors:
     def records(self):
         for owner, actions in self.objects.items():
             for uid, op, args, data in actions:
-                names = SIGNATURES[op]
+                names = WITH_RESULT[op]
                 check(len(args) == max(0, len(names) - 1), uid)
                 yield Fact(uid, op, dict(zip(names, [owner, *args])), data)
         ends = defaultdict(list)

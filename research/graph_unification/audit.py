@@ -30,7 +30,7 @@ def catalog_answer(g, uid, r):
     else:
         target = r["Target_Link_ID"]
         ok = (kind == "EDGE_MODIFIER" and uid in g.links(target, "modify", "target") and
-              f.ports["state"] == a and g.rows[target].ports["y"] == b and
+              uid in g.links(b, "modify", "y") and f.ports["state"] == a and g.rows[target].ports["y"] == b and
               f.p["activation"] == r["Activation_Semantics"])
     check(ok and f.p["condition"] == r["Condition"] and f.p["status"] == HYPOTHESIS
           and f.p["policy"] == BLOCKED and f.p["lag"] == [

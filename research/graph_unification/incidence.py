@@ -73,3 +73,32 @@ class Keyed:
                     ports=sum(len(t) if role == "user" else 1 for _, _, args, _ in self.items
                               for role, t in args.items()),
                     sources=sum(op == "needs" for _, op, _, _ in self.items))
+
+
+class Compact(Keyed):
+    """D. У модификатора храним состояние и цель. Выход принадлежит целевой связи."""
+    name = "D"
+
+    def __init__(self, facts):
+        super().__init__(facts)
+        self._normalize()
+
+    def _normalize(self):
+        outputs = {}
+        for uid, op, args, _ in self.items:
+            if op == "cause":
+                y = args.get("y")
+                check(set(args) == {"x", "y"} and isinstance(y, str) and y and
+                      outputs.setdefault(uid, y) == y, f"Неоднозначный выход {uid}")
+        for uid, op, args, _ in self.items:
+            if op == "modify":
+                target = args["target"]
+                check(target in outputs and args.get("y", outputs[target]) == outputs[target],
+                      f"Неверная цель {uid}")
+                args.pop("y", None)
+
+    @classmethod
+    def load(cls, content):
+        result = super().load(content)
+        result._normalize()
+        return result

@@ -70,7 +70,7 @@ SIGNATURES = {
     "signal": {"x": "ref", "y": "ref"},
     "feedback": {"x": "ref", "y": "ref"},
     "conflict": {"left": "ref", "right": "ref"},
-    "modify": {"state": "ref", "target": "cause", "y": "ref"},
+    "modify": {"state": "ref", "target": "cause"},
     "episode": {"pattern": "ref"},
     "report": {"about": "episode"},
     "question": {"event": "episode", "at": "ref", "concept": "ref"},
@@ -82,9 +82,13 @@ SIGNATURES = {
 }
 
 
+# В A–C ещё хранится избыточный адрес результата.
+WITH_RESULT = {**SIGNATURES, "modify": {**SIGNATURES["modify"], "y": "ref"}}
+
+
 def validate(rows):
     for uid, f in rows.items():
-        spec = SIGNATURES[f.op]
+        spec = (WITH_RESULT if "y" in f.ports else SIGNATURES)[f.op]
         check(uid and f.ports.keys() == spec.keys() and f.p["origin"], uid)
         for key, target in f.ports.items():
             refs = target if key == "user" else [target]
@@ -92,7 +96,7 @@ def validate(rows):
             check(all(k in rows and rows[k].op == spec[key] for k in refs), uid)
         if f.op in LINKS:
             check(f.p["status"] == HYPOTHESIS and f.p["policy"] == BLOCKED, uid)
-            if f.op == "modify":
+            if f.op == "modify" and "y" in f.ports:
                 check(rows[f.ports["target"]].ports["y"] == f.ports["y"], uid)
         if f.op == "needs":
             check(f.p["status"] in ("confirmed", "test") and
@@ -179,7 +183,16 @@ class View:
         return ({left} | self.upstream(left)) & ({right} | self.upstream(right))
 
     def links(self, uid, op, role):
-        return {key for key in self.related.get((uid, op, role), ())}
+        if (op, role) == ("modify", "y"):
+            return {m for cause in self.links(uid, "cause", "y")
+                    for m in self.links(cause, "modify", "target")}
+        return set(self.related.get((uid, op, role), ()))
+
+    def projected(self, row):
+        if row.op == "modify":
+            result = self.rows[row.ports["target"]].ports["y"]
+            return replace(row, ports=dict(row.ports, y=result))
+        return row
 
     def possible(self, uid):
         return {self.rows[key].ports["y"] for key in self.links(uid, "cause", "x")}

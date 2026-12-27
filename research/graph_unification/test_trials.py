@@ -1,6 +1,7 @@
 """Одинаковые вопросы к каждому варианту. Числа задаёт протокол, не результат прогона."""
 import json
 import unittest
+from dataclasses import replace
 from functools import lru_cache
 from unittest.mock import patch
 
@@ -8,7 +9,7 @@ from dependencies import m2, scenario
 
 from . import examples as ex
 from .actors import Actors
-from .incidence import Incidence, Keyed
+from .incidence import Compact, Incidence, Keyed
 from .audit import audit
 from .dynamics import Experiment, differences
 from .importer import materialize
@@ -60,7 +61,7 @@ class Trial:
         original = {r.key: r for r in source()[1]}
         self.assertEqual(len(original), len(self.records))
         for row in self.records:
-            self.assertEqual(original[row.key], row, row.uid)
+            self.assertEqual(original[row.key], self.view.projected(row), row.uid)
         for row in self.records:
             self.assertTrue(all(k in self.view.rows for k in row.p.get("evidence", {})), row.uid)
         links = [f for f in self.records if f.op in LINKS]
@@ -329,3 +330,26 @@ class TestB(Trial, unittest.TestCase):
 
 class TestC(TestB):
     backend = Keyed
+
+
+class TestD(TestB):
+    backend = Compact
+
+    def test_modifier_projection(self):
+        links = self.view.by_op["modify"]
+        self.assertEqual(len(links), 4000)
+        self.assertTrue(all(set(m.ports) == {"state", "target"} for m in links))
+        self.assertEqual(self.view.links("E2271", "modify", "y"), {"L07208", "L07206"})
+        data = ex.fragment(self.view, ex.CHIPS)
+        base = self.view.rows["L01302"]
+        modifier = self.view.rows["L07208"]
+        with self.assertRaisesRegex(ValueError, "Неверная цель"):
+            self.backend([base, replace(modifier, ports=dict(modifier.ports, y="E2270"))])
+        with self.assertRaisesRegex(ValueError, "Неоднозначный выход"):
+            self.backend([base, replace(base.revise(known="2026-12-27T00:00:00Z"),
+                                        ports=dict(base.ports, y="E2270"))])
+        with self.assertRaisesRegex(ValueError, "Неоднозначный выход"):
+            self.backend([replace(base, ports=dict(base.ports, y=["E2271", "E2270"]))])
+        later = ex.revise(data, base.uid, known="2026-12-27T00:00:00Z")
+        self.assertNotIn(modifier.uid, self.graph(later).rows)
+        self.assertIn(modifier.uid, self.graph(later, known="2026-12-27T00:00:00Z").rows)
