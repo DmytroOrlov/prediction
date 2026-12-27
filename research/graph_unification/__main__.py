@@ -1,0 +1,40 @@
+"""Одна офлайн-команда из корня проекта. Запись подробной ведомости необязательна."""
+import argparse
+import json
+import sys
+import unittest
+from pathlib import Path
+
+from . import test_trials
+from .actors import Actors
+from .audit import audit
+
+VARIANTS = [Actors]
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--out", type=Path, help="новый каталог для ведомости по каждой версии ID")
+    args = parser.parse_args()
+    suite = unittest.defaultTestLoader.loadTestsFromModule(test_trials)
+    result = unittest.TextTestRunner(verbosity=2).run(suite)
+    if not result.wasSuccessful() or result.skipped:
+        return 1
+    data, rows = test_trials.source()
+    if args.out:
+        args.out.mkdir(parents=True, exist_ok=False)
+    for cls in VARIANTS:
+        graph = cls(rows)
+        print(cls.name, "байт JSON", len(graph.dump().encode()), json.dumps(graph.counts(), sort_keys=True))
+    records = tuple(graph.records())
+    if args.out:
+        with (args.out / "coverage.csv").open("w", newline="", encoding="utf-8") as file:
+            report = audit(data, records, file)
+    else:
+        report = audit(data, records)
+    print(json.dumps(report, ensure_ascii=False))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
