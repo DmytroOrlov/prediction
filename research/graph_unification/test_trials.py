@@ -8,7 +8,7 @@ from dependencies import m2, scenario
 
 from . import examples as ex
 from .actors import Actors
-from .incidence import Incidence
+from .incidence import Incidence, Keyed
 from .audit import audit
 from .dynamics import Experiment, differences
 from .importer import materialize
@@ -269,11 +269,24 @@ class Trial:
         self.assertEqual((gain.total("stock/D") - case.total("stock/D")) * 2, 18)
         self.assertEqual(case.rows, engine.run(3, opening).rows)
 
+    def test_groups(self):
+        self.assertEqual(len(self.view.members), 8379)
+        self.assertEqual(sum(map(len, self.view.members.values())), 15465)
+        names = ["batch", "buyer", "carrier", "process", "seller"]
+        lot = ex.value("in-transit", "shipment", "кг", "memory").revise(groups=names)
+        late = "2026-12-27T00:00:00Z"
+        rows = [ex.ref("shipment"), lot,
+                lot.revise(known=late, groups=sorted(["new-buyer", *names[:1], *names[2:]]))]
+        old, new = self.graph(rows), self.graph(rows, known=late)
+        self.assertEqual(set(old.members), set(names))
+        self.assertEqual(set(new.members), set(names) - {"buyer"} | {"new-buyer"})
+        for graph in (old, new):
+            self.assertEqual(len(graph.by_op["value"]), 1)
+            self.assertEqual(set.union(*graph.members.values()), {"in-transit"})
+            self.assertTrue(all(v == {"in-transit"} for v in graph.members.values()))
+
     def test_guards(self):
-        members = ["ресурс", "отправитель", "получатель", "маршрут", "операция"]
-        facts = [ex.ref("lot").revise(groups=members)]
-        g = self.graph(facts + facts)
-        self.assertTrue(all(g.members[k] == {"lot"} for k in members))
+        self.assertEqual(len(self.graph([ex.ref("lot"), ex.ref("lot")]).rows), 1)
         cycle = self.graph([ex.ref("a"), ex.ref("b"), ex.needs("ab", "a", "b"),
                             ex.needs("ba", "b", "a")])
         self.assertEqual(cycle.upstream("a"), {"b"})
@@ -312,3 +325,7 @@ class TestB(Trial, unittest.TestCase):
         self.assertEqual(len(view.down["outside"]), 4)
         self.assertFalse(view.down["CF-CO2"])
         self.assertEqual(view.common("NIP-RES", "NIP-UK"), {"outside"})
+
+
+class TestC(TestB):
+    backend = Keyed

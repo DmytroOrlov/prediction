@@ -45,3 +45,31 @@ class Incidence:
                     ports=sum(len(t) if role == "user" else 1 for _, _, args, _ in self.items
                               for role, t in args.items()),
                     sources=sum(op == "needs" for _, op, _, _ in self.items))
+
+
+class Keyed:
+    """C. Участник знает все ключи группы. Производный индекс строится после среза."""
+    name = "C"
+
+    def __init__(self, facts):
+        self.items = deepcopy([[f.uid, f.op, f.ports, f.p] for f in unique(facts)])
+
+    def records(self):
+        for row in self.items:
+            yield Fact(*row)
+
+    def dump(self):
+        return encode(self.items)
+
+    @classmethod
+    def load(cls, content):
+        result = cls([])
+        result.items = json.loads(content)
+        return result
+
+    def counts(self):
+        return dict(items=len(self.items), groups=0,
+                    memberships=sum(len(p.get("groups", ())) for _, _, _, p in self.items),
+                    ports=sum(len(t) if role == "user" else 1 for _, _, args, _ in self.items
+                              for role, t in args.items()),
+                    sources=sum(op == "needs" for _, op, _, _ in self.items))
