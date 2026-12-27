@@ -11,6 +11,7 @@ from zipfile import ZipFile
 
 from tools import graph
 
+from .audit import audit
 from .incidence import Compact
 from .model import BLOCKED, HYPOTHESIS, View
 from .sources import MODULES
@@ -70,6 +71,29 @@ def ledger(stream=None):
 
 
 class Layers(unittest.TestCase):
+    def test_export_keys(self):
+        data, rows = source()
+        stored = tuple(Compact(rows).records())
+        stream = io.StringIO()
+        audit(data, stored, stream)
+        stream.seek(0)
+        seen, short, subjects = set(), Counter(), set()
+        expected = {r.key: r.op for r in stored}
+        for r in csv.DictReader(stream):
+            op, uid = r["адрес в G"].split("/", 1)
+            version = r["версия/знание"]
+            self.assertNotIn((uid, version), seen)
+            self.assertEqual(op, expected[uid, version])
+            seen.add((uid, version))
+            short[r["слой"], r["ID"], version] += 1
+            subjects.add(uid)
+            self.assertEqual(r["автоматический расчёт"], "нет")
+            if uid in {"cat/EIA", "cat/ECB", "geo/EIA", "geo/ECB"}:
+                self.assertEqual((op, r["ID"]), ("ref", uid.split("/")[1]))
+        self.assertEqual({key for (_, key, _), n in short.items() if n > 1}, {"ECB", "EIA"})
+        self.assertEqual((len(short), len(subjects), len(seen)), (32225, 32214, 32227))
+        self.assertEqual(seen, expected.keys())
+
     def test_ledger(self):
         self.assertEqual(ledger(), {
             "таблиц": 184, "только архив": 224219, "сопровождение без отдельного переноса": 25141,
