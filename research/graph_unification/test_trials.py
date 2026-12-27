@@ -8,6 +8,7 @@ from dependencies import m2, scenario
 
 from . import examples as ex
 from .actors import Actors
+from .incidence import Incidence
 from .audit import audit
 from .dynamics import Experiment, differences
 from .importer import materialize
@@ -58,7 +59,8 @@ class Trial:
     def test_recover(self):
         original = {r.key: r for r in source()[1]}
         self.assertEqual(len(original), len(self.records))
-        self.assertEqual(original, {r.key: r for r in self.records})
+        for row in self.records:
+            self.assertEqual(original[row.key], row, row.uid)
         for row in self.records:
             self.assertTrue(all(k in self.view.rows for k in row.p.get("evidence", {})), row.uid)
         links = [f for f in self.records if f.op in LINKS]
@@ -296,3 +298,17 @@ class TestA(Trial, unittest.TestCase):
         edge[-1] = "outside"
         with self.assertRaisesRegex(ValueError, "Разные источники B090"):
             list(g.records())
+
+
+class TestB(Trial, unittest.TestCase):
+    backend = Incidence
+
+    def test_edit_once(self):
+        graph = self.backend(ex.billingham(self.view))
+        record, = (r for r in graph.items if r[0] == "B090")
+        record[2]["input"] = "outside"
+        self.assertEqual(self.view.rows["B090"].ports["input"], "CF-CO2")
+        view = View(self.backend.load(graph.dump()).records(), ex.ON)
+        self.assertEqual(len(view.down["outside"]), 4)
+        self.assertFalse(view.down["CF-CO2"])
+        self.assertEqual(view.common("NIP-RES", "NIP-UK"), {"outside"})

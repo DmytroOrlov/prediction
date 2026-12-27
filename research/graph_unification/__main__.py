@@ -7,9 +7,10 @@ from pathlib import Path
 
 from . import test_trials
 from .actors import Actors
+from .incidence import Incidence
 from .audit import audit
 
-VARIANTS = [Actors]
+VARIANTS = [Actors, Incidence]
 
 
 def main():

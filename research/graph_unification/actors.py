@@ -1,6 +1,7 @@
 """A. Запись у владельца, локальные поля и действия, по дуге на потребителя."""
 import json
 from collections import defaultdict
+from copy import deepcopy
 
 from .model import Fact, SIGNATURES, check, encode, unique
 
@@ -12,7 +13,8 @@ class Actors:
         self.objects = defaultdict(list)
         self.headers = []
         self.edges = defaultdict(list)
-        for f in unique(facts):
+        for item in unique(facts):
+            f = deepcopy(item)
             if f.op == "needs":
                 self.headers.append([f.uid, f.p])
                 for user in f.ports["user"]:
