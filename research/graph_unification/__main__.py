@@ -5,7 +5,7 @@ import sys
 import unittest
 from pathlib import Path
 
-from . import test_trials
+from . import test_limits, test_trials
 from .actors import Actors
 from .incidence import Compact, Incidence, Keyed
 from .audit import audit
@@ -18,6 +18,7 @@ def main():
     parser.add_argument("--out", type=Path, help="новый каталог для ведомости по каждой версии ID")
     args = parser.parse_args()
     suite = unittest.defaultTestLoader.loadTestsFromModule(test_trials)
+    suite.addTests(unittest.defaultTestLoader.loadTestsFromModule(test_limits))
     result = unittest.TextTestRunner(verbosity=2).run(suite)
     if not result.wasSuccessful() or result.skipped:
         return 1
