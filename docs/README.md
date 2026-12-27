@@ -11,6 +11,7 @@
 | Что известно о новостях и прогнозах? | [Ограничения распознавания](research/R-001.md), [протоколы пилота](../pilot/README.md) |
 | Какую архитектуру исследуем? | [D-004 · единый граф](decisions/D-004.md) и [постановка](simulation/SIMULATION_GRAPH.md). Направление принято, [схема D](simulation/unification/ARCHITECTURE.md) предложена к обсуждению. |
 | Что проверено на одном графе? | [Выводы R-007](research/R-007.md), [опыт X-007](experiments/X-007.md), [сравнение шести вариантов](simulation/unification/TRIALS.md), [журнал и воспроизведение](simulation/unification/PROGRESS.md) |
+| Насколько надёжно предложение D? | [Ревью R-008 с примером](research/R-008.md), [публикация, контрольные суммы и код повторных опытов](simulation/unification/REVIEW_CHECKS.md) |
 | Что требуется перенести? | [Каталог 4.4.1](../graph/README.md), [зависимости M1](dependencies/README.md) и [примеры соответствий и пробелов](dependencies/MAPPING.md) |
 | Что проверено в M2? | [Выбор модели](research/R-005.md), [применимость старых правил](research/R-006.md), [эксперимент и приёмка](experiments/X-006.md) |
 
