@@ -1,0 +1,183 @@
+{
+  "B/B093@2026-12-26T02:10:43Z": {
+    "op": "needs",
+    "p": {
+      "check": "Нужны фактические накладные и величина перераспределения. До проверки нельзя прибавлять этот объём к неизменной доле Air Liquide. Конечная дата не установлена, взят первый день.",
+      "cluster": "B093",
+      "evidence": {
+        "doc/CF01": "Таблица Nature of the agreement и Date — механизм и договор от 10 октября со стороны Nippon.",
+        "doc/CF05": "Пп. 3, 5 и 6 — площадка, право на часть выделенного объёма и даты уведомления со стороны Air Liquide."
+      },
+      "family": "Перераспределение квоты CO₂",
+      "flags": [
+        "no_volume",
+        "check_quantity"
+      ],
+      "has_test": true,
+      "known": "2026-12-26T02:10:43Z",
+      "limit": "Air Liquide направила уведомление 2 ноября с действием с 3 ноября. Право касается объёма из уже выделенной доли.",
+      "loss": "evidence_limit",
+      "meaning": {
+        "admitted_path": true,
+        "common_input": false,
+        "common_volume_established": false,
+        "evidence_terms": [
+          "rights",
+          "limit"
+        ],
+        "mode": "share_right",
+        "numbers": [],
+        "purpose": "historical_requirement",
+        "review": [
+          "quantity",
+          "time"
+        ],
+        "stage_evidence": "передача части суточной доли",
+        "status": "confirmed"
+      },
+      "meaning_origin": "interpretation",
+      "meaning_rule": "needs/2",
+      "origin": "M1",
+      "product": "Дополнительная заявка Nippon Gases",
+      "rule": "needs/2",
+      "scope": "Air Liquide UK → Nippon Gases UK, первый день действия уведомления",
+      "sector": "Химия и питание",
+      "since": "2021-11-03",
+      "stage": "Передача части суточной доли другого продавца",
+      "status": "confirmed",
+      "until": "2021-11-04",
+      "use": "Соглашение позволяет Air Liquide предложить Nippon покупку оговорённой части своей суточной доли в Биллингеме."
+    },
+    "raw": {
+      "check": "Нужны фактические накладные и величина перераспределения. До проверки нельзя прибавлять этот объём к неизменной доле Air Liquide. Конечная дата не установлена, взят первый день.",
+      "consumers": [
+        "NIP-RES"
+      ],
+      "evidence": {
+        "CF01": "Таблица Nature of the agreement и Date — механизм и договор от 10 октября со стороны Nippon.",
+        "CF05": "Пп. 3, 5 и 6 — площадка, право на часть выделенного объёма и даты уведомления со стороны Air Liquide."
+      },
+      "family": "Перераспределение квоты CO₂",
+      "id": "B093",
+      "limit": "Air Liquide направила уведомление 2 ноября с действием с 3 ноября. Право касается объёма из уже выделенной доли.",
+      "product": "Дополнительная заявка Nippon Gases",
+      "scope": "Air Liquide UK → Nippon Gases UK, первый день действия уведомления",
+      "sector": "Химия и питание",
+      "since": "2021-11-03",
+      "source": "AL-UK",
+      "stage": "Передача части суточной доли другого продавца",
+      "status": "confirmed",
+      "until": "2021-11-04",
+      "use": "Соглашение позволяет Air Liquide предложить Nippon покупку оговорённой части своей суточной доли в Биллингеме."
+    },
+    "roles": {
+      "evidence": [
+        "doc/CF01",
+        "doc/CF05"
+      ],
+      "input": [
+        "object/AL-UK"
+      ],
+      "user": [
+        "object/NIP-RES"
+      ]
+    }
+  },
+  "doc/CF01": {
+    "op": "ref",
+    "p": {
+      "cluster": "doc/CF01",
+      "kind": "primary",
+      "known": "2026-12-26T02:10:43Z",
+      "label": "Nippon о распределении объёма с Air Liquide",
+      "origin": "M1",
+      "published": "2021-11-26",
+      "publisher": "Nippon Gases",
+      "role": "document",
+      "rule": "reference/1",
+      "url": "https://assets.publishing.service.gov.uk/media/61fa9063e90e0768a90f2023/C01_Nippon_-_Agreement_with_AL_notification_BEIS_R_-_accessible.pdf"
+    },
+    "raw": {
+      "id": "CF01",
+      "kind": "primary",
+      "origin": "Nippon Gases",
+      "published": "2021-11-26",
+      "retrieved": "2026-12-26T02:10:43Z",
+      "title": "Nippon о распределении объёма с Air Liquide",
+      "url": "https://assets.publishing.service.gov.uk/media/61fa9063e90e0768a90f2023/C01_Nippon_-_Agreement_with_AL_notification_BEIS_R_-_accessible.pdf"
+    },
+    "roles": {}
+  },
+  "doc/CF05": {
+    "op": "ref",
+    "p": {
+      "cluster": "doc/CF05",
+      "kind": "primary",
+      "known": "2026-12-26T02:10:43Z",
+      "label": "Air Liquide о передаче части распределённого объёма",
+      "origin": "M1",
+      "published": "2021-11-29",
+      "publisher": "Air Liquide",
+      "role": "document",
+      "rule": "reference/1",
+      "url": "https://assets.publishing.service.gov.uk/media/61fa92f7d3bf7f78de7af278/C05_Air_Liquide_-_Notice_to_the_Secretary_of_State_-_AL_Nippon_side_agreement.pdf"
+    },
+    "raw": {
+      "id": "CF05",
+      "kind": "primary",
+      "origin": "Air Liquide",
+      "published": "2021-11-29",
+      "retrieved": "2026-12-26T02:10:43Z",
+      "title": "Air Liquide о передаче части распределённого объёма",
+      "url": "https://assets.publishing.service.gov.uk/media/61fa92f7d3bf7f78de7af278/C05_Air_Liquide_-_Notice_to_the_Secretary_of_State_-_AL_Nippon_side_agreement.pdf"
+    },
+    "roles": {}
+  },
+  "test/B/B093@2026-12-26T02:10:43Z/transfer": {
+    "op": "bind",
+    "p": {
+      "in": {
+        "held": "?u",
+        "released": "?u",
+        "remaining": "?u"
+      },
+      "nonnegative": [
+        "held",
+        "remaining",
+        "released"
+      ],
+      "origin": "interpretation",
+      "out": {
+        "left": [
+          "difference",
+          "held",
+          "released"
+        ],
+        "within": [
+          "and",
+          [
+            "at_least",
+            "held",
+            "released"
+          ],
+          [
+            "at_least",
+            "remaining",
+            "released"
+          ]
+        ]
+      },
+      "parts": {},
+      "rule": "transfer/1",
+      "types": {
+        "left": "?u",
+        "within": "bool"
+      }
+    },
+    "roles": {
+      "subject": [
+        "B/B093@2026-12-26T02:10:43Z"
+      ]
+    }
+  }
+}

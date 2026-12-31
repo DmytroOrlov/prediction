@@ -1,0 +1,214 @@
+{
+  "E/E12034": {
+    "op": "ref",
+    "p": {
+      "baseline": "Последнее действующее решение/состояние; подтвердить новую публикацию",
+      "binding": "UNRESOLVED_OR_NON_GEO",
+      "canonical": "E12034",
+      "cluster": "E12034",
+      "definition": "Вступление в силу запрета на продажу продукта без цифрового паспорта",
+      "detection": "официальный текст с применимым продуктом и юрисдикцией; зарегистрировать первое опубликованное подтверждение и дату вступления в силу отдельно",
+      "direction": "CONDITIONAL",
+      "evidence": {
+        "cat/GOV": "https://www.govinfo.gov/"
+      },
+      "family": "F420201",
+      "flags": [
+        "criterion_review"
+      ],
+      "geo_role": "NONE",
+      "groups": [
+        "pair/PG_E12034"
+      ],
+      "has_test": true,
+      "integration": "UNLINKED_REVIEW",
+      "kind": "event",
+      "known": "2026-12-26T23:59:59Z",
+      "label": "Вступление в силу запрета на продажу продукта без цифрового паспорта: какао",
+      "locations": [],
+      "loss": "document",
+      "meaning": {
+        "action": "effective",
+        "criterion": "официальный текст с применимым продуктом и юрисдикцией",
+        "episode": false,
+        "evidence_roles": [
+          "official",
+          "product",
+          "jurisdiction"
+        ],
+        "excluded": "цифрового паспорта",
+        "mode": "pattern",
+        "participants": [
+          "?participant"
+        ],
+        "subject": "Вступление в силу запрета на продажу продукта без цифрового паспорта"
+      },
+      "meaning_origin": "interpretation",
+      "meaning_rule": "disclosure/1",
+      "mechanism": "рост расходов на соответствие или потеря доступа к рынку; при прочих равных, с учётом ожиданий рынка и контекста какао",
+      "opposite": "",
+      "origin": "4.4.1",
+      "quality": "UNCALIBRATED|SCOPE_UNVERIFIED|SOURCE_SERIES_UNVERIFIED|ASSET_EXPOSURE_UNVERIFIED|UNLINKED_V042|EVENT_DEFINITION_REVIEW",
+      "raw_scope": "какао",
+      "role": "concept",
+      "rule": "disclosure/1",
+      "scope": "SCOPE:664DBA752F96B6E2",
+      "status": "HYPOTHESIS_ONLY",
+      "threshold": null,
+      "unit_hint": "официальный текст с применимым продуктом и юрисдикцией",
+      "version": "v0.4.2",
+      "window": null
+    },
+    "raw": {
+      "Canonical_Event_ID": "E12034",
+      "Direction": "CONDITIONAL",
+      "Empirical_Annual_Rate": "",
+      "Event_ID": "E12034",
+      "Execution_Status": "HYPOTHESIS_ONLY",
+      "Frequency Score": "41",
+      "Frequency_Semantics": "EVENT_INTERVAL_PRIOR",
+      "Frequency_Status": "EXPERT_PRIOR",
+      "Graph_Roles": "UNLINKED_V042",
+      "Impact Score": "65",
+      "Impact_Status": "EXPERT_PRIOR",
+      "Metric_or_Event": "Вступление в силу запрета на продажу продукта без цифрового паспорта",
+      "Node_Kind": "PRIMARY_EVENT",
+      "Opposite_ID": "",
+      "Pair_Group_ID": "PG_E12034",
+      "Quality_Flags": "UNCALIBRATED|SCOPE_UNVERIFIED|SOURCE_SERIES_UNVERIFIED|ASSET_EXPOSURE_UNVERIFIED|UNLINKED_V042|EVENT_DEFINITION_REVIEW",
+      "Scenario_ID": "",
+      "Scope_Label_Raw": "какао",
+      "Source_ID": "GOV",
+      "State_Validity_Window": "",
+      "Threshold_Value": "",
+      "URL источника": "https://www.govinfo.gov/",
+      "Активы / экспозиция": "импортёры, производители",
+      "Версия": "v0.4.2",
+      "Интервал, дней": "3650",
+      "Категория": "РЕГУЛИРОВАНИЕ И ПРАВО",
+      "Механизм / интерпретация": "рост расходов на соответствие или потеря доступа к рынку; при прочих равных, с учётом ожиданий рынка и контекста какао",
+      "Событие / триггер": "Вступление в силу запрета на продажу продукта без цифрового паспорта: какао"
+    },
+    "roles": {
+      "evidence": [
+        "ref/GOV"
+      ],
+      "family": [
+        "family/F420201"
+      ],
+      "scope": [
+        "scope/SCOPE:664DBA752F96B6E2"
+      ]
+    }
+  },
+  "ref/GOV": {
+    "op": "ref",
+    "p": {
+      "cluster": "ref/GOV",
+      "known": "2026-12-26T23:59:59Z",
+      "label": "Национальные правительства / официальные вестники",
+      "origin": "4.4.1",
+      "role": "reference",
+      "rule": "reference/1",
+      "url": "https://www.govinfo.gov/"
+    },
+    "raw": {
+      "Source_ID": "GOV",
+      "URL": "https://www.govinfo.gov/",
+      "Канал / доступ": "web / API где доступно",
+      "Организация / вход": "Национальные правительства / официальные вестники",
+      "Статус проверки": "Справочный вход; API и актуальность маршрута не проверены индивидуально",
+      "Что мониторить": "Принятые законы, бюджеты, решения; URL пример США, для каждой страны нужен локальный портал"
+    },
+    "roles": {}
+  },
+  "test/E/E12034/disclosure": {
+    "op": "bind",
+    "p": {
+      "in": {
+        "confirmed": "bool",
+        "cutoff": "instant",
+        "effective": "instant",
+        "first": "bool",
+        "published": "instant",
+        "scope_matches": "bool"
+      },
+      "nonnegative": [],
+      "origin": "interpretation",
+      "out": {
+        "effective": [
+          "not",
+          [
+            "before",
+            "cutoff",
+            "effective"
+          ]
+        ],
+        "known_publication": [
+          "not",
+          [
+            "before",
+            "cutoff",
+            "published"
+          ]
+        ],
+        "test": [
+          "and",
+          "first",
+          "scope_matches",
+          "confirmed",
+          [
+            "not",
+            [
+              "before",
+              "cutoff",
+              "published"
+            ]
+          ]
+        ]
+      },
+      "parts": {},
+      "rule": "disclosure/1",
+      "types": {
+        "effective": "bool",
+        "known_publication": "bool",
+        "test": "bool"
+      }
+    },
+    "roles": {
+      "subject": [
+        "E/E12034"
+      ]
+    }
+  },
+  "test/E/E12034/document_kind": {
+    "op": "bind",
+    "p": {
+      "in": {
+        "jurisdiction": "bool",
+        "official": "bool",
+        "product": "bool"
+      },
+      "nonnegative": [],
+      "origin": "interpretation",
+      "out": {
+        "test": [
+          "and",
+          "official",
+          "product",
+          "jurisdiction"
+        ]
+      },
+      "parts": {},
+      "rule": "document_kind/1",
+      "types": {
+        "test": "bool"
+      }
+    },
+    "roles": {
+      "subject": [
+        "E/E12034"
+      ]
+    }
+  }
+}

@@ -1,0 +1,375 @@
+{
+  "E/E2929": {
+    "op": "ref",
+    "p": {
+      "binding": "NEEDS_RUNTIME_SCOPE",
+      "canonical": "E2929",
+      "cluster": "E2929",
+      "definition": "Доля оплаты труда в национальном доходе",
+      "direction": "CONDITIONAL",
+      "evidence": {
+        "cat/STAT2": "https://data-explorer.oecd.org/"
+      },
+      "flags": [
+        "threshold",
+        "owner",
+        "unit",
+        "window",
+        "base",
+        "denominator"
+      ],
+      "geo_role": "NONE",
+      "groups": [
+        "pair/PG_E2929",
+        "scenario/E0981"
+      ],
+      "has_test": true,
+      "kind": "change",
+      "known": "2026-12-26T23:59:59Z",
+      "label": "Существенное изменение (знак условный) — Доля оплаты труда в национальном доходе: Сценарий E0981 / затронутые рынки",
+      "locations": [],
+      "loss": "direction",
+      "meaning": {
+        "detection_basis": "?base",
+        "direction": "CONDITIONAL",
+        "measurement": "Доля оплаты труда в национальном доходе",
+        "mechanism_mentions": [
+          {
+            "marker": "↑",
+            "term": "Маржа автоматизаторов может"
+          }
+        ],
+        "observation_required": true,
+        "phenomenon": "change",
+        "threshold_policy": "unspecified"
+      },
+      "meaning_origin": "interpretation",
+      "meaning_rule": "change/1",
+      "mechanism": "Маржа автоматизаторов может ↑ при снижении доли труда; потребление зависит от перераспределения Направление определяется условием связи; до разрешения знака не использовать направленный сигнал.",
+      "opposite": "",
+      "origin": "4.4.1",
+      "quality": "UNCALIBRATED|THRESHOLD_UNDEFINED|SOURCE_ENDPOINT_UNVERIFIED|ASSET_EXPOSURE_UNVERIFIED|SCENARIO_SCOPE_REVIEW|NO_UNCONDITIONAL_RATE|DIRECTION_UNRESOLVED",
+      "raw_scope": "Сценарий E0981 / затронутые рынки",
+      "role": "concept",
+      "rule": "change/1",
+      "scope": "SCOPE:C92A812128F9224B",
+      "status": "HYPOTHESIS_ONLY",
+      "threshold": null,
+      "version": "v0.2",
+      "window": null
+    },
+    "raw": {
+      "Canonical_Event_ID": "E2929",
+      "Direction": "CONDITIONAL",
+      "Empirical_Annual_Rate": "",
+      "Event_ID": "E2929",
+      "Execution_Status": "HYPOTHESIS_ONLY",
+      "Frequency Score": "50.0",
+      "Frequency_Semantics": "SCENARIO_CONDITIONAL_PRIOR",
+      "Frequency_Status": "EXPERT_PRIOR",
+      "Graph_Roles": "CAUSAL_TARGET",
+      "Impact Score": "93.0",
+      "Impact_Status": "EXPERT_PRIOR",
+      "Metric_or_Event": "Доля оплаты труда в национальном доходе",
+      "Node_Kind": "METRIC_CHANGE",
+      "Opposite_ID": "",
+      "Pair_Group_ID": "PG_E2929",
+      "Quality_Flags": "UNCALIBRATED|THRESHOLD_UNDEFINED|SOURCE_ENDPOINT_UNVERIFIED|ASSET_EXPOSURE_UNVERIFIED|SCENARIO_SCOPE_REVIEW|NO_UNCONDITIONAL_RATE|DIRECTION_UNRESOLVED",
+      "Scenario_ID": "E0981",
+      "Scope_Label_Raw": "Сценарий E0981 / затронутые рынки",
+      "Source_ID": "STAT2",
+      "State_Validity_Window": "",
+      "Threshold_Value": "",
+      "URL источника": "https://data-explorer.oecd.org/",
+      "Активы / экспозиция": "автоматизация; трудоёмкие бизнес-модели",
+      "Версия": "v0.2",
+      "Интервал, дней": "365.0",
+      "Категория": "СИСТЕМНЫЕ И ЭКСТРЕМАЛЬНЫЕ СОБЫТИЯ",
+      "Механизм / интерпретация": "Маржа автоматизаторов может ↑ при снижении доли труда; потребление зависит от перераспределения Направление определяется условием связи; до разрешения знака не использовать направленный сигнал.",
+      "Событие / триггер": "Существенное изменение (знак условный) — Доля оплаты труда в национальном доходе: Сценарий E0981 / затронутые рынки"
+    },
+    "roles": {
+      "evidence": [
+        "ref/STAT2"
+      ],
+      "quantity.measure": [
+        "X/b9cddd9a77c7f079b682c074"
+      ],
+      "quantity.subset": [
+        "X/c25bbeba6405585debe7cf05"
+      ],
+      "quantity.total": [
+        "X/4278b438c70caa3e65e5b90c"
+      ],
+      "scenario": [
+        "E/E0981"
+      ],
+      "scope": [
+        "scope/SCOPE:C92A812128F9224B"
+      ]
+    }
+  },
+  "X/4278b438c70caa3e65e5b90c": {
+    "op": "template",
+    "p": {
+      "basis": "total",
+      "measure": "совокупность · доля оплаты труда в национальном доходе",
+      "owner": "?owner",
+      "rule": "formal/1",
+      "scope": "SCOPE:C92A812128F9224B",
+      "series": "?series",
+      "time": "?time",
+      "unit": "?amount",
+      "vintage": "v0.2",
+      "window": "?window"
+    },
+    "roles": {
+      "definition": [
+        "E/E2929"
+      ]
+    }
+  },
+  "X/b9cddd9a77c7f079b682c074": {
+    "op": "template",
+    "p": {
+      "basis": "?base",
+      "measure": "доля оплаты труда в национальном доходе",
+      "owner": "?owner",
+      "rule": "formal/1",
+      "scope": "SCOPE:C92A812128F9224B",
+      "series": "?series",
+      "time": "?time",
+      "unit": "?u",
+      "unit_hint": "",
+      "vintage": "v0.2",
+      "window": "?window"
+    },
+    "roles": {
+      "definition": [
+        "E/E2929"
+      ]
+    }
+  },
+  "X/c25bbeba6405585debe7cf05": {
+    "op": "template",
+    "p": {
+      "basis": "subset",
+      "measure": "часть · доля оплаты труда в национальном доходе",
+      "owner": "?owner",
+      "rule": "formal/1",
+      "scope": "SCOPE:C92A812128F9224B",
+      "series": "?series",
+      "time": "?time",
+      "unit": "?amount",
+      "vintage": "v0.2",
+      "window": "?window"
+    },
+    "roles": {
+      "definition": [
+        "E/E2929"
+      ]
+    }
+  },
+  "ref/STAT2": {
+    "op": "ref",
+    "p": {
+      "cluster": "ref/STAT2",
+      "known": "2026-12-26T23:59:59Z",
+      "label": "Национальное статистическое ведомство / OECD",
+      "origin": "4.4.1",
+      "role": "reference",
+      "rule": "reference/1",
+      "url": "https://data-explorer.oecd.org/"
+    },
+    "raw": {
+      "Source_ID": "STAT2",
+      "URL": "https://data-explorer.oecd.org/",
+      "Канал / доступ": "web / API",
+      "Организация / вход": "Национальное статистическое ведомство / OECD",
+      "Статус проверки": "Справочный вход, точный ряд не проверен",
+      "Что мониторить": "Официальная статистика; OECD агрегирует; оперативный сигнал — первичный релиз страны"
+    },
+    "roles": {}
+  },
+  "test/E/E2929/change": {
+    "op": "bind",
+    "p": {
+      "in": {
+        "base": "?u",
+        "now": "?u",
+        "threshold": "?u"
+      },
+      "nonnegative": [
+        "threshold"
+      ],
+      "origin": "interpretation",
+      "out": {
+        "delta": [
+          "difference",
+          "now",
+          "base"
+        ],
+        "direction": [
+          "positive",
+          [
+            "abs",
+            [
+              "difference",
+              "now",
+              "base"
+            ]
+          ]
+        ],
+        "test": [
+          "above",
+          [
+            "abs",
+            [
+              "difference",
+              "now",
+              "base"
+            ]
+          ],
+          "threshold"
+        ]
+      },
+      "parts": {
+        "base": "measure",
+        "now": "measure"
+      },
+      "rule": "change/1",
+      "types": {
+        "delta": "?u",
+        "direction": "bool",
+        "test": "bool"
+      }
+    },
+    "roles": {
+      "base": [
+        "X/b9cddd9a77c7f079b682c074"
+      ],
+      "now": [
+        "X/b9cddd9a77c7f079b682c074"
+      ],
+      "subject": [
+        "E/E2929"
+      ]
+    }
+  },
+  "test/E/E2929/relative": {
+    "op": "bind",
+    "p": {
+      "in": {
+        "base": "?u",
+        "cutoff_pct": "%",
+        "now": "?u"
+      },
+      "nonnegative": [
+        "cutoff_pct"
+      ],
+      "origin": "interpretation",
+      "out": {
+        "percent_change": [
+          "percent",
+          "now",
+          "base"
+        ],
+        "test": [
+          "and",
+          [
+            "above",
+            [
+              "abs",
+              [
+                "abs",
+                [
+                  "percent",
+                  "now",
+                  "base"
+                ]
+              ]
+            ],
+            "cutoff_pct"
+          ],
+          [
+            "positive",
+            [
+              "abs",
+              [
+                "percent",
+                "now",
+                "base"
+              ]
+            ]
+          ]
+        ]
+      },
+      "parts": {
+        "base": "measure",
+        "now": "measure"
+      },
+      "rule": "relative/1",
+      "types": {
+        "percent_change": "%",
+        "test": "bool"
+      }
+    },
+    "roles": {
+      "base": [
+        "X/b9cddd9a77c7f079b682c074"
+      ],
+      "now": [
+        "X/b9cddd9a77c7f079b682c074"
+      ],
+      "subject": [
+        "E/E2929"
+      ]
+    }
+  },
+  "test/E/E2929/share": {
+    "op": "bind",
+    "p": {
+      "in": {
+        "part": "?amount",
+        "total": "?amount"
+      },
+      "nonnegative": [
+        "part",
+        "total"
+      ],
+      "origin": "interpretation",
+      "out": {
+        "percentage": [
+          "subset",
+          "part",
+          "total"
+        ],
+        "within": [
+          "at_least",
+          "total",
+          "part"
+        ]
+      },
+      "parts": {
+        "part": "subset",
+        "total": "total"
+      },
+      "rule": "subset_share/1",
+      "types": {
+        "percentage": "%",
+        "within": "bool"
+      }
+    },
+    "roles": {
+      "part": [
+        "X/c25bbeba6405585debe7cf05"
+      ],
+      "subject": [
+        "E/E2929"
+      ],
+      "total": [
+        "X/4278b438c70caa3e65e5b90c"
+      ]
+    }
+  }
+}

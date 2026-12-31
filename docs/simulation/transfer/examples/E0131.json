@@ -1,0 +1,150 @@
+{
+  "E/E0131": {
+    "op": "ref",
+    "p": {
+      "binding": "UNRESOLVED_OR_NON_GEO",
+      "canonical": "E0131",
+      "cluster": "E0131",
+      "definition": "Неожиданное повышение",
+      "direction": "UNPARSED",
+      "evidence": {
+        "cat/GOV": "https://www.govinfo.gov/"
+      },
+      "flags": [
+        "expectations"
+      ],
+      "geo_role": "NONE",
+      "groups": [
+        "pair/PG_E0131"
+      ],
+      "has_test": true,
+      "kind": "event",
+      "known": "2026-12-26T23:59:59Z",
+      "label": "Неожиданное повышение: Налог на прибыль корпораций",
+      "locations": [],
+      "loss": "surprise_definition",
+      "meaning": {
+        "action": "increase",
+        "episode": false,
+        "mechanism_mentions": [
+          {
+            "marker": "↓",
+            "term": "Затронутые акции"
+          }
+        ],
+        "mode": "pattern",
+        "participants": [
+          "?participant"
+        ],
+        "subject": "Неожиданное повышение"
+      },
+      "meaning_origin": "interpretation",
+      "meaning_rule": "unexpected/1",
+      "mechanism": "Затронутые акции ↓; чистая прибыль или доход инвестора после налога уменьшается",
+      "opposite": "E0132",
+      "origin": "4.4.1",
+      "quality": "UNCALIBRATED|THRESHOLD_UNDEFINED|SOURCE_ENDPOINT_UNVERIFIED|ASSET_EXPOSURE_UNVERIFIED",
+      "raw_scope": "Налог на прибыль корпораций",
+      "role": "concept",
+      "rule": "unexpected/1",
+      "scope": "SCOPE:7E9E612B5D172C8B",
+      "status": "HYPOTHESIS_ONLY",
+      "threshold": null,
+      "version": "v0.1",
+      "window": null
+    },
+    "raw": {
+      "Canonical_Event_ID": "E0131",
+      "Direction": "UNPARSED",
+      "Empirical_Annual_Rate": "",
+      "Event_ID": "E0131",
+      "Execution_Status": "HYPOTHESIS_ONLY",
+      "Frequency Score": "45.0",
+      "Frequency_Semantics": "EVENT_INTERVAL_PRIOR",
+      "Frequency_Status": "EXPERT_PRIOR",
+      "Graph_Roles": "ROOT",
+      "Impact Score": "65.0",
+      "Impact_Status": "EXPERT_PRIOR",
+      "Metric_or_Event": "Неожиданное повышение",
+      "Node_Kind": "PRIMARY_EVENT",
+      "Opposite_ID": "E0132",
+      "Pair_Group_ID": "PG_E0131",
+      "Quality_Flags": "UNCALIBRATED|THRESHOLD_UNDEFINED|SOURCE_ENDPOINT_UNVERIFIED|ASSET_EXPOSURE_UNVERIFIED",
+      "Scenario_ID": "",
+      "Scope_Label_Raw": "Налог на прибыль корпораций",
+      "Source_ID": "GOV",
+      "State_Validity_Window": "",
+      "Threshold_Value": "",
+      "URL источника": "https://www.govinfo.gov/",
+      "Активы / экспозиция": "широкий рынок акций",
+      "Версия": "v0.1",
+      "Интервал, дней": "1460.0",
+      "Категория": "БЮДЖЕТ И ГОСДОЛГ",
+      "Механизм / интерпретация": "Затронутые акции ↓; чистая прибыль или доход инвестора после налога уменьшается",
+      "Событие / триггер": "Неожиданное повышение: Налог на прибыль корпораций"
+    },
+    "roles": {
+      "evidence": [
+        "ref/GOV"
+      ],
+      "opposite": [
+        "E/E0132"
+      ],
+      "scope": [
+        "scope/SCOPE:7E9E612B5D172C8B"
+      ]
+    }
+  },
+  "ref/GOV": {
+    "op": "ref",
+    "p": {
+      "cluster": "ref/GOV",
+      "known": "2026-12-26T23:59:59Z",
+      "label": "Национальные правительства / официальные вестники",
+      "origin": "4.4.1",
+      "role": "reference",
+      "rule": "reference/1",
+      "url": "https://www.govinfo.gov/"
+    },
+    "raw": {
+      "Source_ID": "GOV",
+      "URL": "https://www.govinfo.gov/",
+      "Канал / доступ": "web / API где доступно",
+      "Организация / вход": "Национальные правительства / официальные вестники",
+      "Статус проверки": "Справочный вход; API и актуальность маршрута не проверены индивидуально",
+      "Что мониторить": "Принятые законы, бюджеты, решения; URL пример США, для каждой страны нужен локальный портал"
+    },
+    "roles": {}
+  },
+  "test/E/E0131/surprise": {
+    "op": "bind",
+    "p": {
+      "in": {
+        "anticipated": "bool",
+        "occurs": "bool"
+      },
+      "nonnegative": [],
+      "origin": "interpretation",
+      "out": {
+        "test": [
+          "and",
+          "occurs",
+          [
+            "not",
+            "anticipated"
+          ]
+        ]
+      },
+      "parts": {},
+      "rule": "unexpected/1",
+      "types": {
+        "test": "bool"
+      }
+    },
+    "roles": {
+      "subject": [
+        "E/E0131"
+      ]
+    }
+  }
+}

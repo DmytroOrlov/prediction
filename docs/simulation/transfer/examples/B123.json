@@ -1,0 +1,325 @@
+{
+  "B/B123@2026-12-26T02:24:49Z": {
+    "op": "needs",
+    "p": {
+      "check": "Проверить спецификацию, дату поставки и очередь судна по отдельности. Наличие запаса для международной линии не доказывает его пригодность здесь.",
+      "cluster": "B123",
+      "evidence": {
+        "doc/TOETC": "Обзор связи с внешними островами — снабжение нужным типом кабеля на дату итоговой сводки.",
+        "doc/TOGOV": "Абзацы о судне CS Lodbrog и причинах задержки — начало ремонта 5 июля и совместные ограничения.",
+        "doc/TORE": "Февральское интервью — нехватка для следующего ремонта подтверждена директором."
+      },
+      "family": "Комплектование ремонта",
+      "flags": [
+        "no_volume",
+        "check_time"
+      ],
+      "has_test": false,
+      "known": "2026-12-26T02:24:49Z",
+      "limit": "По сообщению правительства, ожидание нужного типа, доставка и доступность судна вместе задержали начало работ почти на полтора года.",
+      "loss": "evidence_limit",
+      "meaning": {
+        "admitted_path": true,
+        "common_input": false,
+        "common_volume_established": false,
+        "evidence_terms": [
+          "limit"
+        ],
+        "mode": "requirement",
+        "numbers": [
+          {
+            "field": "use",
+            "quote": "2023 года"
+          }
+        ],
+        "purpose": "historical_requirement",
+        "review": [
+          "time",
+          "inventory",
+          "identity"
+        ],
+        "stage_evidence": "",
+        "status": "confirmed"
+      },
+      "meaning_origin": "interpretation",
+      "meaning_rule": "needs/2",
+      "origin": "M1",
+      "product": "Замена внутреннего межостровного кабеля",
+      "rule": "needs/2",
+      "scope": "Тонга, Tonga Cable, внешние острова",
+      "sector": "Оборудование",
+      "since": "2022-02-23",
+      "stage": "Получение требуемого исполнения",
+      "status": "confirmed",
+      "until": "2023-07-05",
+      "use": "Для ремонта внутренней линии требовался кабель конкретного исполнения. В начале 2023 года снабжение всё ещё ограничивало восстановление."
+    },
+    "raw": {
+      "check": "Проверить спецификацию, дату поставки и очередь судна по отдельности. Наличие запаса для международной линии не доказывает его пригодность здесь.",
+      "consumers": [
+        "TO-DOM"
+      ],
+      "evidence": {
+        "TOETC": "Обзор связи с внешними островами — снабжение нужным типом кабеля на дату итоговой сводки.",
+        "TOGOV": "Абзацы о судне CS Lodbrog и причинах задержки — начало ремонта 5 июля и совместные ограничения.",
+        "TORE": "Февральское интервью — нехватка для следующего ремонта подтверждена директором."
+      },
+      "family": "Комплектование ремонта",
+      "id": "B123",
+      "limit": "По сообщению правительства, ожидание нужного типа, доставка и доступность судна вместе задержали начало работ почти на полтора года.",
+      "product": "Замена внутреннего межостровного кабеля",
+      "scope": "Тонга, Tonga Cable, внешние острова",
+      "sector": "Оборудование",
+      "since": "2022-02-23",
+      "source": "TO-SPEC",
+      "stage": "Получение требуемого исполнения",
+      "status": "confirmed",
+      "until": "2023-07-05",
+      "use": "Для ремонта внутренней линии требовался кабель конкретного исполнения. В начале 2023 года снабжение всё ещё ограничивало восстановление."
+    },
+    "roles": {
+      "evidence": [
+        "doc/TOETC",
+        "doc/TOGOV",
+        "doc/TORE"
+      ],
+      "input": [
+        "object/TO-SPEC"
+      ],
+      "user": [
+        "object/TO-DOM"
+      ]
+    }
+  },
+  "B/B123@2026-12-26T11:48:00Z": {
+    "op": "open",
+    "p": {
+      "check": "Проверить спецификацию, дату поставки и очередь судна по отдельности. Наличие запаса для международной линии не доказывает его пригодность здесь.",
+      "cluster": "B123",
+      "evidence": {
+        "doc/TOET7": "С. 2, Communications in Tonga — ETC прямо ссылается на Tonga Cable по типу кабеля и сроку в 6–9 месяцев.",
+        "doc/TOETC": "С. 2, Communications in Tonga — сообщение о подборе кабеля компанией TCL. Работу аварийных терминалов ETC наблюдал сам, комплектование ремонта этим не проверяется.",
+        "doc/TOGOV": "Абзацы о CS Lodbrog — изготовление и перевозка кабеля, доступность судна и начало работ 5 июля.",
+        "doc/TORE": "Февральское интервью — нехватка для следующего ремонта подтверждена директором."
+      },
+      "family": "Комплектование ремонта",
+      "flags": [
+        "no_volume",
+        "check_time"
+      ],
+      "has_test": false,
+      "known": "2026-12-26T11:48:00Z",
+      "limit": "Указаны семь месяцев изготовления во Франции, доставка через Самоа и доступность CS Lodbrog. Работы начались 5 июля 2023 года. Вклад каждого условия в 18 месяцев ожидания неизвестен.",
+      "loss": "unconfirmed",
+      "meaning": {
+        "admitted_path": false,
+        "common_input": false,
+        "common_volume_established": false,
+        "evidence_terms": [
+          "rights"
+        ],
+        "mode": "requirement",
+        "numbers": [
+          {
+            "field": "limit",
+            "quote": "2023 года"
+          },
+          {
+            "field": "limit",
+            "quote": "18 месяцев"
+          }
+        ],
+        "purpose": "investigate",
+        "review": [
+          "time",
+          "inventory",
+          "identity"
+        ],
+        "scope_of_doubt": [],
+        "stage_evidence": "",
+        "status": "candidate"
+      },
+      "meaning_origin": "interpretation",
+      "meaning_rule": "open/2",
+      "origin": "M1",
+      "product": "Замена внутреннего межостровного кабеля",
+      "rule": "open/2",
+      "scope": "Тонга, Tonga Cable, внешние острова",
+      "sector": "Оборудование",
+      "since": "2022-02-23",
+      "stage": "Получение требуемого исполнения",
+      "status": "candidate",
+      "until": "2023-07-05",
+      "use": "По данным Tonga Cable и министерства для внутренней линии потребовалось особое исполнение. Независимой проверки заказа и поставки нет."
+    },
+    "raw": {
+      "check": "Проверить спецификацию, дату поставки и очередь судна по отдельности. Наличие запаса для международной линии не доказывает его пригодность здесь.",
+      "evidence": {
+        "TOET7": "С. 2, Communications in Tonga — ETC прямо ссылается на Tonga Cable по типу кабеля и сроку в 6–9 месяцев.",
+        "TOETC": "С. 2, Communications in Tonga — сообщение о подборе кабеля компанией TCL. Работу аварийных терминалов ETC наблюдал сам, комплектование ремонта этим не проверяется.",
+        "TOGOV": "Абзацы о CS Lodbrog — изготовление и перевозка кабеля, доступность судна и начало работ 5 июля.",
+        "TORE": "Февральское интервью — нехватка для следующего ремонта подтверждена директором."
+      },
+      "family": "Комплектование ремонта",
+      "id": "B123",
+      "limit": "Указаны семь месяцев изготовления во Франции, доставка через Самоа и доступность CS Lodbrog. Работы начались 5 июля 2023 года. Вклад каждого условия в 18 месяцев ожидания неизвестен.",
+      "product": "Замена внутреннего межостровного кабеля",
+      "recorded": "2026-12-26T11:48:00Z",
+      "scope": "Тонга, Tonga Cable, внешние острова",
+      "sector": "Оборудование",
+      "since": "2022-02-23",
+      "stage": "Получение требуемого исполнения",
+      "status": "candidate",
+      "until": "2023-07-05",
+      "use": "По данным Tonga Cable и министерства для внутренней линии потребовалось особое исполнение. Независимой проверки заказа и поставки нет."
+    },
+    "roles": {
+      "evidence": [
+        "doc/TOET7",
+        "doc/TOETC",
+        "doc/TOGOV",
+        "doc/TORE"
+      ]
+    }
+  },
+  "doc/TOET7": {
+    "op": "ref",
+    "p": {
+      "cluster": "doc/TOET7",
+      "kind": "primary",
+      "known": "2026-12-26T02:24:49Z",
+      "label": "Сводка №7 о восстановлении связи в Тонге",
+      "origin": "M1",
+      "published": "2022-03-03",
+      "publisher": "ETC",
+      "role": "document",
+      "rule": "reference/1",
+      "url": "https://etcluster.org/sites/default/files/documents/ETC%20Tonga%20SitRep%207_03%20March%202022_0.pdf"
+    },
+    "raw": {
+      "id": "TOET7",
+      "kind": "primary",
+      "origin": "ETC",
+      "published": "2022-03-03",
+      "retrieved": "2026-12-26T02:24:49Z",
+      "title": "Сводка №7 о восстановлении связи в Тонге",
+      "url": "https://etcluster.org/sites/default/files/documents/ETC%20Tonga%20SitRep%207_03%20March%202022_0.pdf"
+    },
+    "roles": {}
+  },
+  "doc/TOETC": {
+    "op": "ref",
+    "p": {
+      "cluster": "doc/TOETC",
+      "kind": "primary",
+      "known": "2026-12-26T02:24:49Z",
+      "label": "Итог координации помощи Тонге за период по 30 апреля 2023 года, связь на внешних островах",
+      "origin": "M1",
+      "published": "",
+      "publisher": "ETC",
+      "role": "document",
+      "rule": "reference/1",
+      "url": "https://www.etcluster.org/sites/default/files/documents/ETC%20Tonga%20SitRep%20FINAL%2030_April%202023.pdf"
+    },
+    "raw": {
+      "id": "TOETC",
+      "kind": "primary",
+      "origin": "ETC",
+      "published": "",
+      "retrieved": "2026-12-26T02:24:49Z",
+      "title": "Итог координации помощи Тонге за период по 30 апреля 2023 года, связь на внешних островах",
+      "url": "https://www.etcluster.org/sites/default/files/documents/ETC%20Tonga%20SitRep%20FINAL%2030_April%202023.pdf"
+    },
+    "roles": {}
+  },
+  "doc/TOGOV": {
+    "op": "ref",
+    "p": {
+      "cluster": "doc/TOGOV",
+      "kind": "primary",
+      "known": "2026-12-26T02:24:49Z",
+      "label": "Сообщение правительства Тонги о завершении внутреннего ремонта через Pacnews",
+      "origin": "M1",
+      "published": "2023-07-18",
+      "publisher": "MEIDECC и Tonga Cable",
+      "role": "document",
+      "rule": "reference/1",
+      "url": "https://islandsbusiness.com/news-break/tonga-domestic-submarine-cable-repair-completed/"
+    },
+    "raw": {
+      "id": "TOGOV",
+      "kind": "primary",
+      "origin": "MEIDECC и Tonga Cable",
+      "published": "2023-07-18",
+      "retrieved": "2026-12-26T02:24:49Z",
+      "title": "Сообщение правительства Тонги о завершении внутреннего ремонта через Pacnews",
+      "url": "https://islandsbusiness.com/news-break/tonga-domestic-submarine-cable-repair-completed/"
+    },
+    "roles": {}
+  },
+  "doc/TORE": {
+    "op": "ref",
+    "p": {
+      "cluster": "doc/TORE",
+      "kind": "analysis",
+      "known": "2026-12-26T02:24:49Z",
+      "label": "Интервью с директором Tonga Cable о сроках и запасах",
+      "origin": "M1",
+      "published": "2022-02-22",
+      "publisher": "Reuters",
+      "role": "document",
+      "rule": "reference/1",
+      "url": "https://globalnews.ca/news/8636512/tonga-volcano-tsunami-cable-restored/"
+    },
+    "raw": {
+      "id": "TORE",
+      "kind": "analysis",
+      "origin": "Reuters",
+      "published": "2022-02-22",
+      "retrieved": "2026-12-26T02:24:49Z",
+      "title": "Интервью с директором Tonga Cable о сроках и запасах",
+      "url": "https://globalnews.ca/news/8636512/tonga-volcano-tsunami-cable-restored/"
+    },
+    "roles": {}
+  },
+  "map/B/B123@2026-12-26T02:24:49Z/0": {
+    "op": "match",
+    "p": {
+      "executable": false,
+      "limit": "не установлены несколько регионов",
+      "origin": "interpretation",
+      "rule": "cable/1",
+      "status": "candidate",
+      "target": "E/E0977",
+      "witness": "межостровного кабеля"
+    },
+    "roles": {
+      "case": [
+        "B/B123@2026-12-26T02:24:49Z"
+      ],
+      "concept": [
+        "E/E0977"
+      ]
+    }
+  },
+  "map/B/B123@2026-12-26T11:48:00Z/0": {
+    "op": "match",
+    "p": {
+      "executable": false,
+      "limit": "не установлены несколько регионов",
+      "origin": "interpretation",
+      "rule": "cable/1",
+      "status": "candidate",
+      "target": "E/E0977",
+      "witness": "межостровного кабеля"
+    },
+    "roles": {
+      "case": [
+        "B/B123@2026-12-26T11:48:00Z"
+      ],
+      "concept": [
+        "E/E0977"
+      ]
+    }
+  }
+}

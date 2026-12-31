@@ -1,0 +1,169 @@
+{
+  "L/L07208": {
+    "op": "modify",
+    "p": {
+      "activation": "DECREASE_ABS_EFFECT",
+      "cluster": "L07208",
+      "condition": "Состояние повышено до исходного шока; направление и применимость к данной ветви проверяются отдельно.",
+      "context": "UNRESOLVED_ENDPOINT",
+      "effect": "Уменьшение |эффекта|",
+      "evidence": {
+        "cat/COMP": "L07208"
+      },
+      "family": "",
+      "flags": [
+        "no_calibration",
+        "window"
+      ],
+      "has_test": true,
+      "hours": [
+        "",
+        ""
+      ],
+      "known": "2026-12-26T23:59:59Z",
+      "lag": [
+        "STATE_CONDITION",
+        "",
+        "",
+        "state"
+      ],
+      "loss": "",
+      "meaning": {
+        "purpose": "interaction_on_link",
+        "symmetric": false
+      },
+      "meaning_origin": "interpretation",
+      "meaning_rule": "modify/1",
+      "orientation": "DIRECTED_TO_LINK",
+      "origin": "4.4.1",
+      "pair": "",
+      "policy": "BLOCK_PENDING_TEST",
+      "quality": "UNCALIBRATED|CONDITION_NOT_EXECUTABLE|SOURCE_ENDPOINT_UNVERIFIED|INTERACTION_UNESTIMATED|STATE_WINDOW_UNDEFINED",
+      "review": {
+        "Conditional_upstream_Link_ID": "",
+        "Evidence_status": "UNVERIFIED",
+        "Legacy_sign_role": "",
+        "Mechanism": "",
+        "Metric_slope_sign_prior": "",
+        "Mirror_Link_ID": "",
+        "Normalization_status": "OUT_OF_SCOPE_NONCAUSAL",
+        "Rule_ID": "",
+        "Sign_differs_from_legacy": "",
+        "Test_status": "NOT_RUN"
+      },
+      "root": "E0651",
+      "route": "REGISTRY_ONLY",
+      "rule": "modify/1",
+      "sign": "",
+      "sign_role": "ABS_INTERACTION",
+      "status": "HYPOTHESIS_ONLY",
+      "subtype": "DAMPENER",
+      "timing": "STATE_AT_SHOCK"
+    },
+    "raw": {
+      "Activation_Semantics": "DECREASE_ABS_EFFECT",
+      "Baseline_Probability": "",
+      "Calibration_Test": "Interaction term на Target_Link_ID",
+      "Condition": "Состояние повышено до исходного шока; направление и применимость к данной ветви проверяются отдельно.",
+      "Conditional_Probability": "",
+      "Effect": "Уменьшение |эффекта|",
+      "Effect_Coefficient": "",
+      "Execution_Status": "HYPOTHESIS_ONLY",
+      "From_Event_ID": "E6224",
+      "Lag_Encoding": "STATE_CONDITION",
+      "Lag_max": "",
+      "Lag_max_hours": "",
+      "Lag_min": "",
+      "Lag_min_hours": "",
+      "Lag_unit": "state",
+      "Link_ID": "L07208",
+      "Metric_Effect_Sign": "",
+      "Orientation": "DIRECTED_TO_LINK",
+      "Quality_Flags": "UNCALIBRATED|CONDITION_NOT_EXECUTABLE|SOURCE_ENDPOINT_UNVERIFIED|INTERACTION_UNESTIMATED|STATE_WINDOW_UNDEFINED",
+      "Relation_Class": "EDGE_MODIFIER",
+      "Relation_Type": "DAMPENER",
+      "Root_Event_ID": "E0651",
+      "Source_ID": "COMP",
+      "Target_Link_ID": "L01302",
+      "Temporal_Mode": "STATE_AT_SHOCK",
+      "To_Event_ID": "E2271"
+    },
+    "roles": {
+      "evidence": [
+        "ref/COMP"
+      ],
+      "root": [
+        "E/E0651"
+      ],
+      "state": [
+        "E/E6224"
+      ],
+      "target": [
+        "L/L01302"
+      ]
+    }
+  },
+  "ref/COMP": {
+    "op": "ref",
+    "p": {
+      "cluster": "ref/COMP",
+      "known": "2026-12-26T23:59:59Z",
+      "label": "European Commission DG Competition",
+      "origin": "4.4.1",
+      "role": "reference",
+      "rule": "reference/1",
+      "url": "https://competition-policy.ec.europa.eu/"
+    },
+    "raw": {
+      "Source_ID": "COMP",
+      "URL": "https://competition-policy.ec.europa.eu/",
+      "Канал / доступ": "web / пресс-релизы",
+      "Организация / вход": "European Commission DG Competition",
+      "Статус проверки": "Справочный вход; API и актуальность маршрута не проверены индивидуально",
+      "Что мониторить": "Решения по конкуренции, для других стран национальные антимонопольные органы"
+    },
+    "roles": {}
+  },
+  "test/L/L07208/guard": {
+    "op": "bind",
+    "p": {
+      "in": {
+        "already_counted": "bool",
+        "applicable": "bool",
+        "high": "bool",
+        "observed": "instant",
+        "shock": "instant",
+        "valid_at_shock": "bool"
+      },
+      "nonnegative": [],
+      "origin": "interpretation",
+      "out": {
+        "eligible_for_review": [
+          "and",
+          "high",
+          "valid_at_shock",
+          "applicable",
+          [
+            "before",
+            "observed",
+            "shock"
+          ],
+          [
+            "not",
+            "already_counted"
+          ]
+        ]
+      },
+      "parts": {},
+      "rule": "at_shock/1",
+      "types": {
+        "eligible_for_review": "bool"
+      }
+    },
+    "roles": {
+      "subject": [
+        "L/L07208"
+      ]
+    }
+  }
+}

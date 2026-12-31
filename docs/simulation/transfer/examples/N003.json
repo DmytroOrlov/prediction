@@ -1,0 +1,164 @@
+{
+  "B/N003@2026-12-26T01:40:48Z": {
+    "op": "open",
+    "p": {
+      "check": "Разделить таможенный код по применению и проверить исключения лицензирования. Статистически невыявленный эффект не равен нулю.",
+      "cluster": "B023",
+      "evidence": {
+        "doc/METI19": "П. 2 — состав исходной меры.",
+        "doc/RIETI23": "Рис. 4 и таблица 6 — охват подклассов, восстановление и отсутствие сопоставимого эффекта."
+      },
+      "family": "Материалы для фабрик",
+      "flags": [
+        "no_volume",
+        "check_specifics"
+      ],
+      "has_test": false,
+      "known": "2026-12-26T01:40:48Z",
+      "limit": "Перенос оценки на все три товара отклонён. Агрегат по резистам может скрывать проблемы ограниченного подкласса EUV.",
+      "loss": "unconfirmed",
+      "meaning": {
+        "admitted_path": false,
+        "common_input": false,
+        "common_volume_established": false,
+        "evidence_terms": [
+          "rights",
+          "limit"
+        ],
+        "mode": "requirement",
+        "numbers": [],
+        "purpose": "limit_inference",
+        "review": [],
+        "scope_of_doubt": [],
+        "stage_evidence": "",
+        "status": "narrowed"
+      },
+      "meaning_origin": "interpretation",
+      "meaning_rule": "open/2",
+      "origin": "M1",
+      "product": "Фоторезист и фторированный полиимид",
+      "rule": "open/2",
+      "scope": "Япония → Республика Корея",
+      "sector": "Допуск",
+      "since": "2019-07-04",
+      "stage": "Проверка переноса торгового эффекта",
+      "status": "narrowed",
+      "until": "2021-06-01",
+      "use": "Для двух остальных категорий, охваченных изменением разрешений, авторы не нашли значимого падения стоимости экспорта, как у фтористого водорода."
+    },
+    "raw": {
+      "check": "Разделить таможенный код по применению и проверить исключения лицензирования. Статистически невыявленный эффект не равен нулю.",
+      "evidence": {
+        "METI19": "П. 2 — состав исходной меры.",
+        "RIETI23": "Рис. 4 и таблица 6 — охват подклассов, восстановление и отсутствие сопоставимого эффекта."
+      },
+      "family": "Материалы для фабрик",
+      "id": "N003",
+      "limit": "Перенос оценки на все три товара отклонён. Агрегат по резистам может скрывать проблемы ограниченного подкласса EUV.",
+      "product": "Фоторезист и фторированный полиимид",
+      "scope": "Япония → Республика Корея",
+      "sector": "Допуск",
+      "since": "2019-07-04",
+      "stage": "Проверка переноса торгового эффекта",
+      "status": "narrowed",
+      "until": "2021-06-01",
+      "use": "Для двух остальных категорий, охваченных изменением разрешений, авторы не нашли значимого падения стоимости экспорта, как у фтористого водорода."
+    },
+    "roles": {
+      "evidence": [
+        "doc/METI19",
+        "doc/RIETI23"
+      ]
+    }
+  },
+  "doc/METI19": {
+    "op": "ref",
+    "p": {
+      "cluster": "doc/METI19",
+      "kind": "primary",
+      "known": "2026-12-26T01:40:48Z",
+      "label": "Изменение порядка лицензирования в Японии",
+      "origin": "M1",
+      "published": "2019-07-01",
+      "publisher": "METI",
+      "role": "document",
+      "rule": "reference/1",
+      "url": "https://www.meti.go.jp/policy/anpo/law_document/tutatu/190701_gaiyo.pdf"
+    },
+    "raw": {
+      "id": "METI19",
+      "kind": "primary",
+      "origin": "METI",
+      "published": "2019-07-01",
+      "retrieved": "2026-12-26T01:40:48Z",
+      "title": "Изменение порядка лицензирования в Японии",
+      "url": "https://www.meti.go.jp/policy/anpo/law_document/tutatu/190701_gaiyo.pdf"
+    },
+    "roles": {}
+  },
+  "doc/RIETI23": {
+    "op": "ref",
+    "p": {
+      "cluster": "doc/RIETI23",
+      "kind": "analysis",
+      "known": "2026-12-26T01:40:48Z",
+      "label": "RIETI 23-E-017, экспортный контроль и торговля",
+      "origin": "M1",
+      "published": "2023-03",
+      "publisher": "Makioka-Zhang",
+      "role": "document",
+      "rule": "reference/1",
+      "url": "https://www.rieti.go.jp/jp/publications/dp/23e017.pdf"
+    },
+    "raw": {
+      "id": "RIETI23",
+      "kind": "analysis",
+      "origin": "Makioka-Zhang",
+      "published": "2023-03",
+      "retrieved": "2026-12-26T01:40:48Z",
+      "title": "RIETI 23-E-017, экспортный контроль и торговля",
+      "url": "https://www.rieti.go.jp/jp/publications/dp/23e017.pdf"
+    },
+    "roles": {}
+  },
+  "map/B/N003@2026-12-26T01:40:48Z/0": {
+    "op": "match",
+    "p": {
+      "executable": false,
+      "limit": "нет подтверждённой партии",
+      "origin": "interpretation",
+      "rule": "resist/1",
+      "status": "candidate",
+      "target": "E/E14343",
+      "witness": "фоторезист"
+    },
+    "roles": {
+      "case": [
+        "B/N003@2026-12-26T01:40:48Z"
+      ],
+      "concept": [
+        "E/E14343"
+      ]
+    }
+  },
+  "map/B/N003@2026-12-26T01:40:48Z/1": {
+    "op": "match",
+    "p": {
+      "executable": false,
+      "limit": "нет подтверждённой партии",
+      "origin": "interpretation",
+      "rule": "resist/1",
+      "status": "candidate",
+      "target": "E/E14344",
+      "witness": "фоторезист"
+    },
+    "roles": {
+      "case": [
+        "B/N003@2026-12-26T01:40:48Z"
+      ],
+      "concept": [
+        "E/E14344"
+      ]
+    }
+  }
+}

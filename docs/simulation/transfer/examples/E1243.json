@@ -1,0 +1,279 @@
+{
+  "E/E1243": {
+    "op": "ref",
+    "p": {
+      "binding": "UNRESOLVED_OR_NON_GEO",
+      "canonical": "E1243",
+      "cluster": "E1243",
+      "definition": "Эффективная налоговая нагрузка инвестора или эмитента",
+      "direction": "UP",
+      "evidence": {
+        "cat/GOV": "https://www.govinfo.gov/"
+      },
+      "flags": [
+        "threshold",
+        "owner",
+        "unit",
+        "window",
+        "base",
+        "composite"
+      ],
+      "geo_role": "NONE",
+      "groups": [
+        "pair/PG_E1243"
+      ],
+      "has_test": true,
+      "kind": "change",
+      "known": "2026-12-26T23:59:59Z",
+      "label": "Существенный рост — Эффективная налоговая нагрузка инвестора или эмитента: Налог на прибыль корпораций",
+      "locations": [],
+      "loss": "aggregation",
+      "meaning": {
+        "candidate_spans": [
+          "эффективная налоговая нагрузка инвестора",
+          "эмитента"
+        ],
+        "detection_basis": "?base",
+        "direction": "UP",
+        "measurement": "Эффективная налоговая нагрузка инвестора или эмитента",
+        "mechanism_mentions": [
+          {
+            "marker": "↓",
+            "term": "Соответствующие акции"
+          },
+          {
+            "marker": "↓",
+            "term": "доход после налогов"
+          }
+        ],
+        "observation_required": true,
+        "phenomenon": "change",
+        "threshold_policy": "unspecified"
+      },
+      "meaning_origin": "interpretation",
+      "meaning_rule": "change/1",
+      "mechanism": "Соответствующие акции ↓; доход после налогов ↓ Рост показателя: базовый канал из предыдущего столбца.",
+      "opposite": "E1245",
+      "origin": "4.4.1",
+      "quality": "UNCALIBRATED|THRESHOLD_UNDEFINED|SOURCE_ENDPOINT_UNVERIFIED|ASSET_EXPOSURE_UNVERIFIED",
+      "raw_scope": "Налог на прибыль корпораций",
+      "role": "concept",
+      "rule": "change/1",
+      "scope": "SCOPE:7E9E612B5D172C8B",
+      "status": "HYPOTHESIS_ONLY",
+      "threshold": null,
+      "version": "v0.2",
+      "window": null
+    },
+    "raw": {
+      "Canonical_Event_ID": "E1243",
+      "Direction": "UP",
+      "Empirical_Annual_Rate": "",
+      "Event_ID": "E1243",
+      "Execution_Status": "HYPOTHESIS_ONLY",
+      "Frequency Score": "50.0",
+      "Frequency_Semantics": "EVENT_INTERVAL_PRIOR",
+      "Frequency_Status": "EXPERT_PRIOR",
+      "Graph_Roles": "CAUSAL_TARGET",
+      "Impact Score": "60.0",
+      "Impact_Status": "EXPERT_PRIOR",
+      "Metric_or_Event": "Эффективная налоговая нагрузка инвестора или эмитента",
+      "Node_Kind": "METRIC_CHANGE",
+      "Opposite_ID": "E1245",
+      "Pair_Group_ID": "PG_E1243",
+      "Quality_Flags": "UNCALIBRATED|THRESHOLD_UNDEFINED|SOURCE_ENDPOINT_UNVERIFIED|ASSET_EXPOSURE_UNVERIFIED",
+      "Scenario_ID": "",
+      "Scope_Label_Raw": "Налог на прибыль корпораций",
+      "Source_ID": "GOV",
+      "State_Validity_Window": "",
+      "Threshold_Value": "",
+      "URL источника": "https://www.govinfo.gov/",
+      "Активы / экспозиция": "широкий рынок акций",
+      "Версия": "v0.2",
+      "Интервал, дней": "365.0",
+      "Категория": "БЮДЖЕТ И ГОСДОЛГ",
+      "Механизм / интерпретация": "Соответствующие акции ↓; доход после налогов ↓ Рост показателя: базовый канал из предыдущего столбца.",
+      "Событие / триггер": "Существенный рост — Эффективная налоговая нагрузка инвестора или эмитента: Налог на прибыль корпораций"
+    },
+    "roles": {
+      "evidence": [
+        "ref/GOV"
+      ],
+      "opposite": [
+        "E/E1245"
+      ],
+      "quantity.measure": [
+        "X/2f35353e37223d462ad86f05"
+      ],
+      "scope": [
+        "scope/SCOPE:7E9E612B5D172C8B"
+      ]
+    }
+  },
+  "X/2f35353e37223d462ad86f05": {
+    "op": "template",
+    "p": {
+      "basis": "?base",
+      "measure": "эффективная налоговая нагрузка инвестора или эмитента",
+      "owner": "?owner",
+      "rule": "formal/1",
+      "scope": "SCOPE:7E9E612B5D172C8B",
+      "series": "?series",
+      "time": "?time",
+      "unit": "?u",
+      "unit_hint": "",
+      "vintage": "v0.2",
+      "window": "?window"
+    },
+    "roles": {
+      "definition": [
+        "E/E1243",
+        "E/E1245"
+      ]
+    }
+  },
+  "ref/GOV": {
+    "op": "ref",
+    "p": {
+      "cluster": "ref/GOV",
+      "known": "2026-12-26T23:59:59Z",
+      "label": "Национальные правительства / официальные вестники",
+      "origin": "4.4.1",
+      "role": "reference",
+      "rule": "reference/1",
+      "url": "https://www.govinfo.gov/"
+    },
+    "raw": {
+      "Source_ID": "GOV",
+      "URL": "https://www.govinfo.gov/",
+      "Канал / доступ": "web / API где доступно",
+      "Организация / вход": "Национальные правительства / официальные вестники",
+      "Статус проверки": "Справочный вход; API и актуальность маршрута не проверены индивидуально",
+      "Что мониторить": "Принятые законы, бюджеты, решения; URL пример США, для каждой страны нужен локальный портал"
+    },
+    "roles": {}
+  },
+  "test/E/E1243/change": {
+    "op": "bind",
+    "p": {
+      "in": {
+        "base": "?u",
+        "now": "?u",
+        "threshold": "?u"
+      },
+      "nonnegative": [
+        "threshold"
+      ],
+      "origin": "interpretation",
+      "out": {
+        "delta": [
+          "difference",
+          "now",
+          "base"
+        ],
+        "direction": [
+          "positive",
+          [
+            "difference",
+            "now",
+            "base"
+          ]
+        ],
+        "test": [
+          "above",
+          [
+            "difference",
+            "now",
+            "base"
+          ],
+          "threshold"
+        ]
+      },
+      "parts": {
+        "base": "measure",
+        "now": "measure"
+      },
+      "rule": "change/1",
+      "types": {
+        "delta": "?u",
+        "direction": "bool",
+        "test": "bool"
+      }
+    },
+    "roles": {
+      "base": [
+        "X/2f35353e37223d462ad86f05"
+      ],
+      "now": [
+        "X/2f35353e37223d462ad86f05"
+      ],
+      "subject": [
+        "E/E1243"
+      ]
+    }
+  },
+  "test/E/E1243/relative": {
+    "op": "bind",
+    "p": {
+      "in": {
+        "base": "?u",
+        "cutoff_pct": "%",
+        "now": "?u"
+      },
+      "nonnegative": [
+        "cutoff_pct"
+      ],
+      "origin": "interpretation",
+      "out": {
+        "percent_change": [
+          "percent",
+          "now",
+          "base"
+        ],
+        "test": [
+          "and",
+          [
+            "above",
+            [
+              "abs",
+              [
+                "percent",
+                "now",
+                "base"
+              ]
+            ],
+            "cutoff_pct"
+          ],
+          [
+            "positive",
+            [
+              "percent",
+              "now",
+              "base"
+            ]
+          ]
+        ]
+      },
+      "parts": {
+        "base": "measure",
+        "now": "measure"
+      },
+      "rule": "relative/1",
+      "types": {
+        "percent_change": "%",
+        "test": "bool"
+      }
+    },
+    "roles": {
+      "base": [
+        "X/2f35353e37223d462ad86f05"
+      ],
+      "now": [
+        "X/2f35353e37223d462ad86f05"
+      ],
+      "subject": [
+        "E/E1243"
+      ]
+    }
+  }
+}

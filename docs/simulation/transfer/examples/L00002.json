@@ -1,0 +1,138 @@
+{
+  "L/L00002": {
+    "op": "cause",
+    "p": {
+      "activation": "EVENT_ACTIVATION_UNKNOWN",
+      "cluster": "L00002",
+      "condition": "Передача ставки в условия выдачи; учитывать спрос и капитал банков",
+      "context": "SAME_ANCHOR_SET",
+      "effect": "+",
+      "evidence": {
+        "cat/SLOOS2": "L00002"
+      },
+      "family": "",
+      "flags": [
+        "no_calibration",
+        "no_guard",
+        "anchor"
+      ],
+      "has_test": false,
+      "hours": [
+        "",
+        ""
+      ],
+      "known": "2026-12-26T23:59:59Z",
+      "lag": [
+        "CALENDAR_MONTHS",
+        "1.0",
+        "6.0",
+        "мес."
+      ],
+      "loss": "controls",
+      "meaning": {
+        "components": [
+          "and",
+          "rate_transmission",
+          "demand",
+          "capital"
+        ],
+        "guard_grade": "review",
+        "purpose": "possible_consequence",
+        "symmetric": false
+      },
+      "meaning_origin": "interpretation",
+      "meaning_rule": "clauses/1",
+      "orientation": "DIRECTED",
+      "origin": "4.4.1",
+      "pair": "",
+      "policy": "BLOCK_PENDING_TEST",
+      "quality": "UNCALIBRATED|CONDITION_NOT_EXECUTABLE|SOURCE_ENDPOINT_UNVERIFIED|CALENDAR_ANCHOR_REQUIRED",
+      "review": {
+        "Conditional_upstream_Link_ID": "",
+        "Evidence_status": "UNVERIFIED",
+        "Legacy_sign_role": "TARGET_DIRECTION",
+        "Mechanism": "",
+        "Metric_slope_sign_prior": "",
+        "Mirror_Link_ID": "L00004",
+        "Normalization_status": "EVENT_TARGET_DIRECTION",
+        "Rule_ID": "",
+        "Sign_differs_from_legacy": "NO",
+        "Test_status": "NOT_RUN"
+      },
+      "root": "E0001",
+      "route": "REGISTRY_ONLY",
+      "rule": "clauses/1",
+      "sign": "+",
+      "sign_role": "TARGET_DIRECTION",
+      "status": "HYPOTHESIS_ONLY",
+      "subtype": "CAUSAL_V02",
+      "timing": "FORWARD"
+    },
+    "raw": {
+      "Activation_Semantics": "EVENT_ACTIVATION_UNKNOWN",
+      "Baseline_Probability": "",
+      "Calibration_Test": "P(B|A,regime), baseline, lift, эффект метрики",
+      "Condition": "Передача ставки в условия выдачи; учитывать спрос и капитал банков",
+      "Conditional_Probability": "",
+      "Effect": "+",
+      "Effect_Coefficient": "",
+      "Execution_Status": "HYPOTHESIS_ONLY",
+      "From_Event_ID": "E0001",
+      "Lag_Encoding": "CALENDAR_MONTHS",
+      "Lag_max": "6.0",
+      "Lag_max_hours": "",
+      "Lag_min": "1.0",
+      "Lag_min_hours": "",
+      "Lag_unit": "мес.",
+      "Link_ID": "L00002",
+      "Metric_Effect_Sign": "+",
+      "Orientation": "DIRECTED",
+      "Quality_Flags": "UNCALIBRATED|CONDITION_NOT_EXECUTABLE|SOURCE_ENDPOINT_UNVERIFIED|CALENDAR_ANCHOR_REQUIRED",
+      "Relation_Class": "CAUSAL_CANDIDATE",
+      "Relation_Type": "CAUSAL_V02",
+      "Root_Event_ID": "E0001",
+      "Source_ID": "SLOOS2",
+      "Target_Link_ID": "",
+      "Temporal_Mode": "FORWARD",
+      "To_Event_ID": "E1002"
+    },
+    "roles": {
+      "Mirror_Link_ID": [
+        "L/L00004"
+      ],
+      "evidence": [
+        "ref/SLOOS2"
+      ],
+      "root": [
+        "E/E0001"
+      ],
+      "x": [
+        "E/E0001"
+      ],
+      "y": [
+        "E/E1002"
+      ]
+    }
+  },
+  "ref/SLOOS2": {
+    "op": "ref",
+    "p": {
+      "cluster": "ref/SLOOS2",
+      "known": "2026-12-26T23:59:59Z",
+      "label": "Federal Reserve — SLOOS",
+      "origin": "4.4.1",
+      "role": "reference",
+      "rule": "reference/1",
+      "url": "https://www.federalreserve.gov/DataDownload/Choose.aspx?rel=SLOOS"
+    },
+    "raw": {
+      "Source_ID": "SLOOS2",
+      "URL": "https://www.federalreserve.gov/DataDownload/Choose.aspx?rel=SLOOS",
+      "Канал / доступ": "web / XML / FRED",
+      "Организация / вход": "Federal Reserve — SLOOS",
+      "Статус проверки": "Веб-вход проверен 2026-12-10",
+      "Что мониторить": "Доля банков, ужесточающих стандарты; квартальная публикация; не заменять дату события датой опроса"
+    },
+    "roles": {}
+  }
+}

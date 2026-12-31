@@ -1,0 +1,231 @@
+{
+  "E/E6224": {
+    "op": "ref",
+    "p": {
+      "binding": "UNRESOLVED_OR_NON_GEO",
+      "canonical": "E6224",
+      "cluster": "E6224",
+      "definition": "Запас взаимозаменяемых чипов у покупателей",
+      "direction": "HIGH_STATE",
+      "evidence": {
+        "cat/COMP": "https://competition-policy.ec.europa.eu/"
+      },
+      "flags": [
+        "threshold",
+        "window",
+        "unit",
+        "owner"
+      ],
+      "geo_role": "NONE",
+      "groups": [
+        "pair/PG_E6224"
+      ],
+      "has_test": true,
+      "kind": "condition",
+      "known": "2026-12-26T23:59:59Z",
+      "label": "Высокий уровень / превышение порога — Запас взаимозаменяемых чипов у покупателей: Передовые логические чипы",
+      "locations": [],
+      "loss": "",
+      "meaning": {
+        "alternatives": [
+          "Запас взаимозаменяемых чипов у покупателей"
+        ],
+        "convention": "strict threshold is an interpretation",
+        "criterion": "high",
+        "measurement": "Запас взаимозаменяемых чипов у покупателей"
+      },
+      "meaning_origin": "interpretation",
+      "meaning_rule": "state/1",
+      "mechanism": "Потенциально ослабляет канал передачи E0651; проверить знак, взаимодействие и режим, не считать самостоятельным шоком.",
+      "opposite": "",
+      "origin": "4.4.1",
+      "quality": "UNCALIBRATED|THRESHOLD_UNDEFINED|SOURCE_ENDPOINT_UNVERIFIED|ASSET_EXPOSURE_UNVERIFIED|STATE_WINDOW_UNKNOWN|NO_EVENT_RATE",
+      "raw_scope": "Передовые логические чипы",
+      "role": "concept",
+      "rule": "state/1",
+      "scope": "SCOPE:A5BF20766C88C7E4",
+      "status": "HYPOTHESIS_ONLY",
+      "threshold": null,
+      "version": "v0.3",
+      "window": null
+    },
+    "raw": {
+      "Canonical_Event_ID": "E6224",
+      "Direction": "HIGH_STATE",
+      "Empirical_Annual_Rate": "",
+      "Event_ID": "E6224",
+      "Execution_Status": "HYPOTHESIS_ONLY",
+      "Frequency Score": "50.0",
+      "Frequency_Semantics": "STATE_THRESHOLD_PRIOR",
+      "Frequency_Status": "EXPERT_PRIOR",
+      "Graph_Roles": "DAMPENER",
+      "Impact Score": "54.0",
+      "Impact_Status": "EXPERT_PRIOR",
+      "Metric_or_Event": "Запас взаимозаменяемых чипов у покупателей",
+      "Node_Kind": "STATE",
+      "Opposite_ID": "",
+      "Pair_Group_ID": "PG_E6224",
+      "Quality_Flags": "UNCALIBRATED|THRESHOLD_UNDEFINED|SOURCE_ENDPOINT_UNVERIFIED|ASSET_EXPOSURE_UNVERIFIED|STATE_WINDOW_UNKNOWN|NO_EVENT_RATE",
+      "Scenario_ID": "",
+      "Scope_Label_Raw": "Передовые логические чипы",
+      "Source_ID": "COMP",
+      "State_Validity_Window": "",
+      "Threshold_Value": "",
+      "URL источника": "https://competition-policy.ec.europa.eu/",
+      "Активы / экспозиция": "TSMC, foundries",
+      "Версия": "v0.3",
+      "Интервал, дней": "365.0",
+      "Категория": "ТЕХНОЛОГИИ И ПРОМЫШЛЕННОСТЬ",
+      "Механизм / интерпретация": "Потенциально ослабляет канал передачи E0651; проверить знак, взаимодействие и режим, не считать самостоятельным шоком.",
+      "Событие / триггер": "Высокий уровень / превышение порога — Запас взаимозаменяемых чипов у покупателей: Передовые логические чипы"
+    },
+    "roles": {
+      "evidence": [
+        "ref/COMP"
+      ],
+      "quantity.daily_use": [
+        "X/1279f1bccd4bb4b2fa4dbf68"
+      ],
+      "quantity.level": [
+        "X/6a7044914d84c7372dbe208b"
+      ],
+      "scope": [
+        "scope/SCOPE:A5BF20766C88C7E4"
+      ]
+    }
+  },
+  "X/1279f1bccd4bb4b2fa4dbf68": {
+    "op": "template",
+    "p": {
+      "basis": "consumption",
+      "measure": "расход за сутки · запас взаимозаменяемых чипов у покупателей",
+      "owner": "?owner",
+      "rule": "formal/1",
+      "scope": "SCOPE:A5BF20766C88C7E4",
+      "series": "?series",
+      "time": "?time",
+      "unit": "?u/day",
+      "vintage": "v0.3",
+      "window": "day"
+    },
+    "roles": {
+      "definition": [
+        "E/E6224"
+      ]
+    }
+  },
+  "X/6a7044914d84c7372dbe208b": {
+    "op": "template",
+    "p": {
+      "basis": "threshold",
+      "measure": "запас взаимозаменяемых чипов у покупателей",
+      "owner": "?owner",
+      "rule": "formal/1",
+      "scope": "SCOPE:A5BF20766C88C7E4",
+      "series": "?series",
+      "time": "?time",
+      "unit": "?u",
+      "vintage": "v0.3",
+      "window": "?window"
+    },
+    "roles": {
+      "definition": [
+        "E/E6224"
+      ]
+    }
+  },
+  "ref/COMP": {
+    "op": "ref",
+    "p": {
+      "cluster": "ref/COMP",
+      "known": "2026-12-26T23:59:59Z",
+      "label": "European Commission DG Competition",
+      "origin": "4.4.1",
+      "role": "reference",
+      "rule": "reference/1",
+      "url": "https://competition-policy.ec.europa.eu/"
+    },
+    "raw": {
+      "Source_ID": "COMP",
+      "URL": "https://competition-policy.ec.europa.eu/",
+      "Канал / доступ": "web / пресс-релизы",
+      "Организация / вход": "European Commission DG Competition",
+      "Статус проверки": "Справочный вход; API и актуальность маршрута не проверены индивидуально",
+      "Что мониторить": "Решения по конкуренции, для других стран национальные антимонопольные органы"
+    },
+    "roles": {}
+  },
+  "test/E/E6224/days": {
+    "op": "bind",
+    "p": {
+      "in": {
+        "stock": "?u",
+        "use": "?u/day"
+      },
+      "nonnegative": [
+        "stock",
+        "use"
+      ],
+      "origin": "interpretation",
+      "out": {
+        "days": [
+          "coverage",
+          "stock",
+          "use"
+        ]
+      },
+      "parts": {
+        "stock": "level",
+        "use": "daily_use"
+      },
+      "rule": "days/1",
+      "types": {
+        "days": "day"
+      }
+    },
+    "roles": {
+      "stock": [
+        "X/6a7044914d84c7372dbe208b"
+      ],
+      "subject": [
+        "E/E6224"
+      ],
+      "use": [
+        "X/1279f1bccd4bb4b2fa4dbf68"
+      ]
+    }
+  },
+  "test/E/E6224/level": {
+    "op": "bind",
+    "p": {
+      "in": {
+        "level": "?u",
+        "threshold": "?u"
+      },
+      "nonnegative": [],
+      "origin": "interpretation",
+      "out": {
+        "test": [
+          "above",
+          "level",
+          "threshold"
+        ]
+      },
+      "parts": {
+        "level": "level"
+      },
+      "rule": "high/1",
+      "types": {
+        "test": "bool"
+      }
+    },
+    "roles": {
+      "level": [
+        "X/6a7044914d84c7372dbe208b"
+      ],
+      "subject": [
+        "E/E6224"
+      ]
+    }
+  }
+}

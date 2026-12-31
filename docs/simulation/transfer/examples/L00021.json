@@ -1,0 +1,135 @@
+{
+  "L/L00021": {
+    "op": "cause",
+    "p": {
+      "activation": "EVENT_ACTIVATION_UNKNOWN",
+      "cluster": "L00021",
+      "condition": "Чистые покупки активов не стерилизованы",
+      "context": "SAME_ANCHOR_SET",
+      "effect": "+",
+      "evidence": {
+        "cat/FED": "L00021"
+      },
+      "family": "",
+      "flags": [
+        "no_calibration",
+        "no_guard"
+      ],
+      "has_test": false,
+      "hours": [
+        "24.0",
+        "480.0"
+      ],
+      "known": "2026-12-26T23:59:59Z",
+      "lag": [
+        "HOURS_EXACT",
+        "1.0",
+        "20.0",
+        "д"
+      ],
+      "loss": "atomic",
+      "meaning": {
+        "components": [
+          "not",
+          "sterilized"
+        ],
+        "guard_grade": "atomic",
+        "purpose": "possible_consequence",
+        "symmetric": false
+      },
+      "meaning_origin": "interpretation",
+      "meaning_rule": "clauses/1",
+      "orientation": "DIRECTED",
+      "origin": "4.4.1",
+      "pair": "",
+      "policy": "BLOCK_PENDING_TEST",
+      "quality": "UNCALIBRATED|CONDITION_NOT_EXECUTABLE|SOURCE_ENDPOINT_UNVERIFIED",
+      "review": {
+        "Conditional_upstream_Link_ID": "",
+        "Evidence_status": "UNVERIFIED",
+        "Legacy_sign_role": "TARGET_DIRECTION",
+        "Mechanism": "",
+        "Metric_slope_sign_prior": "",
+        "Mirror_Link_ID": "L00023",
+        "Normalization_status": "EVENT_TARGET_DIRECTION",
+        "Rule_ID": "",
+        "Sign_differs_from_legacy": "NO",
+        "Test_status": "NOT_RUN"
+      },
+      "root": "E0011",
+      "route": "REGISTRY_ONLY",
+      "rule": "clauses/1",
+      "sign": "+",
+      "sign_role": "TARGET_DIRECTION",
+      "status": "HYPOTHESIS_ONLY",
+      "subtype": "CAUSAL_V02",
+      "timing": "FORWARD"
+    },
+    "raw": {
+      "Activation_Semantics": "EVENT_ACTIVATION_UNKNOWN",
+      "Baseline_Probability": "",
+      "Calibration_Test": "P(B|A,regime), baseline, lift, эффект метрики",
+      "Condition": "Чистые покупки активов не стерилизованы",
+      "Conditional_Probability": "",
+      "Effect": "+",
+      "Effect_Coefficient": "",
+      "Execution_Status": "HYPOTHESIS_ONLY",
+      "From_Event_ID": "E0011",
+      "Lag_Encoding": "HOURS_EXACT",
+      "Lag_max": "20.0",
+      "Lag_max_hours": "480.0",
+      "Lag_min": "1.0",
+      "Lag_min_hours": "24.0",
+      "Lag_unit": "д",
+      "Link_ID": "L00021",
+      "Metric_Effect_Sign": "+",
+      "Orientation": "DIRECTED",
+      "Quality_Flags": "UNCALIBRATED|CONDITION_NOT_EXECUTABLE|SOURCE_ENDPOINT_UNVERIFIED",
+      "Relation_Class": "CAUSAL_CANDIDATE",
+      "Relation_Type": "CAUSAL_V02",
+      "Root_Event_ID": "E0011",
+      "Source_ID": "FED",
+      "Target_Link_ID": "",
+      "Temporal_Mode": "FORWARD",
+      "To_Event_ID": "E1021"
+    },
+    "roles": {
+      "Mirror_Link_ID": [
+        "L/L00023"
+      ],
+      "evidence": [
+        "ref/FED"
+      ],
+      "root": [
+        "E/E0011"
+      ],
+      "x": [
+        "E/E0011"
+      ],
+      "y": [
+        "E/E1021"
+      ]
+    }
+  },
+  "ref/FED": {
+    "op": "ref",
+    "p": {
+      "cluster": "ref/FED",
+      "known": "2026-12-26T23:59:59Z",
+      "label": "Federal Reserve",
+      "origin": "4.4.1",
+      "role": "reference",
+      "rule": "reference/1",
+      "url": "https://www.federalreserve.gov/"
+    },
+    "raw": {
+      "Source_ID": "FED",
+      "URL": "https://www.federalreserve.gov/",
+      "Канал / доступ": "web / RSS / FRED",
+      "Организация / вход": "Federal Reserve",
+      "Статус проверки": "Справочный вход; API и актуальность маршрута не проверены индивидуально",
+      "Что мониторить": "FOMC, H.4.1, H.8, G.17; SOFR публикует NY Fed"
+    },
+    "roles": {}
+  }
+}

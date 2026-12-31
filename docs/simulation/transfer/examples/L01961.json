@@ -1,0 +1,161 @@
+{
+  "L/L01961": {
+    "op": "cause",
+    "p": {
+      "activation": "EVENT_ACTIVATION_UNKNOWN",
+      "cluster": "L01961",
+      "condition": "Автоматизация замещает одни задачи и создаёт другие",
+      "context": "UNRESOLVED_ENDPOINT",
+      "effect": "±",
+      "evidence": {
+        "cat/STAT2": "L01961"
+      },
+      "family": "",
+      "flags": [
+        "no_calibration",
+        "anchor"
+      ],
+      "has_test": true,
+      "hours": [
+        "",
+        ""
+      ],
+      "known": "2026-12-26T23:59:59Z",
+      "lag": [
+        "CALENDAR_MONTHS",
+        "1.0",
+        "60.0",
+        "мес."
+      ],
+      "loss": "direction",
+      "meaning": {
+        "components": [
+          "and",
+          "displaces_tasks",
+          "creates_tasks"
+        ],
+        "guard_grade": "explicit",
+        "purpose": "possible_consequence",
+        "symmetric": false
+      },
+      "meaning_origin": "interpretation",
+      "meaning_rule": "clauses/1",
+      "orientation": "DIRECTED",
+      "origin": "4.4.1",
+      "pair": "",
+      "policy": "BLOCK_PENDING_TEST",
+      "quality": "UNCALIBRATED|CONDITION_NOT_EXECUTABLE|SOURCE_ENDPOINT_UNVERIFIED|CALENDAR_ANCHOR_REQUIRED|METRIC_SIGN_UNRESOLVED",
+      "review": {
+        "Conditional_upstream_Link_ID": "",
+        "Evidence_status": "UNVERIFIED",
+        "Legacy_sign_role": "CONDITIONAL_TARGET_DIRECTION",
+        "Mechanism": "",
+        "Metric_slope_sign_prior": "",
+        "Mirror_Link_ID": "",
+        "Normalization_status": "CONDITIONAL_TARGET_BLOCKED",
+        "Rule_ID": "",
+        "Sign_differs_from_legacy": "NO",
+        "Test_status": "NOT_RUN"
+      },
+      "root": "E0981",
+      "route": "REGISTRY_ONLY",
+      "rule": "clauses/1",
+      "sign": "±",
+      "sign_role": "CONDITIONAL_TARGET_DIRECTION",
+      "status": "HYPOTHESIS_ONLY",
+      "subtype": "CAUSAL_V02",
+      "timing": "FORWARD"
+    },
+    "raw": {
+      "Activation_Semantics": "EVENT_ACTIVATION_UNKNOWN",
+      "Baseline_Probability": "",
+      "Calibration_Test": "P(B|A,regime), baseline, lift, эффект метрики",
+      "Condition": "Автоматизация замещает одни задачи и создаёт другие",
+      "Conditional_Probability": "",
+      "Effect": "±",
+      "Effect_Coefficient": "",
+      "Execution_Status": "HYPOTHESIS_ONLY",
+      "From_Event_ID": "E0981",
+      "Lag_Encoding": "CALENDAR_MONTHS",
+      "Lag_max": "60.0",
+      "Lag_max_hours": "",
+      "Lag_min": "1.0",
+      "Lag_min_hours": "",
+      "Lag_unit": "мес.",
+      "Link_ID": "L01961",
+      "Metric_Effect_Sign": "±",
+      "Orientation": "DIRECTED",
+      "Quality_Flags": "UNCALIBRATED|CONDITION_NOT_EXECUTABLE|SOURCE_ENDPOINT_UNVERIFIED|CALENDAR_ANCHOR_REQUIRED|METRIC_SIGN_UNRESOLVED",
+      "Relation_Class": "CAUSAL_CANDIDATE",
+      "Relation_Type": "CAUSAL_V02",
+      "Root_Event_ID": "E0981",
+      "Source_ID": "STAT2",
+      "Target_Link_ID": "",
+      "Temporal_Mode": "FORWARD",
+      "To_Event_ID": "E2929"
+    },
+    "roles": {
+      "evidence": [
+        "ref/STAT2"
+      ],
+      "root": [
+        "E/E0981"
+      ],
+      "x": [
+        "E/E0981"
+      ],
+      "y": [
+        "E/E2929"
+      ]
+    }
+  },
+  "ref/STAT2": {
+    "op": "ref",
+    "p": {
+      "cluster": "ref/STAT2",
+      "known": "2026-12-26T23:59:59Z",
+      "label": "Национальное статистическое ведомство / OECD",
+      "origin": "4.4.1",
+      "role": "reference",
+      "rule": "reference/1",
+      "url": "https://data-explorer.oecd.org/"
+    },
+    "raw": {
+      "Source_ID": "STAT2",
+      "URL": "https://data-explorer.oecd.org/",
+      "Канал / доступ": "web / API",
+      "Организация / вход": "Национальное статистическое ведомство / OECD",
+      "Статус проверки": "Справочный вход, точный ряд не проверен",
+      "Что мониторить": "Официальная статистика; OECD агрегирует; оперативный сигнал — первичный релиз страны"
+    },
+    "roles": {}
+  },
+  "test/L/L01961/guard": {
+    "op": "bind",
+    "p": {
+      "in": {
+        "creates_tasks": "bool",
+        "displaces_tasks": "bool"
+      },
+      "nonnegative": [],
+      "origin": "interpretation",
+      "out": {
+        "test": [
+          "and",
+          "displaces_tasks",
+          "creates_tasks"
+        ]
+      },
+      "parts": {},
+      "rule": "clauses/1",
+      "types": {
+        "test": "bool"
+      }
+    },
+    "roles": {
+      "subject": [
+        "L/L01961"
+      ]
+    }
+  }
+}

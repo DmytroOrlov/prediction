@@ -1,0 +1,128 @@
+{
+  "E/E0361": {
+    "op": "ref",
+    "p": {
+      "binding": "CONTEXT_ANCHOR",
+      "canonical": "E0361",
+      "cluster": "E0361",
+      "definition": "Внезапное сокращение доступной мощности",
+      "direction": "UNPARSED",
+      "evidence": {
+        "cat/EIA": "https://www.eia.gov/"
+      },
+      "flags": [
+        "occurrence_test"
+      ],
+      "geo_role": "MENTIONED_GEO",
+      "groups": [
+        "pair/PG_E0361"
+      ],
+      "has_test": false,
+      "kind": "event",
+      "known": "2026-12-26T23:59:59Z",
+      "label": "Внезапное сокращение доступной мощности: Экспорт СПГ США",
+      "locations": [
+        "GEO:ISO:US"
+      ],
+      "loss": "component_criteria",
+      "meaning": {
+        "action": "decrease",
+        "episode": false,
+        "mechanism_mentions": [
+          {
+            "marker": "↑",
+            "term": "Газ в регионе импорта"
+          },
+          {
+            "marker": "↓",
+            "term": "экспортный локальный газ может"
+          }
+        ],
+        "mode": "pattern",
+        "participants": [
+          "?participant"
+        ],
+        "subject": "Внезапное сокращение доступной мощности"
+      },
+      "meaning_origin": "interpretation",
+      "meaning_rule": "participant/2",
+      "mechanism": "Газ в регионе импорта ↑; экспортный локальный газ может ↓ из-за отсутствия спроса",
+      "opposite": "E0362",
+      "origin": "4.4.1",
+      "quality": "UNCALIBRATED|THRESHOLD_UNDEFINED|SOURCE_ENDPOINT_UNVERIFIED|ASSET_EXPOSURE_UNVERIFIED",
+      "raw_scope": "Экспорт СПГ США",
+      "role": "concept",
+      "rule": "participant/2",
+      "scope": "SCOPE:2FA0D5E3B3FCAB05",
+      "status": "HYPOTHESIS_ONLY",
+      "threshold": null,
+      "version": "v0.1",
+      "window": null
+    },
+    "raw": {
+      "Canonical_Event_ID": "E0361",
+      "Direction": "UNPARSED",
+      "Empirical_Annual_Rate": "",
+      "Event_ID": "E0361",
+      "Execution_Status": "HYPOTHESIS_ONLY",
+      "Frequency Score": "50.0",
+      "Frequency_Semantics": "EVENT_INTERVAL_PRIOR",
+      "Frequency_Status": "EXPERT_PRIOR",
+      "Graph_Roles": "ROOT",
+      "Impact Score": "69.0",
+      "Impact_Status": "EXPERT_PRIOR",
+      "Metric_or_Event": "Внезапное сокращение доступной мощности",
+      "Node_Kind": "PRIMARY_EVENT",
+      "Opposite_ID": "E0362",
+      "Pair_Group_ID": "PG_E0361",
+      "Quality_Flags": "UNCALIBRATED|THRESHOLD_UNDEFINED|SOURCE_ENDPOINT_UNVERIFIED|ASSET_EXPOSURE_UNVERIFIED",
+      "Scenario_ID": "",
+      "Scope_Label_Raw": "Экспорт СПГ США",
+      "Source_ID": "EIA",
+      "State_Validity_Window": "",
+      "Threshold_Value": "",
+      "URL источника": "https://www.eia.gov/",
+      "Активы / экспозиция": "JKM, TTF, Henry Hub",
+      "Версия": "v0.1",
+      "Интервал, дней": "365.0",
+      "Категория": "ГАЗ И ЭЛЕКТРОЭНЕРГИЯ",
+      "Механизм / интерпретация": "Газ в регионе импорта ↑; экспортный локальный газ может ↓ из-за отсутствия спроса",
+      "Событие / триггер": "Внезапное сокращение доступной мощности: Экспорт СПГ США"
+    },
+    "roles": {
+      "evidence": [
+        "ref/EIA"
+      ],
+      "opposite": [
+        "E/E0362"
+      ],
+      "place": [
+        "place/GEO:ISO:US"
+      ],
+      "scope": [
+        "scope/SCOPE:2FA0D5E3B3FCAB05"
+      ]
+    }
+  },
+  "ref/EIA": {
+    "op": "ref",
+    "p": {
+      "cluster": "ref/EIA",
+      "known": "2026-12-26T23:59:59Z",
+      "label": "US Energy Information Administration",
+      "origin": "4.4.1",
+      "role": "reference",
+      "rule": "reference/1",
+      "url": "https://www.eia.gov/"
+    },
+    "raw": {
+      "Source_ID": "EIA",
+      "URL": "https://www.eia.gov/",
+      "Канал / доступ": "web / API",
+      "Организация / вход": "US Energy Information Administration",
+      "Статус проверки": "Справочный вход; API и актуальность маршрута не проверены индивидуально",
+      "Что мониторить": "Weekly Petroleum Status, gas storage, добыча, переработка"
+    },
+    "roles": {}
+  }
+}

@@ -1,0 +1,269 @@
+{
+  "E/E4771": {
+    "op": "ref",
+    "p": {
+      "binding": "CONTEXT_ANCHOR",
+      "canonical": "E4771",
+      "cluster": "E4771",
+      "definition": "Длина маршрута перенаправленной партии",
+      "direction": "UP",
+      "evidence": {
+        "cat/SHIP": "https://unctad.org/topic/transport-and-trade-logistics"
+      },
+      "flags": [
+        "threshold",
+        "owner",
+        "unit",
+        "window",
+        "base"
+      ],
+      "geo_role": "MENTIONED_GEO",
+      "groups": [
+        "pair/PG_E4771"
+      ],
+      "has_test": true,
+      "kind": "change",
+      "known": "2026-12-26T23:59:59Z",
+      "label": "Существенный рост — Длина маршрута перенаправленной партии: Экспорт СПГ США",
+      "locations": [
+        "GEO:ISO:US"
+      ],
+      "loss": "",
+      "meaning": {
+        "detection_basis": "?base",
+        "direction": "UP",
+        "measurement": "Длина маршрута перенаправленной партии",
+        "observation_required": true,
+        "phenomenon": "change",
+        "threshold_policy": "unspecified"
+      },
+      "meaning_origin": "interpretation",
+      "meaning_rule": "change/1",
+      "mechanism": "Следствие изменения E1695: Существенный рост — Перенаправление партий СПГ в альтернативные регионы: Экспорт СПГ США; воздействие через Длина маршрута перенаправленной партии; экспозиции ориентировочные, знак цены требует теста.",
+      "opposite": "E4777",
+      "origin": "4.4.1",
+      "quality": "UNCALIBRATED|THRESHOLD_UNDEFINED|SOURCE_ENDPOINT_UNVERIFIED|ASSET_EXPOSURE_UNVERIFIED",
+      "raw_scope": "Экспорт СПГ США",
+      "role": "concept",
+      "rule": "change/1",
+      "scope": "SCOPE:2FA0D5E3B3FCAB05",
+      "status": "HYPOTHESIS_ONLY",
+      "threshold": null,
+      "version": "v0.3",
+      "window": null
+    },
+    "raw": {
+      "Canonical_Event_ID": "E4771",
+      "Direction": "UP",
+      "Empirical_Annual_Rate": "",
+      "Event_ID": "E4771",
+      "Execution_Status": "HYPOTHESIS_ONLY",
+      "Frequency Score": "65.0",
+      "Frequency_Semantics": "EVENT_INTERVAL_PRIOR",
+      "Frequency_Status": "EXPERT_PRIOR",
+      "Graph_Roles": "DOWNSTREAM",
+      "Impact Score": "67.0",
+      "Impact_Status": "EXPERT_PRIOR",
+      "Metric_or_Event": "Длина маршрута перенаправленной партии",
+      "Node_Kind": "METRIC_CHANGE",
+      "Opposite_ID": "E4777",
+      "Pair_Group_ID": "PG_E4771",
+      "Quality_Flags": "UNCALIBRATED|THRESHOLD_UNDEFINED|SOURCE_ENDPOINT_UNVERIFIED|ASSET_EXPOSURE_UNVERIFIED",
+      "Scenario_ID": "",
+      "Scope_Label_Raw": "Экспорт СПГ США",
+      "Source_ID": "SHIP",
+      "State_Validity_Window": "",
+      "Threshold_Value": "",
+      "URL источника": "https://unctad.org/topic/transport-and-trade-logistics",
+      "Активы / экспозиция": "JKM, TTF, Henry Hub",
+      "Версия": "v0.3",
+      "Интервал, дней": "7.0",
+      "Категория": "ГАЗ И ЭЛЕКТРОЭНЕРГИЯ",
+      "Механизм / интерпретация": "Следствие изменения E1695: Существенный рост — Перенаправление партий СПГ в альтернативные регионы: Экспорт СПГ США; воздействие через Длина маршрута перенаправленной партии; экспозиции ориентировочные, знак цены требует теста.",
+      "Событие / триггер": "Существенный рост — Длина маршрута перенаправленной партии: Экспорт СПГ США"
+    },
+    "roles": {
+      "evidence": [
+        "ref/SHIP"
+      ],
+      "opposite": [
+        "E/E4777"
+      ],
+      "place": [
+        "place/GEO:ISO:US"
+      ],
+      "quantity.measure": [
+        "X/08fd662d20055e0f034b6230"
+      ],
+      "scope": [
+        "scope/SCOPE:2FA0D5E3B3FCAB05"
+      ]
+    }
+  },
+  "X/08fd662d20055e0f034b6230": {
+    "op": "template",
+    "p": {
+      "basis": "?base",
+      "measure": "длина маршрута перенаправленной партии",
+      "owner": "?owner",
+      "rule": "formal/1",
+      "scope": "SCOPE:2FA0D5E3B3FCAB05",
+      "series": "?series",
+      "time": "?time",
+      "unit": "?u",
+      "unit_hint": "",
+      "vintage": "v0.3",
+      "window": "?window"
+    },
+    "roles": {
+      "definition": [
+        "E/E4771",
+        "E/E4777"
+      ]
+    }
+  },
+  "ref/SHIP": {
+    "op": "ref",
+    "p": {
+      "cluster": "ref/SHIP",
+      "known": "2026-12-26T23:59:59Z",
+      "label": "UNCTAD / порты / AIS / операторы",
+      "origin": "4.4.1",
+      "role": "reference",
+      "rule": "reference/1",
+      "url": "https://unctad.org/topic/transport-and-trade-logistics"
+    },
+    "raw": {
+      "Source_ID": "SHIP",
+      "URL": "https://unctad.org/topic/transport-and-trade-logistics",
+      "Канал / доступ": "web / коммерческие AIS feeds",
+      "Организация / вход": "UNCTAD / порты / AIS / операторы",
+      "Статус проверки": "Справочный вход; API и актуальность маршрута не проверены индивидуально",
+      "Что мониторить": "Транспортная статистика, ограничения портов, трекинг AIS и брокерские индексы фрахта"
+    },
+    "roles": {}
+  },
+  "test/E/E4771/change": {
+    "op": "bind",
+    "p": {
+      "in": {
+        "base": "?u",
+        "now": "?u",
+        "threshold": "?u"
+      },
+      "nonnegative": [
+        "threshold"
+      ],
+      "origin": "interpretation",
+      "out": {
+        "delta": [
+          "difference",
+          "now",
+          "base"
+        ],
+        "direction": [
+          "positive",
+          [
+            "difference",
+            "now",
+            "base"
+          ]
+        ],
+        "test": [
+          "above",
+          [
+            "difference",
+            "now",
+            "base"
+          ],
+          "threshold"
+        ]
+      },
+      "parts": {
+        "base": "measure",
+        "now": "measure"
+      },
+      "rule": "change/1",
+      "types": {
+        "delta": "?u",
+        "direction": "bool",
+        "test": "bool"
+      }
+    },
+    "roles": {
+      "base": [
+        "X/08fd662d20055e0f034b6230"
+      ],
+      "now": [
+        "X/08fd662d20055e0f034b6230"
+      ],
+      "subject": [
+        "E/E4771"
+      ]
+    }
+  },
+  "test/E/E4771/relative": {
+    "op": "bind",
+    "p": {
+      "in": {
+        "base": "?u",
+        "cutoff_pct": "%",
+        "now": "?u"
+      },
+      "nonnegative": [
+        "cutoff_pct"
+      ],
+      "origin": "interpretation",
+      "out": {
+        "percent_change": [
+          "percent",
+          "now",
+          "base"
+        ],
+        "test": [
+          "and",
+          [
+            "above",
+            [
+              "abs",
+              [
+                "percent",
+                "now",
+                "base"
+              ]
+            ],
+            "cutoff_pct"
+          ],
+          [
+            "positive",
+            [
+              "percent",
+              "now",
+              "base"
+            ]
+          ]
+        ]
+      },
+      "parts": {
+        "base": "measure",
+        "now": "measure"
+      },
+      "rule": "relative/1",
+      "types": {
+        "percent_change": "%",
+        "test": "bool"
+      }
+    },
+    "roles": {
+      "base": [
+        "X/08fd662d20055e0f034b6230"
+      ],
+      "now": [
+        "X/08fd662d20055e0f034b6230"
+      ],
+      "subject": [
+        "E/E4771"
+      ]
+    }
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "E/E15073": {
+    "op": "ref",
+    "p": {
+      "baseline": "Последнее доступное состояние правового акта или подтверждённого эпизода",
+      "binding": "UNRESOLVED_OR_NON_GEO",
+      "canonical": "E15073",
+      "cluster": "E15073",
+      "definition": "Одновременный массовый отказ основного и резервного поставщиков облачного сервиса",
+      "detection": "Подтвердить оба компонента, пересечение периода воздействия и общую экспозицию; не считать независимость доказанной; исключить двойной счёт компонентных событий; направление OCCURRENCE",
+      "direction": "OCCURRENCE",
+      "evidence": {
+        "cat/STATUS": "https://health.aws.amazon.com/health/status"
+      },
+      "family": "F4220167",
+      "flags": [
+        "simultaneous"
+      ],
+      "geo_role": "NONE",
+      "groups": [
+        "scenario/F4220167"
+      ],
+      "has_test": true,
+      "integration": "UNLINKED_REVIEW",
+      "kind": "scenario",
+      "known": "2026-12-26T23:59:59Z",
+      "label": "Одновременный массовый отказ основного и резервного поставщиков облачного сервиса: мультиоблачные платёжные сервисы",
+      "locations": [],
+      "loss": "component_criteria",
+      "meaning": {
+        "action": "interruption",
+        "constituents": [
+          "primary",
+          "backup",
+          "same_service"
+        ],
+        "episode": false,
+        "mode": "scenario",
+        "participants": [
+          "supplier"
+        ],
+        "subject": "Одновременный массовый отказ основного и резервного поставщиков облачного сервиса"
+      },
+      "meaning_origin": "interpretation",
+      "meaning_rule": "joint/1",
+      "mechanism": "снижает эффективность аварийного переключения; условно, при прочих равных; контекст: мультиоблачные платёжные сервисы",
+      "opposite": "",
+      "origin": "4.4.1",
+      "quality": "UNCALIBRATED|SCOPE_UNVERIFIED|SOURCE_SERIES_UNVERIFIED|ASSET_EXPOSURE_UNVERIFIED|UNLINKED_V0422|THRESHOLD_UNCALIBRATED|JOINT_RATE_NOT_ESTIMATED",
+      "raw_scope": "мультиоблачные платёжные сервисы",
+      "role": "concept",
+      "rule": "joint/1",
+      "scope": "SCOPE:9394383BF675CD0D",
+      "status": "HYPOTHESIS_ONLY",
+      "threshold": null,
+      "unit_hint": "подтверждённый эпизод",
+      "version": "v0.4.2.2",
+      "window": null
+    },
+    "raw": {
+      "Canonical_Event_ID": "E15073",
+      "Direction": "OCCURRENCE",
+      "Empirical_Annual_Rate": "",
+      "Event_ID": "E15073",
+      "Execution_Status": "HYPOTHESIS_ONLY",
+      "Frequency Score": "41",
+      "Frequency_Semantics": "EVENT_INTERVAL_PRIOR",
+      "Frequency_Status": "EXPERT_PRIOR",
+      "Graph_Roles": "UNLINKED_V0422",
+      "Impact Score": "91",
+      "Impact_Status": "EXPERT_PRIOR",
+      "Metric_or_Event": "Одновременный массовый отказ основного и резервного поставщиков облачного сервиса",
+      "Node_Kind": "RARE_SCENARIO",
+      "Opposite_ID": "",
+      "Pair_Group_ID": "",
+      "Quality_Flags": "UNCALIBRATED|SCOPE_UNVERIFIED|SOURCE_SERIES_UNVERIFIED|ASSET_EXPOSURE_UNVERIFIED|UNLINKED_V0422|THRESHOLD_UNCALIBRATED|JOINT_RATE_NOT_ESTIMATED",
+      "Scenario_ID": "F4220167",
+      "Scope_Label_Raw": "мультиоблачные платёжные сервисы",
+      "Source_ID": "STATUS",
+      "State_Validity_Window": "",
+      "Threshold_Value": "",
+      "URL источника": "https://health.aws.amazon.com/health/status",
+      "Активы / экспозиция": "технологии, платежи, акции",
+      "Версия": "v0.4.2.2",
+      "Интервал, дней": "3650",
+      "Категория": "СИСТЕМНЫЕ И ЭКСТРЕМАЛЬНЫЕ СОБЫТИЯ",
+      "Механизм / интерпретация": "снижает эффективность аварийного переключения; условно, при прочих равных; контекст: мультиоблачные платёжные сервисы",
+      "Событие / триггер": "Одновременный массовый отказ основного и резервного поставщиков облачного сервиса: мультиоблачные платёжные сервисы"
+    },
+    "roles": {
+      "evidence": [
+        "ref/STATUS"
+      ],
+      "family": [
+        "family/F4220167"
+      ],
+      "scenario": [
+        "family/F4220167"
+      ],
+      "scope": [
+        "scope/SCOPE:9394383BF675CD0D"
+      ]
+    }
+  },
+  "ref/STATUS": {
+    "op": "ref",
+    "p": {
+      "cluster": "ref/STATUS",
+      "known": "2026-12-26T23:59:59Z",
+      "label": "AWS Health Dashboard / операторы",
+      "origin": "4.4.1",
+      "role": "reference",
+      "rule": "reference/1",
+      "url": "https://health.aws.amazon.com/health/status"
+    },
+    "raw": {
+      "Source_ID": "STATUS",
+      "URL": "https://health.aws.amazon.com/health/status",
+      "Канал / доступ": "web / API / RSS где доступно",
+      "Организация / вход": "AWS Health Dashboard / операторы",
+      "Статус проверки": "Справочный вход; API и актуальность маршрута не проверены индивидуально",
+      "Что мониторить": "Статус-страницы конкретного оператора; Azure, Google Cloud, Cloudflare имеют отдельные dashboards"
+    },
+    "roles": {}
+  },
+  "test/E/E15073/joint": {
+    "op": "bind",
+    "p": {
+      "in": {
+        "a_end": "instant",
+        "a_start": "instant",
+        "b_end": "instant",
+        "b_start": "instant",
+        "backup": "bool",
+        "common_exposure": "bool",
+        "distinct": "bool",
+        "primary": "bool",
+        "same_service": "bool"
+      },
+      "nonnegative": [],
+      "origin": "interpretation",
+      "out": {
+        "test": [
+          "and",
+          "primary",
+          "backup",
+          "same_service",
+          "common_exposure",
+          "distinct",
+          [
+            "overlap",
+            "a_start",
+            "a_end",
+            "b_start",
+            "b_end"
+          ]
+        ]
+      },
+      "parts": {},
+      "rule": "joint_failure/1",
+      "types": {
+        "test": "bool"
+      }
+    },
+    "roles": {
+      "subject": [
+        "E/E15073"
+      ]
+    }
+  }
+}

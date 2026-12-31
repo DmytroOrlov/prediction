@@ -1,0 +1,125 @@
+{
+  "E/E0031": {
+    "op": "ref",
+    "p": {
+      "binding": "DIRECT_REFERENCE",
+      "canonical": "E0031",
+      "cluster": "E0031",
+      "definition": "Продажа валютных резервов для поддержки местной валюты",
+      "direction": "UNPARSED",
+      "evidence": {
+        "cat/MOFJP": "https://www.mof.go.jp/english/"
+      },
+      "flags": [
+        "occurrence_test"
+      ],
+      "geo_role": "EXPLICIT_SCOPE",
+      "groups": [
+        "pair/PG_E0031"
+      ],
+      "has_test": false,
+      "kind": "event",
+      "known": "2026-12-26T23:59:59Z",
+      "label": "Продажа валютных резервов для поддержки местной валюты: Япония",
+      "locations": [
+        "GEO:ISO:JP"
+      ],
+      "loss": "component_criteria",
+      "meaning": {
+        "action": "sale",
+        "episode": false,
+        "mechanism_mentions": [
+          {
+            "marker": "↑",
+            "term": "Местная валюта"
+          }
+        ],
+        "mode": "pattern",
+        "participants": [
+          "reserve_holder"
+        ],
+        "purpose_or_scope": "поддержки местной валюты",
+        "subject": "Продажа валютных резервов для поддержки местной валюты"
+      },
+      "meaning_origin": "interpretation",
+      "meaning_rule": "participant/2",
+      "mechanism": "Местная валюта ↑ при доверии к интервенции; спрос на неё растёт",
+      "opposite": "E0032",
+      "origin": "4.4.1",
+      "quality": "UNCALIBRATED|THRESHOLD_UNDEFINED|SOURCE_ENDPOINT_UNVERIFIED|ASSET_EXPOSURE_UNVERIFIED",
+      "raw_scope": "Япония",
+      "role": "concept",
+      "rule": "participant/2",
+      "scope": "SCOPE:04F911E24C4F9CB1",
+      "status": "HYPOTHESIS_ONLY",
+      "threshold": null,
+      "version": "v0.1",
+      "window": null
+    },
+    "raw": {
+      "Canonical_Event_ID": "E0031",
+      "Direction": "UNPARSED",
+      "Empirical_Annual_Rate": "",
+      "Event_ID": "E0031",
+      "Execution_Status": "HYPOTHESIS_ONLY",
+      "Frequency Score": "47.0",
+      "Frequency_Semantics": "EVENT_INTERVAL_PRIOR",
+      "Frequency_Status": "EXPERT_PRIOR",
+      "Graph_Roles": "ROOT",
+      "Impact Score": "67.0",
+      "Impact_Status": "EXPERT_PRIOR",
+      "Metric_or_Event": "Продажа валютных резервов для поддержки местной валюты",
+      "Node_Kind": "PRIMARY_EVENT",
+      "Opposite_ID": "E0032",
+      "Pair_Group_ID": "PG_E0031",
+      "Quality_Flags": "UNCALIBRATED|THRESHOLD_UNDEFINED|SOURCE_ENDPOINT_UNVERIFIED|ASSET_EXPOSURE_UNVERIFIED",
+      "Scenario_ID": "",
+      "Scope_Label_Raw": "Япония",
+      "Source_ID": "MOFJP",
+      "State_Validity_Window": "",
+      "Threshold_Value": "",
+      "URL источника": "https://www.mof.go.jp/english/",
+      "Активы / экспозиция": "JPY",
+      "Версия": "v0.1",
+      "Интервал, дней": "730.0",
+      "Категория": "ДЕНЕЖНАЯ ПОЛИТИКА",
+      "Механизм / интерпретация": "Местная валюта ↑ при доверии к интервенции; спрос на неё растёт",
+      "Событие / триггер": "Продажа валютных резервов для поддержки местной валюты: Япония"
+    },
+    "roles": {
+      "evidence": [
+        "ref/MOFJP"
+      ],
+      "opposite": [
+        "E/E0032"
+      ],
+      "place": [
+        "place/GEO:ISO:JP"
+      ],
+      "scope": [
+        "scope/SCOPE:04F911E24C4F9CB1"
+      ]
+    }
+  },
+  "ref/MOFJP": {
+    "op": "ref",
+    "p": {
+      "cluster": "ref/MOFJP",
+      "known": "2026-12-26T23:59:59Z",
+      "label": "Ministry of Finance Japan",
+      "origin": "4.4.1",
+      "role": "reference",
+      "rule": "reference/1",
+      "url": "https://www.mof.go.jp/english/"
+    },
+    "raw": {
+      "Source_ID": "MOFJP",
+      "URL": "https://www.mof.go.jp/english/",
+      "Канал / доступ": "web / данные",
+      "Организация / вход": "Ministry of Finance Japan",
+      "Статус проверки": "Справочный вход; API и актуальность маршрута не проверены индивидуально",
+      "Что мониторить": "Аукционы JGB, торговля и валютные интервенции"
+    },
+    "roles": {}
+  }
+}

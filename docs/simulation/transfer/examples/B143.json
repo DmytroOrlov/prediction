@@ -1,0 +1,269 @@
+{
+  "B/B143@2026-12-26T11:49:59Z": {
+    "op": "needs",
+    "p": {
+      "check": "Запросить одобрение конкретной партии и остаток квоты каждого сборщика. Сверить запас комплектов и готовые машины на складе дилера до обещанной даты. План остановки не устанавливает задержку заказа.",
+      "cluster": "B143",
+      "evidence": {
+        "doc/PKDEC": "Пункты 1–2 — охват прежних циркуляров и дата отмены. Тот же регулятор, что и PKSEP.",
+        "doc/PKIMC": "Уведомление от 30 августа, абзацы об HS 8703 и остатках — препятствия при оформлении поставок Indus и условные даты остановки.",
+        "doc/PKSEP": "Абзацы 2–3 — обязанность банков до начала операций с CKD и случаи выдачи разрешений.",
+        "doc/PKSUZ": "Director’s Report, Industry Outlook за июль–сентябрь и примечание 30.1 — ограничения на CKD, месячная квота по переводам января–апреля, затронутые материалы компании."
+      },
+      "family": "Валютные операции",
+      "flags": [
+        "no_volume",
+        "check_quantity"
+      ],
+      "has_test": true,
+      "known": "2026-12-26T11:49:59Z",
+      "limit": "По данным Pak Suzuki, месячные квоты зависели от импортных платежей каждого производителя в январе–апреле. В отрасли возник дефицит материалов. Общий порядок допускал разные объёмы. С 2 января 2023 года требование отменено.",
+      "loss": "evidence_limit",
+      "meaning": {
+        "admitted_path": true,
+        "common_input": true,
+        "common_volume_established": false,
+        "evidence_terms": [
+          "rights",
+          "limit"
+        ],
+        "mode": "permission",
+        "numbers": [
+          {
+            "field": "limit",
+            "quote": "2023 года"
+          }
+        ],
+        "purpose": "historical_requirement",
+        "review": [
+          "quantity",
+          "time",
+          "inventory",
+          "identity"
+        ],
+        "stage_evidence": "разрешени",
+        "status": "confirmed"
+      },
+      "meaning_origin": "interpretation",
+      "meaning_rule": "needs/2",
+      "origin": "M1",
+      "product": "Импорт машинокомплектов (CKD) для сборки легковых автомобилей",
+      "rule": "needs/2",
+      "scope": "Пакистан, Indus Motor и Pak Suzuki, сентябрь 2022 года",
+      "sector": "Расчёты и страхование",
+      "since": "2022-09-01",
+      "stage": "Предварительное разрешение на операцию банка",
+      "status": "confirmed",
+      "until": "2022-10-01",
+      "use": "Для начала операции по импорту машинокомплектов банкам требовалось разрешение Госбанка Пакистана (SBP). Indus Motor сообщила о падении запасов из-за задержек и объявила план остановки с 1 по 16 сентября."
+    },
+    "raw": {
+      "check": "Запросить одобрение конкретной партии и остаток квоты каждого сборщика. Сверить запас комплектов и готовые машины на складе дилера до обещанной даты. План остановки не устанавливает задержку заказа.",
+      "consumers": [
+        "PK-IMC",
+        "PK-SUZ"
+      ],
+      "evidence": {
+        "PKDEC": "Пункты 1–2 — охват прежних циркуляров и дата отмены. Тот же регулятор, что и PKSEP.",
+        "PKIMC": "Уведомление от 30 августа, абзацы об HS 8703 и остатках — препятствия при оформлении поставок Indus и условные даты остановки.",
+        "PKSEP": "Абзацы 2–3 — обязанность банков до начала операций с CKD и случаи выдачи разрешений.",
+        "PKSUZ": "Director’s Report, Industry Outlook за июль–сентябрь и примечание 30.1 — ограничения на CKD, месячная квота по переводам января–апреля, затронутые материалы компании."
+      },
+      "family": "Валютные операции",
+      "id": "B143",
+      "limit": "По данным Pak Suzuki, месячные квоты зависели от импортных платежей каждого производителя в январе–апреле. В отрасли возник дефицит материалов. Общий порядок допускал разные объёмы. С 2 января 2023 года требование отменено.",
+      "product": "Импорт машинокомплектов (CKD) для сборки легковых автомобилей",
+      "scope": "Пакистан, Indus Motor и Pak Suzuki, сентябрь 2022 года",
+      "sector": "Расчёты и страхование",
+      "since": "2022-09-01",
+      "source": "PK-SBP",
+      "stage": "Предварительное разрешение на операцию банка",
+      "status": "confirmed",
+      "until": "2022-10-01",
+      "use": "Для начала операции по импорту машинокомплектов банкам требовалось разрешение Госбанка Пакистана (SBP). Indus Motor сообщила о падении запасов из-за задержек и объявила план остановки с 1 по 16 сентября."
+    },
+    "roles": {
+      "evidence": [
+        "doc/PKDEC",
+        "doc/PKIMC",
+        "doc/PKSEP",
+        "doc/PKSUZ"
+      ],
+      "input": [
+        "object/PK-SBP"
+      ],
+      "user": [
+        "object/PK-IMC",
+        "object/PK-SUZ"
+      ]
+    }
+  },
+  "doc/PKDEC": {
+    "op": "ref",
+    "p": {
+      "cluster": "doc/PKDEC",
+      "kind": "primary",
+      "known": "2026-12-26T11:49:59Z",
+      "label": "Циркуляр EPD 20/2022 об отмене предварительного согласования импорта",
+      "origin": "M1",
+      "published": "2022-12-27",
+      "publisher": "State Bank of Pakistan",
+      "role": "document",
+      "rule": "reference/1",
+      "url": "https://www.sbp.org.pk/circulars/epd-circular-letter-no-20-of-2022"
+    },
+    "raw": {
+      "id": "PKDEC",
+      "kind": "primary",
+      "origin": "State Bank of Pakistan",
+      "published": "2022-12-27",
+      "retrieved": "2026-12-26T11:49:59Z",
+      "title": "Циркуляр EPD 20/2022 об отмене предварительного согласования импорта",
+      "url": "https://www.sbp.org.pk/circulars/epd-circular-letter-no-20-of-2022"
+    },
+    "roles": {}
+  },
+  "doc/PKIMC": {
+    "op": "ref",
+    "p": {
+      "cluster": "doc/PKIMC",
+      "kind": "primary",
+      "known": "2026-12-26T11:49:59Z",
+      "label": "Уведомление биржи о нехватке комплектующих и плане остановки Indus Motor",
+      "origin": "M1",
+      "published": "2022-08-30",
+      "publisher": "Indus Motor Company",
+      "role": "document",
+      "rule": "reference/1",
+      "url": "https://dps.psx.com.pk/download/document/191412.pdf"
+    },
+    "raw": {
+      "id": "PKIMC",
+      "kind": "primary",
+      "origin": "Indus Motor Company",
+      "published": "2022-08-30",
+      "retrieved": "2026-12-26T11:49:59Z",
+      "title": "Уведомление биржи о нехватке комплектующих и плане остановки Indus Motor",
+      "url": "https://dps.psx.com.pk/download/document/191412.pdf"
+    },
+    "roles": {}
+  },
+  "doc/PKSEP": {
+    "op": "ref",
+    "p": {
+      "cluster": "doc/PKSEP",
+      "kind": "primary",
+      "known": "2026-12-26T11:49:59Z",
+      "label": "Разъяснение об импорте сырья и предварительном разрешении на операции с машинокомплектами",
+      "origin": "M1",
+      "published": "2022-09-13",
+      "publisher": "State Bank of Pakistan",
+      "role": "document",
+      "rule": "reference/1",
+      "url": "https://www.sbp.org.pk/assets/documents/press-release/Pr2-13-Sep-2022.pdf"
+    },
+    "raw": {
+      "id": "PKSEP",
+      "kind": "primary",
+      "origin": "State Bank of Pakistan",
+      "published": "2022-09-13",
+      "retrieved": "2026-12-26T11:49:59Z",
+      "title": "Разъяснение об импорте сырья и предварительном разрешении на операции с машинокомплектами",
+      "url": "https://www.sbp.org.pk/assets/documents/press-release/Pr2-13-Sep-2022.pdf"
+    },
+    "roles": {}
+  },
+  "doc/PKSUZ": {
+    "op": "ref",
+    "p": {
+      "cluster": "doc/PKSUZ",
+      "kind": "primary",
+      "known": "2026-12-26T11:49:59Z",
+      "label": "Отчёт Pak Suzuki за квартал по сентябрь 2022 года",
+      "origin": "M1",
+      "published": "2022-10",
+      "publisher": "Pak Suzuki Motor Company",
+      "role": "document",
+      "rule": "reference/1",
+      "url": "https://dps.psx.com.pk/download/document/196476.pdf"
+    },
+    "raw": {
+      "id": "PKSUZ",
+      "kind": "primary",
+      "origin": "Pak Suzuki Motor Company",
+      "published": "2022-10",
+      "retrieved": "2026-12-26T11:49:59Z",
+      "title": "Отчёт Pak Suzuki за квартал по сентябрь 2022 года",
+      "url": "https://dps.psx.com.pk/download/document/196476.pdf"
+    },
+    "roles": {}
+  },
+  "map/B/B143@2026-12-26T11:49:59Z/0": {
+    "op": "match",
+    "p": {
+      "executable": false,
+      "limit": "разрешение банка не тождественно конвертации",
+      "origin": "interpretation",
+      "rule": "permission/1",
+      "status": "candidate",
+      "target": "E/E2254",
+      "witness": "импорт машинокомплектов"
+    },
+    "roles": {
+      "case": [
+        "B/B143@2026-12-26T11:49:59Z"
+      ],
+      "concept": [
+        "E/E2254"
+      ]
+    }
+  },
+  "map/B/B143@2026-12-26T11:49:59Z/1": {
+    "op": "match",
+    "p": {
+      "executable": false,
+      "limit": "разрешение банка не тождественно конвертации",
+      "origin": "interpretation",
+      "rule": "permission/1",
+      "status": "candidate",
+      "target": "E/E2256",
+      "witness": "импорт машинокомплектов"
+    },
+    "roles": {
+      "case": [
+        "B/B143@2026-12-26T11:49:59Z"
+      ],
+      "concept": [
+        "E/E2256"
+      ]
+    }
+  },
+  "test/B/B143@2026-12-26T11:49:59Z/permit": {
+    "op": "bind",
+    "p": {
+      "in": {
+        "granted": "bool",
+        "valid_for_request": "bool"
+      },
+      "nonnegative": [],
+      "origin": "interpretation",
+      "out": {
+        "test": [
+          "and",
+          "granted",
+          "valid_for_request"
+        ]
+      },
+      "parts": {},
+      "rule": "permission/1",
+      "types": {
+        "test": "bool"
+      }
+    },
+    "roles": {
+      "subject": [
+        "B/B143@2026-12-26T11:49:59Z"
+      ]
+    }
+  }
+}

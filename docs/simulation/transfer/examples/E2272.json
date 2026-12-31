@@ -1,0 +1,278 @@
+{
+  "E/E2272": {
+    "op": "ref",
+    "p": {
+      "binding": "UNRESOLVED_OR_NON_GEO",
+      "canonical": "E2272",
+      "cluster": "E2270",
+      "definition": "Средний срок исполнения заказов на полупроводники",
+      "direction": "DOWN",
+      "evidence": {
+        "cat/EDGAR2": "https://www.sec.gov/edgar/search/"
+      },
+      "flags": [
+        "threshold",
+        "owner",
+        "unit",
+        "window",
+        "base"
+      ],
+      "geo_role": "NONE",
+      "groups": [
+        "pair/PG_E2270"
+      ],
+      "has_test": true,
+      "kind": "change",
+      "known": "2026-12-26T23:59:59Z",
+      "label": "Существенное снижение — Средний срок исполнения заказов на полупроводники: Передовые логические чипы",
+      "locations": [],
+      "loss": "",
+      "meaning": {
+        "detection_basis": "?base",
+        "direction": "DOWN",
+        "measurement": "Средний срок исполнения заказов на полупроводники",
+        "mechanism_mentions": [
+          {
+            "marker": "↑",
+            "term": "Чипы и акции поставщиков с доступной мощностью"
+          },
+          {
+            "marker": "↓",
+            "term": "OEM"
+          },
+          {
+            "marker": "±",
+            "term": "при асимметрии/"
+          }
+        ],
+        "observation_required": true,
+        "phenomenon": "change",
+        "threshold_policy": "unspecified"
+      },
+      "meaning_origin": "interpretation",
+      "meaning_rule": "change/1",
+      "mechanism": "Чипы и акции поставщиков с доступной мощностью ↑; OEM ↓ Снижение: обратный эффект только для монотонных каналов; при асимметрии/± пересчитать отдельно.",
+      "opposite": "E2270",
+      "origin": "4.4.1",
+      "quality": "UNCALIBRATED|THRESHOLD_UNDEFINED|SOURCE_ENDPOINT_UNVERIFIED|ASSET_EXPOSURE_UNVERIFIED",
+      "raw_scope": "Передовые логические чипы",
+      "role": "concept",
+      "rule": "change/1",
+      "scope": "SCOPE:A5BF20766C88C7E4",
+      "status": "HYPOTHESIS_ONLY",
+      "threshold": null,
+      "version": "v0.2",
+      "window": null
+    },
+    "raw": {
+      "Canonical_Event_ID": "E2272",
+      "Direction": "DOWN",
+      "Empirical_Annual_Rate": "",
+      "Event_ID": "E2272",
+      "Execution_Status": "HYPOTHESIS_ONLY",
+      "Frequency Score": "60.0",
+      "Frequency_Semantics": "EVENT_INTERVAL_PRIOR",
+      "Frequency_Status": "EXPERT_PRIOR",
+      "Graph_Roles": "CAUSAL_TARGET",
+      "Impact Score": "67.0",
+      "Impact_Status": "EXPERT_PRIOR",
+      "Metric_or_Event": "Средний срок исполнения заказов на полупроводники",
+      "Node_Kind": "METRIC_CHANGE",
+      "Opposite_ID": "E2270",
+      "Pair_Group_ID": "PG_E2270",
+      "Quality_Flags": "UNCALIBRATED|THRESHOLD_UNDEFINED|SOURCE_ENDPOINT_UNVERIFIED|ASSET_EXPOSURE_UNVERIFIED",
+      "Scenario_ID": "",
+      "Scope_Label_Raw": "Передовые логические чипы",
+      "Source_ID": "EDGAR2",
+      "State_Validity_Window": "",
+      "Threshold_Value": "",
+      "URL источника": "https://www.sec.gov/edgar/search/",
+      "Активы / экспозиция": "TSMC, foundries",
+      "Версия": "v0.2",
+      "Интервал, дней": "30.0",
+      "Категория": "ТЕХНОЛОГИИ И ПРОМЫШЛЕННОСТЬ",
+      "Механизм / интерпретация": "Чипы и акции поставщиков с доступной мощностью ↑; OEM ↓ Снижение: обратный эффект только для монотонных каналов; при асимметрии/± пересчитать отдельно.",
+      "Событие / триггер": "Существенное снижение — Средний срок исполнения заказов на полупроводники: Передовые логические чипы"
+    },
+    "roles": {
+      "evidence": [
+        "ref/EDGAR2"
+      ],
+      "opposite": [
+        "E/E2270"
+      ],
+      "quantity.measure": [
+        "X/dbfc6db79db0694d24afebf1"
+      ],
+      "scope": [
+        "scope/SCOPE:A5BF20766C88C7E4"
+      ]
+    }
+  },
+  "X/dbfc6db79db0694d24afebf1": {
+    "op": "template",
+    "p": {
+      "basis": "?base",
+      "measure": "средний срок исполнения заказов на полупроводники",
+      "owner": "?owner",
+      "rule": "formal/1",
+      "scope": "SCOPE:A5BF20766C88C7E4",
+      "series": "?series",
+      "time": "?time",
+      "unit": "?u",
+      "unit_hint": "",
+      "vintage": "v0.2",
+      "window": "?window"
+    },
+    "roles": {
+      "definition": [
+        "E/E2270",
+        "E/E2272"
+      ]
+    }
+  },
+  "ref/EDGAR2": {
+    "op": "ref",
+    "p": {
+      "cluster": "ref/EDGAR2",
+      "known": "2026-12-26T23:59:59Z",
+      "label": "SEC EDGAR / IR соответствующего эмитента",
+      "origin": "4.4.1",
+      "role": "reference",
+      "rule": "reference/1",
+      "url": "https://www.sec.gov/edgar/search/"
+    },
+    "raw": {
+      "Source_ID": "EDGAR2",
+      "URL": "https://www.sec.gov/edgar/search/",
+      "Канал / доступ": "web / API / IR",
+      "Организация / вход": "SEC EDGAR / IR соответствующего эмитента",
+      "Статус проверки": "Веб-вход проверен 2026-12-10; метрики и coverage не проверены",
+      "Что мониторить": "10-Q, 10-K, 8-K, 6-K; для других эмитентов — локальный раскрывающий регулятор, IR"
+    },
+    "roles": {}
+  },
+  "test/E/E2272/change": {
+    "op": "bind",
+    "p": {
+      "in": {
+        "base": "?u",
+        "now": "?u",
+        "threshold": "?u"
+      },
+      "nonnegative": [
+        "threshold"
+      ],
+      "origin": "interpretation",
+      "out": {
+        "delta": [
+          "difference",
+          "now",
+          "base"
+        ],
+        "direction": [
+          "positive",
+          [
+            "difference",
+            "base",
+            "now"
+          ]
+        ],
+        "test": [
+          "above",
+          [
+            "difference",
+            "base",
+            "now"
+          ],
+          "threshold"
+        ]
+      },
+      "parts": {
+        "base": "measure",
+        "now": "measure"
+      },
+      "rule": "change/1",
+      "types": {
+        "delta": "?u",
+        "direction": "bool",
+        "test": "bool"
+      }
+    },
+    "roles": {
+      "base": [
+        "X/dbfc6db79db0694d24afebf1"
+      ],
+      "now": [
+        "X/dbfc6db79db0694d24afebf1"
+      ],
+      "subject": [
+        "E/E2272"
+      ]
+    }
+  },
+  "test/E/E2272/relative": {
+    "op": "bind",
+    "p": {
+      "in": {
+        "base": "?u",
+        "cutoff_pct": "%",
+        "now": "?u"
+      },
+      "nonnegative": [
+        "cutoff_pct"
+      ],
+      "origin": "interpretation",
+      "out": {
+        "percent_change": [
+          "percent",
+          "now",
+          "base"
+        ],
+        "test": [
+          "and",
+          [
+            "above",
+            [
+              "abs",
+              [
+                "percent",
+                "now",
+                "base"
+              ]
+            ],
+            "cutoff_pct"
+          ],
+          [
+            "negative",
+            [
+              "percent",
+              "now",
+              "base"
+            ]
+          ]
+        ]
+      },
+      "parts": {
+        "base": "measure",
+        "now": "measure"
+      },
+      "rule": "relative/1",
+      "types": {
+        "percent_change": "%",
+        "test": "bool"
+      }
+    },
+    "roles": {
+      "base": [
+        "X/dbfc6db79db0694d24afebf1"
+      ],
+      "now": [
+        "X/dbfc6db79db0694d24afebf1"
+      ],
+      "subject": [
+        "E/E2272"
+      ]
+    }
+  }
+}

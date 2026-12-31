@@ -1,0 +1,155 @@
+{
+  "E/E0992": {
+    "op": "ref",
+    "p": {
+      "binding": "MISSING_LABEL",
+      "canonical": "E0992",
+      "cluster": "E0992",
+      "definition": "Неожиданно крупная трудовая миграция в принимающую страну",
+      "direction": "UNPARSED",
+      "evidence": {
+        "cat/UNPOP": "https://population.un.org/"
+      },
+      "flags": [
+        "expectations"
+      ],
+      "geo_role": "NONE",
+      "groups": [
+        "pair/PG_E0992",
+        "scenario/E0992"
+      ],
+      "has_test": true,
+      "kind": "scenario",
+      "known": "2026-12-26T23:59:59Z",
+      "label": "Неожиданно крупная трудовая миграция в принимающую страну",
+      "locations": [],
+      "loss": "surprise_definition",
+      "meaning": {
+        "action": "unclassified",
+        "episode": false,
+        "mechanism_mentions": [
+          {
+            "marker": "↑",
+            "term": "housing"
+          },
+          {
+            "marker": "±",
+            "term": "зарплатные издержки и местные акции"
+          }
+        ],
+        "mode": "scenario",
+        "participants": [
+          "?participant"
+        ],
+        "subject": "Неожиданно крупная трудовая миграция в принимающую страну"
+      },
+      "meaning_origin": "interpretation",
+      "meaning_rule": "unexpected/1",
+      "mechanism": "housing ↑; зарплатные издержки и местные акции ±; предложение труда и спрос на жильё меняются",
+      "opposite": "",
+      "origin": "4.4.1",
+      "quality": "UNCALIBRATED|THRESHOLD_UNDEFINED|SOURCE_ENDPOINT_UNVERIFIED|ASSET_EXPOSURE_UNVERIFIED|SCENARIO_SCOPE_REVIEW|NO_UNCONDITIONAL_RATE|SCOPE_NOT_EXPLICIT",
+      "raw_scope": "",
+      "role": "concept",
+      "rule": "unexpected/1",
+      "scope": "SCOPE:E3B0C44298FC1C14",
+      "status": "HYPOTHESIS_ONLY",
+      "threshold": null,
+      "version": "v0.1",
+      "window": null
+    },
+    "raw": {
+      "Canonical_Event_ID": "E0992",
+      "Direction": "UNPARSED",
+      "Empirical_Annual_Rate": "",
+      "Event_ID": "E0992",
+      "Execution_Status": "HYPOTHESIS_ONLY",
+      "Frequency Score": "41.0",
+      "Frequency_Semantics": "RARE_SCENARIO_PRIOR",
+      "Frequency_Status": "EXPERT_PRIOR",
+      "Graph_Roles": "ROOT",
+      "Impact Score": "66.0",
+      "Impact_Status": "EXPERT_PRIOR",
+      "Metric_or_Event": "Неожиданно крупная трудовая миграция в принимающую страну",
+      "Node_Kind": "RARE_SCENARIO",
+      "Opposite_ID": "",
+      "Pair_Group_ID": "PG_E0992",
+      "Quality_Flags": "UNCALIBRATED|THRESHOLD_UNDEFINED|SOURCE_ENDPOINT_UNVERIFIED|ASSET_EXPOSURE_UNVERIFIED|SCENARIO_SCOPE_REVIEW|NO_UNCONDITIONAL_RATE|SCOPE_NOT_EXPLICIT",
+      "Scenario_ID": "E0992",
+      "Scope_Label_Raw": "",
+      "Source_ID": "UNPOP",
+      "State_Validity_Window": "",
+      "Threshold_Value": "",
+      "URL источника": "https://population.un.org/",
+      "Активы / экспозиция": "housing; зарплатные издержки и местные акции",
+      "Версия": "v0.1",
+      "Интервал, дней": "3650.0",
+      "Категория": "СИСТЕМНЫЕ И ЭКСТРЕМАЛЬНЫЕ СОБЫТИЯ",
+      "Механизм / интерпретация": "housing ↑; зарплатные издержки и местные акции ±; предложение труда и спрос на жильё меняются",
+      "Событие / триггер": "Неожиданно крупная трудовая миграция в принимающую страну"
+    },
+    "roles": {
+      "evidence": [
+        "ref/UNPOP"
+      ],
+      "scenario": [
+        "E/E0992"
+      ],
+      "scope": [
+        "scope/SCOPE:E3B0C44298FC1C14"
+      ]
+    }
+  },
+  "ref/UNPOP": {
+    "op": "ref",
+    "p": {
+      "cluster": "ref/UNPOP",
+      "known": "2026-12-26T23:59:59Z",
+      "label": "UN Population Division",
+      "origin": "4.4.1",
+      "role": "reference",
+      "rule": "reference/1",
+      "url": "https://population.un.org/"
+    },
+    "raw": {
+      "Source_ID": "UNPOP",
+      "URL": "https://population.un.org/",
+      "Канал / доступ": "web / файлы",
+      "Организация / вход": "UN Population Division",
+      "Статус проверки": "Справочный вход; API и актуальность маршрута не проверены индивидуально",
+      "Что мониторить": "World Population Prospects и демографические данные; национальные переписи"
+    },
+    "roles": {}
+  },
+  "test/E/E0992/surprise": {
+    "op": "bind",
+    "p": {
+      "in": {
+        "anticipated": "bool",
+        "occurs": "bool"
+      },
+      "nonnegative": [],
+      "origin": "interpretation",
+      "out": {
+        "test": [
+          "and",
+          "occurs",
+          [
+            "not",
+            "anticipated"
+          ]
+        ]
+      },
+      "parts": {},
+      "rule": "unexpected/1",
+      "types": {
+        "test": "bool"
+      }
+    },
+    "roles": {
+      "subject": [
+        "E/E0992"
+      ]
+    }
+  }
+}

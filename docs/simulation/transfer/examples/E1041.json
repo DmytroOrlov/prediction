@@ -1,0 +1,369 @@
+{
+  "E/E1041": {
+    "op": "ref",
+    "p": {
+      "binding": "CONTEXT_ANCHOR",
+      "canonical": "E1041",
+      "cluster": "E1041",
+      "definition": "Forward P/E длиннодюрационных акций",
+      "direction": "DOWN",
+      "evidence": {
+        "cat/MARK2": "https://www.cmegroup.com/market-data.html"
+      },
+      "flags": [
+        "threshold",
+        "owner",
+        "unit",
+        "window",
+        "base",
+        "composite"
+      ],
+      "geo_role": "ACTOR_JURISDICTION",
+      "groups": [
+        "pair/PG_E1041"
+      ],
+      "has_test": true,
+      "kind": "change",
+      "known": "2026-12-26T23:59:59Z",
+      "label": "Существенное снижение — Forward P/E длиннодюрационных акций: ФРС",
+      "locations": [
+        "GEO:ISO:US"
+      ],
+      "loss": "forecast_horizon",
+      "meaning": {
+        "candidate_spans": [
+          "forward p/e длиннодюрационных акций"
+        ],
+        "detection_basis": "?base",
+        "direction": "DOWN",
+        "measurement": "Forward P/E длиннодюрационных акций",
+        "mechanism_mentions": [
+          {
+            "marker": "↑",
+            "term": "Growth-акции"
+          },
+          {
+            "marker": "±",
+            "term": "при асимметрии/"
+          }
+        ],
+        "observation_required": true,
+        "phenomenon": "change",
+        "requires": "EPS horizon and vintage, positive EPS",
+        "threshold_policy": "unspecified"
+      },
+      "meaning_origin": "interpretation",
+      "meaning_rule": "change/1",
+      "mechanism": "Growth-акции ↑ при неизменном EPS; расширение мультипликатора Снижение: обратный эффект только для монотонных каналов; при асимметрии/± пересчитать отдельно.",
+      "opposite": "E1042",
+      "origin": "4.4.1",
+      "quality": "UNCALIBRATED|THRESHOLD_UNDEFINED|SOURCE_ENDPOINT_UNVERIFIED|ASSET_EXPOSURE_UNVERIFIED",
+      "raw_scope": "ФРС",
+      "role": "concept",
+      "rule": "change/1",
+      "scope": "SCOPE:62CCC5776E2E4812",
+      "status": "HYPOTHESIS_ONLY",
+      "threshold": null,
+      "version": "v0.2",
+      "window": null
+    },
+    "raw": {
+      "Canonical_Event_ID": "E1041",
+      "Direction": "DOWN",
+      "Empirical_Annual_Rate": "",
+      "Event_ID": "E1041",
+      "Execution_Status": "HYPOTHESIS_ONLY",
+      "Frequency Score": "65.0",
+      "Frequency_Semantics": "EVENT_INTERVAL_PRIOR",
+      "Frequency_Status": "EXPERT_PRIOR",
+      "Graph_Roles": "CAUSAL_TARGET",
+      "Impact Score": "65.0",
+      "Impact_Status": "EXPERT_PRIOR",
+      "Metric_or_Event": "Forward P/E длиннодюрационных акций",
+      "Node_Kind": "METRIC_CHANGE",
+      "Opposite_ID": "E1042",
+      "Pair_Group_ID": "PG_E1041",
+      "Quality_Flags": "UNCALIBRATED|THRESHOLD_UNDEFINED|SOURCE_ENDPOINT_UNVERIFIED|ASSET_EXPOSURE_UNVERIFIED",
+      "Scenario_ID": "",
+      "Scope_Label_Raw": "ФРС",
+      "Source_ID": "MARK2",
+      "State_Validity_Window": "",
+      "Threshold_Value": "",
+      "URL источника": "https://www.cmegroup.com/market-data.html",
+      "Активы / экспозиция": "USD, Nasdaq",
+      "Версия": "v0.2",
+      "Интервал, дней": "7.0",
+      "Категория": "ДЕНЕЖНАЯ ПОЛИТИКА",
+      "Механизм / интерпретация": "Growth-акции ↑ при неизменном EPS; расширение мультипликатора Снижение: обратный эффект только для монотонных каналов; при асимметрии/± пересчитать отдельно.",
+      "Событие / триггер": "Существенное снижение — Forward P/E длиннодюрационных акций: ФРС"
+    },
+    "roles": {
+      "evidence": [
+        "ref/MARK2"
+      ],
+      "opposite": [
+        "E/E1042"
+      ],
+      "place": [
+        "place/GEO:ISO:US"
+      ],
+      "quantity.eps": [
+        "X/9a4df6765628793dd358b073"
+      ],
+      "quantity.measure": [
+        "X/6a45caa58efe91258e759620"
+      ],
+      "quantity.price": [
+        "X/8e6193794650117305c400da"
+      ],
+      "scope": [
+        "scope/SCOPE:62CCC5776E2E4812"
+      ]
+    }
+  },
+  "X/6a45caa58efe91258e759620": {
+    "op": "template",
+    "p": {
+      "basis": "?base",
+      "measure": "forward p/e длиннодюрационных акций",
+      "owner": "?owner",
+      "rule": "formal/1",
+      "scope": "SCOPE:62CCC5776E2E4812",
+      "series": "?series",
+      "time": "?time",
+      "unit": "?u",
+      "unit_hint": "",
+      "vintage": "v0.2",
+      "window": "?window"
+    },
+    "roles": {
+      "definition": [
+        "E/E1041",
+        "E/E1042"
+      ]
+    }
+  },
+  "X/8e6193794650117305c400da": {
+    "op": "template",
+    "p": {
+      "basis": "?base",
+      "measure": "цена акции",
+      "owner": "?owner",
+      "rule": "formal/1",
+      "scope": "SCOPE:62CCC5776E2E4812",
+      "series": "?series",
+      "time": "?time",
+      "unit": "?u",
+      "vintage": "v0.2",
+      "window": "?window"
+    },
+    "roles": {
+      "definition": [
+        "E/E1041",
+        "E/E1042"
+      ]
+    }
+  },
+  "X/9a4df6765628793dd358b073": {
+    "op": "template",
+    "p": {
+      "basis": "?base",
+      "measure": "прогноз прибыли на акцию",
+      "owner": "?owner",
+      "rule": "formal/1",
+      "scope": "SCOPE:62CCC5776E2E4812",
+      "series": "?series",
+      "time": "?time",
+      "unit": "?u",
+      "vintage": "v0.2",
+      "window": "?window"
+    },
+    "roles": {
+      "definition": [
+        "E/E1041",
+        "E/E1042"
+      ]
+    }
+  },
+  "ref/MARK2": {
+    "op": "ref",
+    "p": {
+      "cluster": "ref/MARK2",
+      "known": "2026-12-26T23:59:59Z",
+      "label": "Биржа, брокер или лицензированный market data",
+      "origin": "4.4.1",
+      "role": "reference",
+      "rule": "reference/1",
+      "url": "https://www.cmegroup.com/market-data.html"
+    },
+    "raw": {
+      "Source_ID": "MARK2",
+      "URL": "https://www.cmegroup.com/market-data.html",
+      "Канал / доступ": "web / платные данные",
+      "Организация / вход": "Биржа, брокер или лицензированный market data",
+      "Статус проверки": "Справочный вход, нужен instrument mapping",
+      "Что мониторить": "Котировки, OIS, фьючерсы, стакан, индексы; CME только пример; OTC, ETF и биржи — отдельный feed"
+    },
+    "roles": {}
+  },
+  "test/E/E1041/change": {
+    "op": "bind",
+    "p": {
+      "in": {
+        "base": "?u",
+        "now": "?u",
+        "threshold": "?u"
+      },
+      "nonnegative": [
+        "threshold"
+      ],
+      "origin": "interpretation",
+      "out": {
+        "delta": [
+          "difference",
+          "now",
+          "base"
+        ],
+        "direction": [
+          "positive",
+          [
+            "difference",
+            "base",
+            "now"
+          ]
+        ],
+        "test": [
+          "above",
+          [
+            "difference",
+            "base",
+            "now"
+          ],
+          "threshold"
+        ]
+      },
+      "parts": {
+        "base": "measure",
+        "now": "measure"
+      },
+      "rule": "change/1",
+      "types": {
+        "delta": "?u",
+        "direction": "bool",
+        "test": "bool"
+      }
+    },
+    "roles": {
+      "base": [
+        "X/6a45caa58efe91258e759620"
+      ],
+      "now": [
+        "X/6a45caa58efe91258e759620"
+      ],
+      "subject": [
+        "E/E1041"
+      ]
+    }
+  },
+  "test/E/E1041/multiple": {
+    "op": "bind",
+    "p": {
+      "in": {
+        "eps": "?amount",
+        "price": "?amount"
+      },
+      "nonnegative": [],
+      "origin": "interpretation",
+      "out": {
+        "multiple": [
+          "ratio",
+          "price",
+          "eps"
+        ]
+      },
+      "parts": {
+        "eps": "eps",
+        "price": "price"
+      },
+      "rule": "multiple/1",
+      "types": {
+        "multiple": "ratio"
+      }
+    },
+    "roles": {
+      "eps": [
+        "X/9a4df6765628793dd358b073"
+      ],
+      "price": [
+        "X/8e6193794650117305c400da"
+      ],
+      "subject": [
+        "E/E1041"
+      ]
+    }
+  },
+  "test/E/E1041/relative": {
+    "op": "bind",
+    "p": {
+      "in": {
+        "base": "?u",
+        "cutoff_pct": "%",
+        "now": "?u"
+      },
+      "nonnegative": [
+        "cutoff_pct"
+      ],
+      "origin": "interpretation",
+      "out": {
+        "percent_change": [
+          "percent",
+          "now",
+          "base"
+        ],
+        "test": [
+          "and",
+          [
+            "above",
+            [
+              "abs",
+              [
+                "percent",
+                "now",
+                "base"
+              ]
+            ],
+            "cutoff_pct"
+          ],
+          [
+            "negative",
+            [
+              "percent",
+              "now",
+              "base"
+            ]
+          ]
+        ]
+      },
+      "parts": {
+        "base": "measure",
+        "now": "measure"
+      },
+      "rule": "relative/1",
+      "types": {
+        "percent_change": "%",
+        "test": "bool"
+      }
+    },
+    "roles": {
+      "base": [
+        "X/6a45caa58efe91258e759620"
+      ],
+      "now": [
+        "X/6a45caa58efe91258e759620"
+      ],
+      "subject": [
+        "E/E1041"
+      ]
+    }
+  }
+}

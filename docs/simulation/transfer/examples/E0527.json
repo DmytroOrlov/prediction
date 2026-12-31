@@ -1,0 +1,278 @@
+{
+  "E/E0527": {
+    "op": "ref",
+    "p": {
+      "binding": "DIRECT_REFERENCE",
+      "canonical": "E0527",
+      "cluster": "E0521",
+      "definition": "Значительная перегрузка/ограничение транзита",
+      "direction": "UNPARSED",
+      "evidence": {
+        "cat/PANAMA": "https://pancanal.com/en/"
+      },
+      "flags": [
+        "threshold"
+      ],
+      "geo_role": "NAMED_SCOPE",
+      "groups": [
+        "pair/PG_E0527"
+      ],
+      "has_test": true,
+      "kind": "event",
+      "known": "2026-12-26T23:59:59Z",
+      "label": "Значительная перегрузка/ограничение транзита: Панамский канал",
+      "locations": [
+        "GEO:AREA:PANAMA"
+      ],
+      "loss": "slash",
+      "meaning": {
+        "action": "restriction",
+        "alternatives": [
+          "congestion",
+          "quota_cut"
+        ],
+        "episode": false,
+        "mechanism_mentions": [
+          {
+            "marker": "↑",
+            "term": "Фрахт"
+          },
+          {
+            "marker": "↓",
+            "term": "маржа импортёров"
+          }
+        ],
+        "mode": "pattern",
+        "participants": [
+          "?participant"
+        ],
+        "subject": "Значительная перегрузка/ограничение транзита"
+      },
+      "meaning_origin": "interpretation",
+      "meaning_rule": "transit/1",
+      "mechanism": "Фрахт ↑, маржа импортёров ↓; сроки поставок растут",
+      "opposite": "E0528",
+      "origin": "4.4.1",
+      "quality": "UNCALIBRATED|THRESHOLD_UNDEFINED|SOURCE_ENDPOINT_UNVERIFIED|ASSET_EXPOSURE_UNVERIFIED",
+      "raw_scope": "Панамский канал",
+      "role": "concept",
+      "rule": "transit/1",
+      "scope": "SCOPE:2CBC7BF160D96088",
+      "status": "HYPOTHESIS_ONLY",
+      "threshold": null,
+      "version": "v0.1",
+      "window": null
+    },
+    "raw": {
+      "Canonical_Event_ID": "E0527",
+      "Direction": "UNPARSED",
+      "Empirical_Annual_Rate": "",
+      "Event_ID": "E0527",
+      "Execution_Status": "HYPOTHESIS_ONLY",
+      "Frequency Score": "53.0",
+      "Frequency_Semantics": "EVENT_INTERVAL_PRIOR",
+      "Frequency_Status": "EXPERT_PRIOR",
+      "Graph_Roles": "ROOT",
+      "Impact Score": "62.0",
+      "Impact_Status": "EXPERT_PRIOR",
+      "Metric_or_Event": "Значительная перегрузка/ограничение транзита",
+      "Node_Kind": "PRIMARY_EVENT",
+      "Opposite_ID": "E0528",
+      "Pair_Group_ID": "PG_E0527",
+      "Quality_Flags": "UNCALIBRATED|THRESHOLD_UNDEFINED|SOURCE_ENDPOINT_UNVERIFIED|ASSET_EXPOSURE_UNVERIFIED",
+      "Scenario_ID": "",
+      "Scope_Label_Raw": "Панамский канал",
+      "Source_ID": "PANAMA",
+      "State_Validity_Window": "",
+      "Threshold_Value": "",
+      "URL источника": "https://pancanal.com/en/",
+      "Активы / экспозиция": "freight, grains",
+      "Версия": "v0.1",
+      "Интервал, дней": "180.0",
+      "Категория": "ТОРГОВЛЯ И ЛОГИСТИКА",
+      "Механизм / интерпретация": "Фрахт ↑, маржа импортёров ↓; сроки поставок растут",
+      "Событие / триггер": "Значительная перегрузка/ограничение транзита: Панамский канал"
+    },
+    "roles": {
+      "evidence": [
+        "ref/PANAMA"
+      ],
+      "opposite": [
+        "E/E0528"
+      ],
+      "place": [
+        "place/GEO:AREA:PANAMA"
+      ],
+      "quantity.quota": [
+        "X/7aa45823fb4999b2dc6fe76c"
+      ],
+      "scope": [
+        "scope/SCOPE:2CBC7BF160D96088"
+      ]
+    }
+  },
+  "X/7aa45823fb4999b2dc6fe76c": {
+    "op": "template",
+    "p": {
+      "basis": "earlier_schedule",
+      "measure": "лимит окон транзита",
+      "owner": "?owner",
+      "rule": "formal/1",
+      "scope": "SCOPE:2CBC7BF160D96088",
+      "series": "?series",
+      "time": "?time",
+      "unit": "slots/day",
+      "vintage": "v0.1",
+      "window": "day"
+    },
+    "roles": {
+      "definition": [
+        "E/E0527"
+      ]
+    }
+  },
+  "map/B/B007@2026-12-26T01:31:54Z/0": {
+    "op": "match",
+    "p": {
+      "executable": false,
+      "limit": "тот же проход, окно не гарантирует рейс",
+      "origin": "interpretation",
+      "rule": "passage/1",
+      "status": "applies",
+      "target": "E/E0527",
+      "witness": "панамский канал рейс vlgc с суг доступ к окну neopanamax"
+    },
+    "roles": {
+      "case": [
+        "B/B007@2026-12-26T01:31:54Z"
+      ],
+      "concept": [
+        "E/E0527"
+      ]
+    }
+  },
+  "map/B/B008@2026-12-26T01:31:54Z/0": {
+    "op": "match",
+    "p": {
+      "executable": false,
+      "limit": "тот же проход, окно не гарантирует рейс",
+      "origin": "interpretation",
+      "rule": "passage/1",
+      "status": "applies",
+      "target": "E/E0527",
+      "witness": "панамский канал транзит neopanamax"
+    },
+    "roles": {
+      "case": [
+        "B/B008@2026-12-26T01:31:54Z"
+      ],
+      "concept": [
+        "E/E0527"
+      ]
+    }
+  },
+  "map/object/NEO/0": {
+    "op": "match",
+    "p": {
+      "executable": false,
+      "limit": "тот же проход, окно не гарантирует рейс",
+      "origin": "interpretation",
+      "rule": "passage/1",
+      "status": "applies",
+      "target": "E/E0527",
+      "witness": "окно для прохода neopanamax"
+    },
+    "roles": {
+      "case": [
+        "object/NEO"
+      ],
+      "concept": [
+        "E/E0527"
+      ]
+    }
+  },
+  "map/object/US-LPG/0": {
+    "op": "match",
+    "p": {
+      "executable": false,
+      "limit": "тот же проход, окно не гарантирует рейс",
+      "origin": "interpretation",
+      "rule": "passage/1",
+      "status": "applies",
+      "target": "E/E0527",
+      "witness": "через панаму"
+    },
+    "roles": {
+      "case": [
+        "object/US-LPG"
+      ],
+      "concept": [
+        "E/E0527"
+      ]
+    }
+  },
+  "ref/PANAMA": {
+    "op": "ref",
+    "p": {
+      "cluster": "ref/PANAMA",
+      "known": "2026-12-26T23:59:59Z",
+      "label": "Panama Canal Authority",
+      "origin": "4.4.1",
+      "role": "reference",
+      "rule": "reference/1",
+      "url": "https://pancanal.com/en/"
+    },
+    "raw": {
+      "Source_ID": "PANAMA",
+      "URL": "https://pancanal.com/en/",
+      "Канал / доступ": "web",
+      "Организация / вход": "Panama Canal Authority",
+      "Статус проверки": "Справочный вход; API и актуальность маршрута не проверены индивидуально",
+      "Что мониторить": "Уведомления о транзите и ограничениях"
+    },
+    "roles": {}
+  },
+  "test/E/E0527/contrast": {
+    "op": "bind",
+    "p": {
+      "in": {
+        "congestion": "bool",
+        "limit": "slots/day",
+        "previous": "slots/day"
+      },
+      "nonnegative": [
+        "previous",
+        "limit"
+      ],
+      "origin": "interpretation",
+      "out": {
+        "congested": "congestion",
+        "quota_cut": [
+          "below",
+          "limit",
+          "previous"
+        ]
+      },
+      "parts": {
+        "limit": "quota",
+        "previous": "quota"
+      },
+      "rule": "transit/1",
+      "types": {
+        "congested": "bool",
+        "quota_cut": "bool"
+      }
+    },
+    "roles": {
+      "limit": [
+        "X/7aa45823fb4999b2dc6fe76c"
+      ],
+      "previous": [
+        "X/7aa45823fb4999b2dc6fe76c"
+      ],
+      "subject": [
+        "E/E0527"
+      ]
+    }
+  }
+}

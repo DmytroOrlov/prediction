@@ -1,0 +1,97 @@
+{
+  "B/N001@2026-12-26T01:40:48Z": {
+    "op": "open",
+    "p": {
+      "check": "Проверять корпус, линию и маршрут партии. Работа WT не замещает изготовление на N3.",
+      "cluster": "B016",
+      "evidence": {
+        "doc/REN3": "Manufacturing and shipment status — отдельное подтверждение работы двух подразделений и прекращения выпуска на N3."
+      },
+      "family": "Ремонт фабрики",
+      "flags": [
+        "no_volume",
+        "check_substitution"
+      ],
+      "has_test": false,
+      "known": "2026-12-26T01:40:48Z",
+      "limit": "Версия о потере всей площадки по одному адресу отвергнута.",
+      "loss": "unconfirmed",
+      "meaning": {
+        "admitted_path": false,
+        "common_input": false,
+        "common_volume_established": false,
+        "evidence_terms": [],
+        "mode": "requirement",
+        "numbers": [],
+        "purpose": "limit_inference",
+        "review": [
+          "substitution"
+        ],
+        "scope_of_doubt": [
+          "universal_loss"
+        ],
+        "stage_evidence": "",
+        "status": "narrowed"
+      },
+      "meaning_origin": "interpretation",
+      "meaning_rule": "open/2",
+      "origin": "M1",
+      "product": "Отгрузки 200-мм N2 и тестирование WT",
+      "rule": "open/2",
+      "scope": "Нака, Япония",
+      "sector": "Чипы",
+      "since": "2021-03-19",
+      "stage": "Граница остановки",
+      "status": "narrowed",
+      "until": "2021-03-22",
+      "use": "После пожара N3 соседние N2 и WT работали, отгрузки продолжались."
+    },
+    "raw": {
+      "check": "Проверять корпус, линию и маршрут партии. Работа WT не замещает изготовление на N3.",
+      "evidence": {
+        "REN3": "Manufacturing and shipment status — отдельное подтверждение работы двух подразделений и прекращения выпуска на N3."
+      },
+      "family": "Ремонт фабрики",
+      "id": "N001",
+      "limit": "Версия о потере всей площадки по одному адресу отвергнута.",
+      "product": "Отгрузки 200-мм N2 и тестирование WT",
+      "scope": "Нака, Япония",
+      "sector": "Чипы",
+      "since": "2021-03-19",
+      "stage": "Граница остановки",
+      "status": "narrowed",
+      "until": "2021-03-22",
+      "use": "После пожара N3 соседние N2 и WT работали, отгрузки продолжались."
+    },
+    "roles": {
+      "evidence": [
+        "doc/REN3"
+      ]
+    }
+  },
+  "doc/REN3": {
+    "op": "ref",
+    "p": {
+      "cluster": "doc/REN3",
+      "kind": "primary",
+      "known": "2026-12-26T01:40:48Z",
+      "label": "Нака, сообщение 3 о пожаре",
+      "origin": "M1",
+      "published": "2021-03-21",
+      "publisher": "Renesas",
+      "role": "document",
+      "rule": "reference/1",
+      "url": "https://www.renesas.com/en/about/newsroom/update-3-notice-regarding-semiconductor-manufacturing-factory-naka-factory-fire"
+    },
+    "raw": {
+      "id": "REN3",
+      "kind": "primary",
+      "origin": "Renesas",
+      "published": "2021-03-21",
+      "retrieved": "2026-12-26T01:40:48Z",
+      "title": "Нака, сообщение 3 о пожаре",
+      "url": "https://www.renesas.com/en/about/newsroom/update-3-notice-regarding-semiconductor-manufacturing-factory-naka-factory-fire"
+    },
+    "roles": {}
+  }
+}

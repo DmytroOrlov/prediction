@@ -1,0 +1,378 @@
+{
+  "E/E2070": {
+    "op": "ref",
+    "p": {
+      "binding": "UNRESOLVED_OR_NON_GEO",
+      "canonical": "E2070",
+      "cluster": "E2070",
+      "definition": "Доля доступных легальных каналов расчётов и страхования",
+      "direction": "DOWN",
+      "evidence": {
+        "cat/OFAC": "https://ofac.treasury.gov/recent-actions"
+      },
+      "flags": [
+        "threshold",
+        "owner",
+        "unit",
+        "window",
+        "base",
+        "composite",
+        "denominator"
+      ],
+      "geo_role": "NONE",
+      "groups": [
+        "pair/PG_E2070"
+      ],
+      "has_test": true,
+      "kind": "change",
+      "known": "2026-12-26T23:59:59Z",
+      "label": "Существенное снижение — Доля доступных легальных каналов расчётов и страхования: Нефтяной экспорт",
+      "locations": [],
+      "loss": "aggregation",
+      "meaning": {
+        "candidate_spans": [
+          "доля доступных легальных каналов расчётов",
+          "страхования"
+        ],
+        "detection_basis": "?base",
+        "direction": "DOWN",
+        "measurement": "Доля доступных легальных каналов расчётов и страхования",
+        "mechanism_mentions": [
+          {
+            "marker": "↓",
+            "term": "Санкционированные активы"
+          },
+          {
+            "marker": "↑",
+            "term": "премия риска"
+          },
+          {
+            "marker": "±",
+            "term": "при асимметрии/"
+          }
+        ],
+        "observation_required": true,
+        "phenomenon": "change",
+        "threshold_policy": "unspecified"
+      },
+      "meaning_origin": "interpretation",
+      "meaning_rule": "change/1",
+      "mechanism": "Санкционированные активы ↓ при сокращении доступности; премия риска ↑ Снижение: обратный эффект только для монотонных каналов; при асимметрии/± пересчитать отдельно.",
+      "opposite": "E2072",
+      "origin": "4.4.1",
+      "quality": "UNCALIBRATED|THRESHOLD_UNDEFINED|SOURCE_ENDPOINT_UNVERIFIED|ASSET_EXPOSURE_UNVERIFIED",
+      "raw_scope": "Нефтяной экспорт",
+      "role": "concept",
+      "rule": "change/1",
+      "scope": "SCOPE:9625B6626AAE64CC",
+      "status": "HYPOTHESIS_ONLY",
+      "threshold": null,
+      "version": "v0.2",
+      "window": null
+    },
+    "raw": {
+      "Canonical_Event_ID": "E2070",
+      "Direction": "DOWN",
+      "Empirical_Annual_Rate": "",
+      "Event_ID": "E2070",
+      "Execution_Status": "HYPOTHESIS_ONLY",
+      "Frequency Score": "55.0",
+      "Frequency_Semantics": "EVENT_INTERVAL_PRIOR",
+      "Frequency_Status": "EXPERT_PRIOR",
+      "Graph_Roles": "CAUSAL_TARGET",
+      "Impact Score": "73.0",
+      "Impact_Status": "EXPERT_PRIOR",
+      "Metric_or_Event": "Доля доступных легальных каналов расчётов и страхования",
+      "Node_Kind": "METRIC_CHANGE",
+      "Opposite_ID": "E2072",
+      "Pair_Group_ID": "PG_E2070",
+      "Quality_Flags": "UNCALIBRATED|THRESHOLD_UNDEFINED|SOURCE_ENDPOINT_UNVERIFIED|ASSET_EXPOSURE_UNVERIFIED",
+      "Scenario_ID": "",
+      "Scope_Label_Raw": "Нефтяной экспорт",
+      "Source_ID": "OFAC",
+      "State_Validity_Window": "",
+      "Threshold_Value": "",
+      "URL источника": "https://ofac.treasury.gov/recent-actions",
+      "Активы / экспозиция": "Brent, танкеры",
+      "Версия": "v0.2",
+      "Интервал, дней": "90.0",
+      "Категория": "ГЕОПОЛИТИКА И ПОЛИТИКА",
+      "Механизм / интерпретация": "Санкционированные активы ↓ при сокращении доступности; премия риска ↑ Снижение: обратный эффект только для монотонных каналов; при асимметрии/± пересчитать отдельно.",
+      "Событие / триггер": "Существенное снижение — Доля доступных легальных каналов расчётов и страхования: Нефтяной экспорт"
+    },
+    "roles": {
+      "evidence": [
+        "ref/OFAC"
+      ],
+      "opposite": [
+        "E/E2072"
+      ],
+      "quantity.measure": [
+        "X/af6310e015bd1110f518b430"
+      ],
+      "quantity.subset": [
+        "X/93f2b9071efecdf5aef9a4a0"
+      ],
+      "quantity.total": [
+        "X/e16fc969fb5a62e85efb524c"
+      ],
+      "scope": [
+        "scope/SCOPE:9625B6626AAE64CC"
+      ]
+    }
+  },
+  "X/93f2b9071efecdf5aef9a4a0": {
+    "op": "template",
+    "p": {
+      "basis": "subset",
+      "measure": "часть · доля доступных легальных каналов расчётов и страхования",
+      "owner": "?owner",
+      "rule": "formal/1",
+      "scope": "SCOPE:9625B6626AAE64CC",
+      "series": "?series",
+      "time": "?time",
+      "unit": "?amount",
+      "vintage": "v0.2",
+      "window": "?window"
+    },
+    "roles": {
+      "definition": [
+        "E/E2070",
+        "E/E2072"
+      ]
+    }
+  },
+  "X/af6310e015bd1110f518b430": {
+    "op": "template",
+    "p": {
+      "basis": "?base",
+      "measure": "доля доступных легальных каналов расчётов и страхования",
+      "owner": "?owner",
+      "rule": "formal/1",
+      "scope": "SCOPE:9625B6626AAE64CC",
+      "series": "?series",
+      "time": "?time",
+      "unit": "?u",
+      "unit_hint": "",
+      "vintage": "v0.2",
+      "window": "?window"
+    },
+    "roles": {
+      "definition": [
+        "E/E2070",
+        "E/E2072"
+      ]
+    }
+  },
+  "X/e16fc969fb5a62e85efb524c": {
+    "op": "template",
+    "p": {
+      "basis": "total",
+      "measure": "совокупность · доля доступных легальных каналов расчётов и страхования",
+      "owner": "?owner",
+      "rule": "formal/1",
+      "scope": "SCOPE:9625B6626AAE64CC",
+      "series": "?series",
+      "time": "?time",
+      "unit": "?amount",
+      "vintage": "v0.2",
+      "window": "?window"
+    },
+    "roles": {
+      "definition": [
+        "E/E2070",
+        "E/E2072"
+      ]
+    }
+  },
+  "ref/OFAC": {
+    "op": "ref",
+    "p": {
+      "cluster": "ref/OFAC",
+      "known": "2026-12-26T23:59:59Z",
+      "label": "US Treasury OFAC",
+      "origin": "4.4.1",
+      "role": "reference",
+      "rule": "reference/1",
+      "url": "https://ofac.treasury.gov/recent-actions"
+    },
+    "raw": {
+      "Source_ID": "OFAC",
+      "URL": "https://ofac.treasury.gov/recent-actions",
+      "Канал / доступ": "web / RSS / файлы",
+      "Организация / вход": "US Treasury OFAC",
+      "Статус проверки": "Проверена веб-страница",
+      "Что мониторить": "Новые санкции, снятия и лицензии; ЕС/другие страны — свои реестры"
+    },
+    "roles": {}
+  },
+  "test/E/E2070/change": {
+    "op": "bind",
+    "p": {
+      "in": {
+        "base": "?u",
+        "now": "?u",
+        "threshold": "?u"
+      },
+      "nonnegative": [
+        "threshold"
+      ],
+      "origin": "interpretation",
+      "out": {
+        "delta": [
+          "difference",
+          "now",
+          "base"
+        ],
+        "direction": [
+          "positive",
+          [
+            "difference",
+            "base",
+            "now"
+          ]
+        ],
+        "test": [
+          "above",
+          [
+            "difference",
+            "base",
+            "now"
+          ],
+          "threshold"
+        ]
+      },
+      "parts": {
+        "base": "measure",
+        "now": "measure"
+      },
+      "rule": "change/1",
+      "types": {
+        "delta": "?u",
+        "direction": "bool",
+        "test": "bool"
+      }
+    },
+    "roles": {
+      "base": [
+        "X/af6310e015bd1110f518b430"
+      ],
+      "now": [
+        "X/af6310e015bd1110f518b430"
+      ],
+      "subject": [
+        "E/E2070"
+      ]
+    }
+  },
+  "test/E/E2070/relative": {
+    "op": "bind",
+    "p": {
+      "in": {
+        "base": "?u",
+        "cutoff_pct": "%",
+        "now": "?u"
+      },
+      "nonnegative": [
+        "cutoff_pct"
+      ],
+      "origin": "interpretation",
+      "out": {
+        "percent_change": [
+          "percent",
+          "now",
+          "base"
+        ],
+        "test": [
+          "and",
+          [
+            "above",
+            [
+              "abs",
+              [
+                "percent",
+                "now",
+                "base"
+              ]
+            ],
+            "cutoff_pct"
+          ],
+          [
+            "negative",
+            [
+              "percent",
+              "now",
+              "base"
+            ]
+          ]
+        ]
+      },
+      "parts": {
+        "base": "measure",
+        "now": "measure"
+      },
+      "rule": "relative/1",
+      "types": {
+        "percent_change": "%",
+        "test": "bool"
+      }
+    },
+    "roles": {
+      "base": [
+        "X/af6310e015bd1110f518b430"
+      ],
+      "now": [
+        "X/af6310e015bd1110f518b430"
+      ],
+      "subject": [
+        "E/E2070"
+      ]
+    }
+  },
+  "test/E/E2070/share": {
+    "op": "bind",
+    "p": {
+      "in": {
+        "part": "?amount",
+        "total": "?amount"
+      },
+      "nonnegative": [
+        "part",
+        "total"
+      ],
+      "origin": "interpretation",
+      "out": {
+        "percentage": [
+          "subset",
+          "part",
+          "total"
+        ],
+        "within": [
+          "at_least",
+          "total",
+          "part"
+        ]
+      },
+      "parts": {
+        "part": "subset",
+        "total": "total"
+      },
+      "rule": "subset_share/1",
+      "types": {
+        "percentage": "%",
+        "within": "bool"
+      }
+    },
+    "roles": {
+      "part": [
+        "X/93f2b9071efecdf5aef9a4a0"
+      ],
+      "subject": [
+        "E/E2070"
+      ],
+      "total": [
+        "X/e16fc969fb5a62e85efb524c"
+      ]
+    }
+  }
+}

@@ -1,0 +1,215 @@
+{
+  "E/E11833": {
+    "op": "ref",
+    "p": {
+      "baseline": "Последнее действующее решение/состояние; подтвердить новую публикацию",
+      "binding": "CONTEXT_ANCHOR",
+      "canonical": "E11833",
+      "cluster": "E11833",
+      "definition": "Введение многоуровневой оплаты банковских резервов",
+      "detection": "официальное решение ЦБ; зарегистрировать первое опубликованное подтверждение и дату вступления в силу отдельно",
+      "direction": "CONDITIONAL",
+      "evidence": {
+        "cat/CB": "https://www.bis.org/central_bank_hub_overview.htm"
+      },
+      "family": "F420183",
+      "flags": [
+        "criterion_review"
+      ],
+      "geo_role": "ACTOR_JURISDICTION",
+      "groups": [
+        "pair/PG_E11833"
+      ],
+      "has_test": true,
+      "integration": "UNLINKED_REVIEW",
+      "kind": "event",
+      "known": "2026-12-26T23:59:59Z",
+      "label": "Введение многоуровневой оплаты банковских резервов: ФРС",
+      "locations": [
+        "GEO:ISO:US"
+      ],
+      "loss": "document",
+      "meaning": {
+        "action": "introduction",
+        "criterion": "официальное решение ЦБ",
+        "episode": false,
+        "evidence_roles": [
+          "official",
+          "central_bank"
+        ],
+        "mode": "pattern",
+        "participants": [
+          "bank"
+        ],
+        "subject": "Введение многоуровневой оплаты банковских резервов"
+      },
+      "meaning_origin": "interpretation",
+      "meaning_rule": "disclosure/1",
+      "mechanism": "меняется предельная доходность хранения резервов и стимул к кредитованию; при прочих равных, с учётом ожиданий рынка и контекста ФРС",
+      "opposite": "",
+      "origin": "4.4.1",
+      "quality": "UNCALIBRATED|SCOPE_UNVERIFIED|SOURCE_SERIES_UNVERIFIED|ASSET_EXPOSURE_UNVERIFIED|UNLINKED_V042|EVENT_DEFINITION_REVIEW",
+      "raw_scope": "ФРС",
+      "role": "concept",
+      "rule": "disclosure/1",
+      "scope": "SCOPE:62CCC5776E2E4812",
+      "status": "HYPOTHESIS_ONLY",
+      "threshold": null,
+      "unit_hint": "официальное решение ЦБ",
+      "version": "v0.4.2",
+      "window": null
+    },
+    "raw": {
+      "Canonical_Event_ID": "E11833",
+      "Direction": "CONDITIONAL",
+      "Empirical_Annual_Rate": "",
+      "Event_ID": "E11833",
+      "Execution_Status": "HYPOTHESIS_ONLY",
+      "Frequency Score": "41",
+      "Frequency_Semantics": "EVENT_INTERVAL_PRIOR",
+      "Frequency_Status": "EXPERT_PRIOR",
+      "Graph_Roles": "UNLINKED_V042",
+      "Impact Score": "75",
+      "Impact_Status": "EXPERT_PRIOR",
+      "Metric_or_Event": "Введение многоуровневой оплаты банковских резервов",
+      "Node_Kind": "PRIMARY_EVENT",
+      "Opposite_ID": "",
+      "Pair_Group_ID": "PG_E11833",
+      "Quality_Flags": "UNCALIBRATED|SCOPE_UNVERIFIED|SOURCE_SERIES_UNVERIFIED|ASSET_EXPOSURE_UNVERIFIED|UNLINKED_V042|EVENT_DEFINITION_REVIEW",
+      "Scenario_ID": "",
+      "Scope_Label_Raw": "ФРС",
+      "Source_ID": "CB",
+      "State_Validity_Window": "",
+      "Threshold_Value": "",
+      "URL источника": "https://www.bis.org/central_bank_hub_overview.htm",
+      "Активы / экспозиция": "банки, FX, денежный рынок",
+      "Версия": "v0.4.2",
+      "Интервал, дней": "3650",
+      "Категория": "ДЕНЕЖНАЯ ПОЛИТИКА",
+      "Механизм / интерпретация": "меняется предельная доходность хранения резервов и стимул к кредитованию; при прочих равных, с учётом ожиданий рынка и контекста ФРС",
+      "Событие / триггер": "Введение многоуровневой оплаты банковских резервов: ФРС"
+    },
+    "roles": {
+      "evidence": [
+        "ref/CB"
+      ],
+      "family": [
+        "family/F420183"
+      ],
+      "place": [
+        "place/GEO:ISO:US"
+      ],
+      "scope": [
+        "scope/SCOPE:62CCC5776E2E4812"
+      ]
+    }
+  },
+  "ref/CB": {
+    "op": "ref",
+    "p": {
+      "cluster": "ref/CB",
+      "known": "2026-12-26T23:59:59Z",
+      "label": "BIS / национальные центральные банки",
+      "origin": "4.4.1",
+      "role": "reference",
+      "rule": "reference/1",
+      "url": "https://www.bis.org/central_bank_hub_overview.htm"
+    },
+    "raw": {
+      "Source_ID": "CB",
+      "URL": "https://www.bis.org/central_bank_hub_overview.htm",
+      "Канал / доступ": "web / RSS где доступно",
+      "Организация / вход": "BIS / национальные центральные банки",
+      "Статус проверки": "Справочный вход; API и актуальность маршрута не проверены индивидуально",
+      "Что мониторить": "Заявления, балансы, решения конкретного ЦБ"
+    },
+    "roles": {}
+  },
+  "test/E/E11833/disclosure": {
+    "op": "bind",
+    "p": {
+      "in": {
+        "confirmed": "bool",
+        "cutoff": "instant",
+        "effective": "instant",
+        "first": "bool",
+        "published": "instant",
+        "scope_matches": "bool"
+      },
+      "nonnegative": [],
+      "origin": "interpretation",
+      "out": {
+        "effective": [
+          "not",
+          [
+            "before",
+            "cutoff",
+            "effective"
+          ]
+        ],
+        "known_publication": [
+          "not",
+          [
+            "before",
+            "cutoff",
+            "published"
+          ]
+        ],
+        "test": [
+          "and",
+          "first",
+          "scope_matches",
+          "confirmed",
+          [
+            "not",
+            [
+              "before",
+              "cutoff",
+              "published"
+            ]
+          ]
+        ]
+      },
+      "parts": {},
+      "rule": "disclosure/1",
+      "types": {
+        "effective": "bool",
+        "known_publication": "bool",
+        "test": "bool"
+      }
+    },
+    "roles": {
+      "subject": [
+        "E/E11833"
+      ]
+    }
+  },
+  "test/E/E11833/document_kind": {
+    "op": "bind",
+    "p": {
+      "in": {
+        "central_bank": "bool",
+        "official": "bool"
+      },
+      "nonnegative": [],
+      "origin": "interpretation",
+      "out": {
+        "test": [
+          "and",
+          "official",
+          "central_bank"
+        ]
+      },
+      "parts": {},
+      "rule": "document_kind/1",
+      "types": {
+        "test": "bool"
+      }
+    },
+    "roles": {
+      "subject": [
+        "E/E11833"
+      ]
+    }
+  }
+}

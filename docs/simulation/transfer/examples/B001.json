@@ -1,0 +1,184 @@
+{
+  "B/B001@2026-12-26T01:31:54Z": {
+    "op": "needs",
+    "p": {
+      "check": "Для срочной покупки проверить готовые партии и закреплённый объём. Известна фабричная компания, адрес фабрики и независимость складов неизвестны.",
+      "cluster": "B001",
+      "evidence": {
+        "doc/AMD23": "Item 1 Server CPUs, Item 1A third-party wafer foundries — Zen 4, 5 нм и все пластины ≤7 нм у TSMC.",
+        "doc/EPYC22": "Таблица 4th Gen EPYC, строка 9654P — 96 ядер и модель в продаже.",
+        "doc/IBM23": "Слайд 16 AMD State of the Art (CPU), 9654P — 12 CCD TSMC 5 нм и один I/O TSMC 6 нм."
+      },
+      "family": "Производство логики",
+      "flags": [
+        "no_volume",
+        "check_independence"
+      ],
+      "has_test": false,
+      "known": "2026-12-26T01:31:54Z",
+      "limit": "В отчётном году AMD получала все пластины CPU и GPU на узлах ≤7 нм от TSMC. Контракт с GlobalFoundries на более крупные узлы не даёт замены.",
+      "loss": "evidence_limit",
+      "meaning": {
+        "admitted_path": true,
+        "common_input": false,
+        "common_volume_established": false,
+        "evidence_terms": [
+          "alternative"
+        ],
+        "mode": "production",
+        "numbers": [],
+        "purpose": "historical_requirement",
+        "review": [
+          "independence",
+          "quantity",
+          "inventory"
+        ],
+        "stage_evidence": "изготовлен",
+        "status": "confirmed"
+      },
+      "meaning_origin": "interpretation",
+      "meaning_rule": "needs/2",
+      "origin": "M1",
+      "product": "AMD EPYC 9654P",
+      "rule": "needs/2",
+      "scope": "Серверные процессоры Genoa, мировой рынок",
+      "sector": "Чипы",
+      "since": "2023-01-01",
+      "stage": "Изготовление 5-нм CCD",
+      "status": "confirmed",
+      "until": "2023-12-31",
+      "use": "В 96-ядерной модели 12 вычислительных кристаллов TSMC 5 нм. Кристалл ввода-вывода имеет другой техпроцесс."
+    },
+    "raw": {
+      "check": "Для срочной покупки проверить готовые партии и закреплённый объём. Известна фабричная компания, адрес фабрики и независимость складов неизвестны.",
+      "consumers": [
+        "EPYC9654P"
+      ],
+      "evidence": {
+        "AMD23": "Item 1 Server CPUs, Item 1A third-party wafer foundries — Zen 4, 5 нм и все пластины ≤7 нм у TSMC.",
+        "EPYC22": "Таблица 4th Gen EPYC, строка 9654P — 96 ядер и модель в продаже.",
+        "IBM23": "Слайд 16 AMD State of the Art (CPU), 9654P — 12 CCD TSMC 5 нм и один I/O TSMC 6 нм."
+      },
+      "family": "Производство логики",
+      "id": "B001",
+      "limit": "В отчётном году AMD получала все пластины CPU и GPU на узлах ≤7 нм от TSMC. Контракт с GlobalFoundries на более крупные узлы не даёт замены.",
+      "product": "AMD EPYC 9654P",
+      "scope": "Серверные процессоры Genoa, мировой рынок",
+      "sector": "Чипы",
+      "since": "2023-01-01",
+      "source": "TSMC5",
+      "stage": "Изготовление 5-нм CCD",
+      "status": "confirmed",
+      "until": "2023-12-31",
+      "use": "В 96-ядерной модели 12 вычислительных кристаллов TSMC 5 нм. Кристалл ввода-вывода имеет другой техпроцесс."
+    },
+    "roles": {
+      "evidence": [
+        "doc/AMD23",
+        "doc/EPYC22",
+        "doc/IBM23"
+      ],
+      "input": [
+        "object/TSMC5"
+      ],
+      "user": [
+        "object/EPYC9654P"
+      ]
+    }
+  },
+  "doc/AMD23": {
+    "op": "ref",
+    "p": {
+      "cluster": "doc/AMD23",
+      "kind": "primary",
+      "known": "2026-12-26T01:31:54Z",
+      "label": "10-K AMD за 2023 год",
+      "origin": "M1",
+      "published": "2024-01-31",
+      "publisher": "AMD",
+      "role": "document",
+      "rule": "reference/1",
+      "url": "https://ir.amd.com/financial-information/sec-filings/content/0000002488-24-000012/amd-20231230.htm"
+    },
+    "raw": {
+      "id": "AMD23",
+      "kind": "primary",
+      "origin": "AMD",
+      "published": "2024-01-31",
+      "retrieved": "2026-12-26T01:31:54Z",
+      "title": "10-K AMD за 2023 год",
+      "url": "https://ir.amd.com/financial-information/sec-filings/content/0000002488-24-000012/amd-20231230.htm"
+    },
+    "roles": {}
+  },
+  "doc/EPYC22": {
+    "op": "ref",
+    "p": {
+      "cluster": "doc/EPYC22",
+      "kind": "primary",
+      "known": "2026-12-26T01:31:54Z",
+      "label": "Линейка EPYC поколения 4",
+      "origin": "M1",
+      "published": "2022-11-10",
+      "publisher": "AMD",
+      "role": "document",
+      "rule": "reference/1",
+      "url": "https://www.amd.com/en/newsroom/press-releases/2022-11-10-offering-unmatched-performance-leadership-energy-.html"
+    },
+    "raw": {
+      "id": "EPYC22",
+      "kind": "primary",
+      "origin": "AMD",
+      "published": "2022-11-10",
+      "retrieved": "2026-12-26T01:31:54Z",
+      "title": "Линейка EPYC поколения 4",
+      "url": "https://www.amd.com/en/newsroom/press-releases/2022-11-10-offering-unmatched-performance-leadership-energy-.html"
+    },
+    "roles": {}
+  },
+  "doc/IBM23": {
+    "op": "ref",
+    "p": {
+      "cluster": "doc/IBM23",
+      "kind": "analysis",
+      "known": "2026-12-26T01:31:54Z",
+      "label": "GI Winter School, Chiplets",
+      "origin": "M1",
+      "published": "2023",
+      "publisher": "IBM",
+      "role": "document",
+      "rule": "reference/1",
+      "url": "https://fg-bs.gi.de/fileadmin/FG/BS/Slides/2023/GI-WS-2023-chiplets-ibm.pdf"
+    },
+    "raw": {
+      "id": "IBM23",
+      "kind": "analysis",
+      "origin": "IBM",
+      "published": "2023",
+      "retrieved": "2026-12-26T01:31:54Z",
+      "title": "GI Winter School, Chiplets",
+      "url": "https://fg-bs.gi.de/fileadmin/FG/BS/Slides/2023/GI-WS-2023-chiplets-ibm.pdf"
+    },
+    "roles": {}
+  },
+  "map/B/B001@2026-12-26T01:31:54Z/0": {
+    "op": "match",
+    "p": {
+      "executable": false,
+      "limit": "фабрика и заказ не идентифицированы",
+      "origin": "interpretation",
+      "rule": "logic/1",
+      "status": "candidate",
+      "target": "E/E0651",
+      "witness": "производство логики"
+    },
+    "roles": {
+      "case": [
+        "B/B001@2026-12-26T01:31:54Z"
+      ],
+      "concept": [
+        "E/E0651"
+      ]
+    }
+  }
+}

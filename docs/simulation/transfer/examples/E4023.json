@@ -1,0 +1,261 @@
+{
+  "E/E4023": {
+    "op": "ref",
+    "p": {
+      "binding": "UNRESOLVED_OR_NON_GEO",
+      "canonical": "E4023",
+      "cluster": "E4023",
+      "definition": "Доля выручки от обновляемых контрактов",
+      "direction": "HIGH_STATE",
+      "evidence": {
+        "cat/EDGAR2": "https://www.sec.gov/edgar/search/"
+      },
+      "flags": [
+        "threshold",
+        "window",
+        "unit",
+        "owner",
+        "denominator"
+      ],
+      "geo_role": "NONE",
+      "groups": [
+        "pair/PG_E4023"
+      ],
+      "has_test": true,
+      "kind": "condition",
+      "known": "2026-12-26T23:59:59Z",
+      "label": "Высокий уровень / превышение порога — Доля выручки от обновляемых контрактов: Облачные сервисы",
+      "locations": [],
+      "loss": "",
+      "meaning": {
+        "alternatives": [
+          "Доля выручки от обновляемых контрактов"
+        ],
+        "convention": "strict threshold is an interpretation",
+        "criterion": "high",
+        "measurement": "Доля выручки от обновляемых контрактов"
+      },
+      "meaning_origin": "interpretation",
+      "meaning_rule": "state/1",
+      "mechanism": "Потенциально усиливает канал передачи E0211; проверить знак, взаимодействие и режим, не считать самостоятельным шоком.",
+      "opposite": "",
+      "origin": "4.4.1",
+      "quality": "UNCALIBRATED|THRESHOLD_UNDEFINED|SOURCE_ENDPOINT_UNVERIFIED|ASSET_EXPOSURE_UNVERIFIED|STATE_WINDOW_UNKNOWN|NO_EVENT_RATE",
+      "raw_scope": "Облачные сервисы",
+      "role": "concept",
+      "rule": "state/1",
+      "scope": "SCOPE:870DA06AC6CA6905",
+      "status": "HYPOTHESIS_ONLY",
+      "threshold": null,
+      "version": "v0.3",
+      "window": null
+    },
+    "raw": {
+      "Canonical_Event_ID": "E4023",
+      "Direction": "HIGH_STATE",
+      "Empirical_Annual_Rate": "",
+      "Event_ID": "E4023",
+      "Execution_Status": "HYPOTHESIS_ONLY",
+      "Frequency Score": "50.0",
+      "Frequency_Semantics": "STATE_THRESHOLD_PRIOR",
+      "Frequency_Status": "EXPERT_PRIOR",
+      "Graph_Roles": "AMPLIFIER",
+      "Impact Score": "47.0",
+      "Impact_Status": "EXPERT_PRIOR",
+      "Metric_or_Event": "Доля выручки от обновляемых контрактов",
+      "Node_Kind": "STATE",
+      "Opposite_ID": "",
+      "Pair_Group_ID": "PG_E4023",
+      "Quality_Flags": "UNCALIBRATED|THRESHOLD_UNDEFINED|SOURCE_ENDPOINT_UNVERIFIED|ASSET_EXPOSURE_UNVERIFIED|STATE_WINDOW_UNKNOWN|NO_EVENT_RATE",
+      "Scenario_ID": "",
+      "Scope_Label_Raw": "Облачные сервисы",
+      "Source_ID": "EDGAR2",
+      "State_Validity_Window": "",
+      "Threshold_Value": "",
+      "URL источника": "https://www.sec.gov/edgar/search/",
+      "Активы / экспозиция": "cloud stocks",
+      "Версия": "v0.3",
+      "Интервал, дней": "365.0",
+      "Категория": "КОРПОРАТИВНЫЕ СОБЫТИЯ",
+      "Механизм / интерпретация": "Потенциально усиливает канал передачи E0211; проверить знак, взаимодействие и режим, не считать самостоятельным шоком.",
+      "Событие / триггер": "Высокий уровень / превышение порога — Доля выручки от обновляемых контрактов: Облачные сервисы"
+    },
+    "roles": {
+      "evidence": [
+        "ref/EDGAR2"
+      ],
+      "quantity.level": [
+        "X/a7636059c9cd40a9e29d685f"
+      ],
+      "quantity.subset": [
+        "X/dd54a59871a570f83982798d"
+      ],
+      "quantity.total": [
+        "X/d70b527c2ab944a1268d13af"
+      ],
+      "scope": [
+        "scope/SCOPE:870DA06AC6CA6905"
+      ]
+    }
+  },
+  "X/a7636059c9cd40a9e29d685f": {
+    "op": "template",
+    "p": {
+      "basis": "threshold",
+      "measure": "доля выручки от обновляемых контрактов",
+      "owner": "?owner",
+      "rule": "formal/1",
+      "scope": "SCOPE:870DA06AC6CA6905",
+      "series": "?series",
+      "time": "?time",
+      "unit": "?u",
+      "vintage": "v0.3",
+      "window": "?window"
+    },
+    "roles": {
+      "definition": [
+        "E/E4023"
+      ]
+    }
+  },
+  "X/d70b527c2ab944a1268d13af": {
+    "op": "template",
+    "p": {
+      "basis": "total",
+      "measure": "совокупность · доля выручки от обновляемых контрактов",
+      "owner": "?owner",
+      "rule": "formal/1",
+      "scope": "SCOPE:870DA06AC6CA6905",
+      "series": "?series",
+      "time": "?time",
+      "unit": "?amount",
+      "vintage": "v0.3",
+      "window": "?window"
+    },
+    "roles": {
+      "definition": [
+        "E/E4023"
+      ]
+    }
+  },
+  "X/dd54a59871a570f83982798d": {
+    "op": "template",
+    "p": {
+      "basis": "subset",
+      "measure": "часть · доля выручки от обновляемых контрактов",
+      "owner": "?owner",
+      "rule": "formal/1",
+      "scope": "SCOPE:870DA06AC6CA6905",
+      "series": "?series",
+      "time": "?time",
+      "unit": "?amount",
+      "vintage": "v0.3",
+      "window": "?window"
+    },
+    "roles": {
+      "definition": [
+        "E/E4023"
+      ]
+    }
+  },
+  "ref/EDGAR2": {
+    "op": "ref",
+    "p": {
+      "cluster": "ref/EDGAR2",
+      "known": "2026-12-26T23:59:59Z",
+      "label": "SEC EDGAR / IR соответствующего эмитента",
+      "origin": "4.4.1",
+      "role": "reference",
+      "rule": "reference/1",
+      "url": "https://www.sec.gov/edgar/search/"
+    },
+    "raw": {
+      "Source_ID": "EDGAR2",
+      "URL": "https://www.sec.gov/edgar/search/",
+      "Канал / доступ": "web / API / IR",
+      "Организация / вход": "SEC EDGAR / IR соответствующего эмитента",
+      "Статус проверки": "Веб-вход проверен 2026-12-10; метрики и coverage не проверены",
+      "Что мониторить": "10-Q, 10-K, 8-K, 6-K; для других эмитентов — локальный раскрывающий регулятор, IR"
+    },
+    "roles": {}
+  },
+  "test/E/E4023/level": {
+    "op": "bind",
+    "p": {
+      "in": {
+        "level": "?u",
+        "threshold": "?u"
+      },
+      "nonnegative": [],
+      "origin": "interpretation",
+      "out": {
+        "test": [
+          "above",
+          "level",
+          "threshold"
+        ]
+      },
+      "parts": {
+        "level": "level"
+      },
+      "rule": "high/1",
+      "types": {
+        "test": "bool"
+      }
+    },
+    "roles": {
+      "level": [
+        "X/a7636059c9cd40a9e29d685f"
+      ],
+      "subject": [
+        "E/E4023"
+      ]
+    }
+  },
+  "test/E/E4023/share": {
+    "op": "bind",
+    "p": {
+      "in": {
+        "part": "?amount",
+        "total": "?amount"
+      },
+      "nonnegative": [
+        "part",
+        "total"
+      ],
+      "origin": "interpretation",
+      "out": {
+        "percentage": [
+          "subset",
+          "part",
+          "total"
+        ],
+        "within": [
+          "at_least",
+          "total",
+          "part"
+        ]
+      },
+      "parts": {
+        "part": "subset",
+        "total": "total"
+      },
+      "rule": "subset_share/1",
+      "types": {
+        "percentage": "%",
+        "within": "bool"
+      }
+    },
+    "roles": {
+      "part": [
+        "X/dd54a59871a570f83982798d"
+      ],
+      "subject": [
+        "E/E4023"
+      ],
+      "total": [
+        "X/d70b527c2ab944a1268d13af"
+      ]
+    }
+  }
+}

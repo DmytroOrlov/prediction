@@ -1,0 +1,404 @@
+{
+  "B/B018@2026-12-26T01:40:48Z": {
+    "op": "open",
+    "p": {
+      "check": "Проверить конкретную рецептуру и выдержанный допуск. Не переносить на все поставки фоторезиста.",
+      "cluster": "B017",
+      "evidence": {
+        "doc/OECD25": "С. 15, Photoresists — роль покрытия при экспонировании.",
+        "doc/SIA24": "Раздел Materials, абзац The trend of co-location — различия по качеству и географии выпуска разных поколений резиста."
+      },
+      "family": "Расходные материалы",
+      "flags": [
+        "no_volume",
+        "check_access"
+      ],
+      "has_test": false,
+      "known": "2026-12-26T01:40:48Z",
+      "limit": "Гипотеза — местный выпуск обычного резиста не закроет потребность передового узла.",
+      "loss": "unconfirmed",
+      "meaning": {
+        "admitted_path": false,
+        "common_input": false,
+        "common_volume_established": false,
+        "evidence_terms": [],
+        "mode": "requirement",
+        "numbers": [],
+        "purpose": "investigate",
+        "review": [
+          "access",
+          "identity"
+        ],
+        "scope_of_doubt": [],
+        "stage_evidence": "",
+        "status": "candidate"
+      },
+      "meaning_origin": "interpretation",
+      "meaning_rule": "open/2",
+      "origin": "M1",
+      "product": "Фоторезист для EUV",
+      "rule": "open/2",
+      "scope": "Замещение импорта у передовых фабрик Восточной Азии",
+      "sector": "Материалы",
+      "since": "2024-05-01",
+      "stage": "Локализация синтеза и контроль качества",
+      "status": "candidate",
+      "until": "2024-06-01",
+      "use": "Отраслевой обзор выделяет трудность воспроизведения высококачественного EUV-резиста вдали от основной базы и риск утечки технологии."
+    },
+    "raw": {
+      "check": "Проверить конкретную рецептуру и выдержанный допуск. Не переносить на все поставки фоторезиста.",
+      "evidence": {
+        "OECD25": "С. 15, Photoresists — роль покрытия при экспонировании.",
+        "SIA24": "Раздел Materials, абзац The trend of co-location — различия по качеству и географии выпуска разных поколений резиста."
+      },
+      "family": "Расходные материалы",
+      "id": "B018",
+      "limit": "Гипотеза — местный выпуск обычного резиста не закроет потребность передового узла.",
+      "product": "Фоторезист для EUV",
+      "scope": "Замещение импорта у передовых фабрик Восточной Азии",
+      "sector": "Материалы",
+      "since": "2024-05-01",
+      "stage": "Локализация синтеза и контроль качества",
+      "status": "candidate",
+      "until": "2024-06-01",
+      "use": "Отраслевой обзор выделяет трудность воспроизведения высококачественного EUV-резиста вдали от основной базы и риск утечки технологии."
+    },
+    "roles": {
+      "evidence": [
+        "doc/OECD25",
+        "doc/SIA24"
+      ]
+    }
+  },
+  "doc/OECD25": {
+    "op": "ref",
+    "p": {
+      "cluster": "doc/OECD25",
+      "kind": "analysis",
+      "known": "2026-12-26T01:31:54Z",
+      "label": "Mapping the semiconductor value chain, №182",
+      "origin": "M1",
+      "published": "2025-06-24",
+      "publisher": "OECD",
+      "role": "document",
+      "rule": "reference/1",
+      "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2025/06/mapping-the-semiconductor-value-chain_5ba52971/4154cdbf-en.pdf"
+    },
+    "raw": {
+      "id": "OECD25",
+      "kind": "analysis",
+      "origin": "OECD",
+      "published": "2025-06-24",
+      "retrieved": "2026-12-26T01:31:54Z",
+      "title": "Mapping the semiconductor value chain, №182",
+      "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2025/06/mapping-the-semiconductor-value-chain_5ba52971/4154cdbf-en.pdf"
+    },
+    "roles": {}
+  },
+  "doc/SIA24": {
+    "op": "ref",
+    "p": {
+      "cluster": "doc/SIA24",
+      "kind": "analysis",
+      "known": "2026-12-26T01:40:48Z",
+      "label": "Emerging Resilience in the Semiconductor Supply Chain",
+      "origin": "M1",
+      "published": "2024-05",
+      "publisher": "SIA-BCG",
+      "role": "document",
+      "rule": "reference/1",
+      "url": "https://www.semiconductors.org/wp-content/uploads/2024/05/Report_Emerging-Resilience-in-the-Semiconductor-Supply-Chain.pdf"
+    },
+    "raw": {
+      "id": "SIA24",
+      "kind": "analysis",
+      "origin": "SIA-BCG",
+      "published": "2024-05",
+      "retrieved": "2026-12-26T01:40:48Z",
+      "title": "Emerging Resilience in the Semiconductor Supply Chain",
+      "url": "https://www.semiconductors.org/wp-content/uploads/2024/05/Report_Emerging-Resilience-in-the-Semiconductor-Supply-Chain.pdf"
+    },
+    "roles": {}
+  },
+  "map/B/B018@2026-12-26T01:40:48Z/0": {
+    "op": "match",
+    "p": {
+      "executable": false,
+      "limit": "страна не идентифицирует установку",
+      "origin": "interpretation",
+      "rule": "concentration/1",
+      "status": "candidate",
+      "target": "E/E11217",
+      "witness": "euv"
+    },
+    "roles": {
+      "case": [
+        "B/B018@2026-12-26T01:40:48Z"
+      ],
+      "concept": [
+        "E/E11217"
+      ]
+    }
+  },
+  "map/B/B018@2026-12-26T01:40:48Z/1": {
+    "op": "match",
+    "p": {
+      "executable": false,
+      "limit": "страна не идентифицирует установку",
+      "origin": "interpretation",
+      "rule": "concentration/1",
+      "status": "candidate",
+      "target": "E/E11218",
+      "witness": "euv"
+    },
+    "roles": {
+      "case": [
+        "B/B018@2026-12-26T01:40:48Z"
+      ],
+      "concept": [
+        "E/E11218"
+      ]
+    }
+  },
+  "map/B/B018@2026-12-26T01:40:48Z/10": {
+    "op": "match",
+    "p": {
+      "executable": false,
+      "limit": "оборудование и мощность фабрики различны",
+      "origin": "interpretation",
+      "rule": "lithography/1",
+      "status": "candidate",
+      "target": "E/E14341",
+      "witness": "euv"
+    },
+    "roles": {
+      "case": [
+        "B/B018@2026-12-26T01:40:48Z"
+      ],
+      "concept": [
+        "E/E14341"
+      ]
+    }
+  },
+  "map/B/B018@2026-12-26T01:40:48Z/11": {
+    "op": "match",
+    "p": {
+      "executable": false,
+      "limit": "оборудование и мощность фабрики различны",
+      "origin": "interpretation",
+      "rule": "lithography/1",
+      "status": "candidate",
+      "target": "E/E14342",
+      "witness": "euv"
+    },
+    "roles": {
+      "case": [
+        "B/B018@2026-12-26T01:40:48Z"
+      ],
+      "concept": [
+        "E/E14342"
+      ]
+    }
+  },
+  "map/B/B018@2026-12-26T01:40:48Z/12": {
+    "op": "match",
+    "p": {
+      "executable": false,
+      "limit": "нет подтверждённой партии",
+      "origin": "interpretation",
+      "rule": "resist/1",
+      "status": "candidate",
+      "target": "E/E14343",
+      "witness": "фоторезист"
+    },
+    "roles": {
+      "case": [
+        "B/B018@2026-12-26T01:40:48Z"
+      ],
+      "concept": [
+        "E/E14343"
+      ]
+    }
+  },
+  "map/B/B018@2026-12-26T01:40:48Z/13": {
+    "op": "match",
+    "p": {
+      "executable": false,
+      "limit": "нет подтверждённой партии",
+      "origin": "interpretation",
+      "rule": "resist/1",
+      "status": "candidate",
+      "target": "E/E14344",
+      "witness": "фоторезист"
+    },
+    "roles": {
+      "case": [
+        "B/B018@2026-12-26T01:40:48Z"
+      ],
+      "concept": [
+        "E/E14344"
+      ]
+    }
+  },
+  "map/B/B018@2026-12-26T01:40:48Z/2": {
+    "op": "match",
+    "p": {
+      "executable": false,
+      "limit": "оборудование и мощность фабрики различны",
+      "origin": "interpretation",
+      "rule": "lithography/1",
+      "status": "candidate",
+      "target": "E/E14333",
+      "witness": "euv"
+    },
+    "roles": {
+      "case": [
+        "B/B018@2026-12-26T01:40:48Z"
+      ],
+      "concept": [
+        "E/E14333"
+      ]
+    }
+  },
+  "map/B/B018@2026-12-26T01:40:48Z/3": {
+    "op": "match",
+    "p": {
+      "executable": false,
+      "limit": "оборудование и мощность фабрики различны",
+      "origin": "interpretation",
+      "rule": "lithography/1",
+      "status": "candidate",
+      "target": "E/E14334",
+      "witness": "euv"
+    },
+    "roles": {
+      "case": [
+        "B/B018@2026-12-26T01:40:48Z"
+      ],
+      "concept": [
+        "E/E14334"
+      ]
+    }
+  },
+  "map/B/B018@2026-12-26T01:40:48Z/4": {
+    "op": "match",
+    "p": {
+      "executable": false,
+      "limit": "оборудование и мощность фабрики различны",
+      "origin": "interpretation",
+      "rule": "lithography/1",
+      "status": "candidate",
+      "target": "E/E14335",
+      "witness": "euv"
+    },
+    "roles": {
+      "case": [
+        "B/B018@2026-12-26T01:40:48Z"
+      ],
+      "concept": [
+        "E/E14335"
+      ]
+    }
+  },
+  "map/B/B018@2026-12-26T01:40:48Z/5": {
+    "op": "match",
+    "p": {
+      "executable": false,
+      "limit": "оборудование и мощность фабрики различны",
+      "origin": "interpretation",
+      "rule": "lithography/1",
+      "status": "candidate",
+      "target": "E/E14336",
+      "witness": "euv"
+    },
+    "roles": {
+      "case": [
+        "B/B018@2026-12-26T01:40:48Z"
+      ],
+      "concept": [
+        "E/E14336"
+      ]
+    }
+  },
+  "map/B/B018@2026-12-26T01:40:48Z/6": {
+    "op": "match",
+    "p": {
+      "executable": false,
+      "limit": "оборудование и мощность фабрики различны",
+      "origin": "interpretation",
+      "rule": "lithography/1",
+      "status": "candidate",
+      "target": "E/E14337",
+      "witness": "euv"
+    },
+    "roles": {
+      "case": [
+        "B/B018@2026-12-26T01:40:48Z"
+      ],
+      "concept": [
+        "E/E14337"
+      ]
+    }
+  },
+  "map/B/B018@2026-12-26T01:40:48Z/7": {
+    "op": "match",
+    "p": {
+      "executable": false,
+      "limit": "оборудование и мощность фабрики различны",
+      "origin": "interpretation",
+      "rule": "lithography/1",
+      "status": "candidate",
+      "target": "E/E14338",
+      "witness": "euv"
+    },
+    "roles": {
+      "case": [
+        "B/B018@2026-12-26T01:40:48Z"
+      ],
+      "concept": [
+        "E/E14338"
+      ]
+    }
+  },
+  "map/B/B018@2026-12-26T01:40:48Z/8": {
+    "op": "match",
+    "p": {
+      "executable": false,
+      "limit": "оборудование и мощность фабрики различны",
+      "origin": "interpretation",
+      "rule": "lithography/1",
+      "status": "candidate",
+      "target": "E/E14339",
+      "witness": "euv"
+    },
+    "roles": {
+      "case": [
+        "B/B018@2026-12-26T01:40:48Z"
+      ],
+      "concept": [
+        "E/E14339"
+      ]
+    }
+  },
+  "map/B/B018@2026-12-26T01:40:48Z/9": {
+    "op": "match",
+    "p": {
+      "executable": false,
+      "limit": "оборудование и мощность фабрики различны",
+      "origin": "interpretation",
+      "rule": "lithography/1",
+      "status": "candidate",
+      "target": "E/E14340",
+      "witness": "euv"
+    },
+    "roles": {
+      "case": [
+        "B/B018@2026-12-26T01:40:48Z"
+      ],
+      "concept": [
+        "E/E14340"
+      ]
+    }
+  }
+}

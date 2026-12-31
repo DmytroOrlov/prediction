@@ -1,0 +1,172 @@
+{
+  "E/E0011": {
+    "op": "ref",
+    "p": {
+      "binding": "CONTEXT_ANCHOR",
+      "canonical": "E0011",
+      "cluster": "E0011",
+      "definition": "Ускорение расширения баланса/ликвидности",
+      "direction": "UNPARSED",
+      "evidence": {
+        "cat/FED": "https://www.federalreserve.gov/"
+      },
+      "flags": [
+        "ambiguous_components"
+      ],
+      "geo_role": "ACTOR_JURISDICTION",
+      "groups": [
+        "pair/PG_E0011"
+      ],
+      "has_test": true,
+      "kind": "event",
+      "known": "2026-12-26T23:59:59Z",
+      "label": "Ускорение расширения баланса/ликвидности: ФРС",
+      "locations": [
+        "GEO:ISO:US"
+      ],
+      "loss": "slash",
+      "meaning": {
+        "action": "acceleration",
+        "choice": "unresolved",
+        "constituents": [
+          "ускорение расширения баланса",
+          "ликвидности"
+        ],
+        "episode": false,
+        "mechanism_mentions": [
+          {
+            "marker": "↑",
+            "term": "Цена облигаций"
+          },
+          {
+            "marker": "↑",
+            "term": "акции"
+          },
+          {
+            "marker": "↓",
+            "term": "валюта обычно"
+          }
+        ],
+        "mode": "pattern",
+        "participants": [
+          "?participant"
+        ],
+        "subject": "Ускорение расширения баланса/ликвидности",
+        "underlying_process": "расширения баланса/ликвидности"
+      },
+      "meaning_origin": "interpretation",
+      "meaning_rule": "unresolved/1",
+      "mechanism": "Цена облигаций ↑, акции ↑, валюта обычно ↓; снижается премия за ликвидность",
+      "opposite": "E0012",
+      "origin": "4.4.1",
+      "quality": "UNCALIBRATED|THRESHOLD_UNDEFINED|SOURCE_ENDPOINT_UNVERIFIED|ASSET_EXPOSURE_UNVERIFIED",
+      "raw_scope": "ФРС",
+      "role": "concept",
+      "rule": "unresolved/1",
+      "scope": "SCOPE:62CCC5776E2E4812",
+      "status": "HYPOTHESIS_ONLY",
+      "threshold": null,
+      "version": "v0.1",
+      "window": null
+    },
+    "raw": {
+      "Canonical_Event_ID": "E0011",
+      "Direction": "UNPARSED",
+      "Empirical_Annual_Rate": "",
+      "Event_ID": "E0011",
+      "Execution_Status": "HYPOTHESIS_ONLY",
+      "Frequency Score": "53.0",
+      "Frequency_Semantics": "EVENT_INTERVAL_PRIOR",
+      "Frequency_Status": "EXPERT_PRIOR",
+      "Graph_Roles": "ROOT",
+      "Impact Score": "69.0",
+      "Impact_Status": "EXPERT_PRIOR",
+      "Metric_or_Event": "Ускорение расширения баланса/ликвидности",
+      "Node_Kind": "PRIMARY_EVENT",
+      "Opposite_ID": "E0012",
+      "Pair_Group_ID": "PG_E0011",
+      "Quality_Flags": "UNCALIBRATED|THRESHOLD_UNDEFINED|SOURCE_ENDPOINT_UNVERIFIED|ASSET_EXPOSURE_UNVERIFIED",
+      "Scenario_ID": "",
+      "Scope_Label_Raw": "ФРС",
+      "Source_ID": "FED",
+      "State_Validity_Window": "",
+      "Threshold_Value": "",
+      "URL источника": "https://www.federalreserve.gov/",
+      "Активы / экспозиция": "USD, UST",
+      "Версия": "v0.1",
+      "Интервал, дней": "180.0",
+      "Категория": "ДЕНЕЖНАЯ ПОЛИТИКА",
+      "Механизм / интерпретация": "Цена облигаций ↑, акции ↑, валюта обычно ↓; снижается премия за ликвидность",
+      "Событие / триггер": "Ускорение расширения баланса/ликвидности: ФРС"
+    },
+    "roles": {
+      "evidence": [
+        "ref/FED"
+      ],
+      "opposite": [
+        "E/E0012"
+      ],
+      "place": [
+        "place/GEO:ISO:US"
+      ],
+      "scope": [
+        "scope/SCOPE:62CCC5776E2E4812"
+      ]
+    }
+  },
+  "ref/FED": {
+    "op": "ref",
+    "p": {
+      "cluster": "ref/FED",
+      "known": "2026-12-26T23:59:59Z",
+      "label": "Federal Reserve",
+      "origin": "4.4.1",
+      "role": "reference",
+      "rule": "reference/1",
+      "url": "https://www.federalreserve.gov/"
+    },
+    "raw": {
+      "Source_ID": "FED",
+      "URL": "https://www.federalreserve.gov/",
+      "Канал / доступ": "web / RSS / FRED",
+      "Организация / вход": "Federal Reserve",
+      "Статус проверки": "Справочный вход; API и актуальность маршрута не проверены индивидуально",
+      "Что мониторить": "FOMC, H.4.1, H.8, G.17; SOFR публикует NY Fed"
+    },
+    "roles": {}
+  },
+  "test/E/E0011/readings": {
+    "op": "bind",
+    "p": {
+      "in": {
+        "left": "bool",
+        "right": "bool"
+      },
+      "nonnegative": [],
+      "origin": "interpretation",
+      "out": {
+        "both": [
+          "and",
+          "left",
+          "right"
+        ],
+        "either": [
+          "or",
+          "left",
+          "right"
+        ]
+      },
+      "parts": {},
+      "rule": "readings/1",
+      "types": {
+        "both": "bool",
+        "either": "bool"
+      }
+    },
+    "roles": {
+      "subject": [
+        "E/E0011"
+      ]
+    }
+  }
+}

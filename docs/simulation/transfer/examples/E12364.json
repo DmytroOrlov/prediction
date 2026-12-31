@@ -1,0 +1,311 @@
+{
+  "E/E12364": {
+    "op": "ref",
+    "p": {
+      "baseline": "Первый и следующий доступный винтаж для одного периода; не использовать финальный ряд задним числом",
+      "binding": "DIRECT_REFERENCE",
+      "canonical": "E12364",
+      "cluster": "E12364",
+      "definition": "Пересмотр квартального роста реального ВВП",
+      "detection": "Сравнить значения одного периода по двум винтажам; отклонение в нужном направлении выше калибруемого порога; направление UP",
+      "direction": "UP",
+      "evidence": {
+        "cat/ALFRED": "https://alfred.stlouisfed.org/"
+      },
+      "family": "F4220015",
+      "flags": [
+        "threshold",
+        "owner",
+        "window"
+      ],
+      "geo_role": "EXPLICIT_SCOPE",
+      "groups": [
+        "pair/PG_E12364"
+      ],
+      "has_test": true,
+      "integration": "CONNECTED_TO_LEGACY",
+      "kind": "change",
+      "known": "2026-12-26T23:59:59Z",
+      "label": "Аномальный рост — Пересмотр квартального роста реального ВВП: США",
+      "locations": [
+        "GEO:ISO:US"
+      ],
+      "loss": "",
+      "meaning": {
+        "calibrated": false,
+        "convention": "first and next vintage, strict cutoff",
+        "detection_basis": "same_period_vintages",
+        "direction": "UP",
+        "historical_direction": "UP",
+        "measurement": "Пересмотр квартального роста реального ВВП",
+        "observation_required": true,
+        "phenomenon": "deviation",
+        "threshold_policy": "PERCENTILE_CANDIDATE_NOT_CALIBRATED"
+      },
+      "meaning_origin": "interpretation",
+      "meaning_rule": "anomaly/3",
+      "mechanism": "переоценивает устойчивость предыдущего роста вверх; условно, при прочих равных; контекст: США",
+      "opposite": "E12365",
+      "origin": "4.4.1",
+      "quality": "UNCALIBRATED|SCOPE_UNVERIFIED|SOURCE_SERIES_UNVERIFIED|ASSET_EXPOSURE_UNVERIFIED|UNLINKED_V0422|THRESHOLD_UNCALIBRATED",
+      "raw_scope": "США",
+      "role": "concept",
+      "rule": "anomaly/3",
+      "scope": "SCOPE:FF70C1501AF7D008",
+      "status": "HYPOTHESIS_ONLY",
+      "threshold": null,
+      "unit_hint": "п.п. между винтажами",
+      "version": "v0.4.2.2",
+      "window": null
+    },
+    "raw": {
+      "Canonical_Event_ID": "E12364",
+      "Direction": "UP",
+      "Empirical_Annual_Rate": "",
+      "Event_ID": "E12364",
+      "Execution_Status": "HYPOTHESIS_ONLY",
+      "Frequency Score": "55",
+      "Frequency_Semantics": "EVENT_INTERVAL_PRIOR",
+      "Frequency_Status": "EXPERT_PRIOR",
+      "Graph_Roles": "UNLINKED_V0422",
+      "Impact Score": "66",
+      "Impact_Status": "EXPERT_PRIOR",
+      "Metric_or_Event": "Пересмотр квартального роста реального ВВП",
+      "Node_Kind": "METRIC_CHANGE",
+      "Opposite_ID": "E12365",
+      "Pair_Group_ID": "PG_E12364",
+      "Quality_Flags": "UNCALIBRATED|SCOPE_UNVERIFIED|SOURCE_SERIES_UNVERIFIED|ASSET_EXPOSURE_UNVERIFIED|UNLINKED_V0422|THRESHOLD_UNCALIBRATED",
+      "Scenario_ID": "",
+      "Scope_Label_Raw": "США",
+      "Source_ID": "ALFRED",
+      "State_Validity_Window": "",
+      "Threshold_Value": "",
+      "URL источника": "https://alfred.stlouisfed.org/",
+      "Активы / экспозиция": "UST, USD, акции",
+      "Версия": "v0.4.2.2",
+      "Интервал, дней": "90",
+      "Категория": "МАКРОЭКОНОМИКА И ЦЕНЫ",
+      "Механизм / интерпретация": "переоценивает устойчивость предыдущего роста вверх; условно, при прочих равных; контекст: США",
+      "Событие / триггер": "Аномальный рост — Пересмотр квартального роста реального ВВП: США"
+    },
+    "roles": {
+      "evidence": [
+        "ref/ALFRED"
+      ],
+      "family": [
+        "family/F4220015"
+      ],
+      "opposite": [
+        "E/E12365"
+      ],
+      "place": [
+        "place/GEO:ISO:US"
+      ],
+      "quantity.measure": [
+        "X/c45d3be1f272d082dd218496"
+      ],
+      "scope": [
+        "scope/SCOPE:FF70C1501AF7D008"
+      ]
+    }
+  },
+  "X/c45d3be1f272d082dd218496": {
+    "op": "template",
+    "p": {
+      "basis": "same_period_vintages",
+      "measure": "пересмотр квартального роста реального ввп",
+      "owner": "?owner",
+      "rule": "formal/1",
+      "scope": "SCOPE:FF70C1501AF7D008",
+      "series": "?series",
+      "time": "?time",
+      "unit": "pp",
+      "unit_hint": "п.п. между винтажами",
+      "vintage": "v0.4.2.2",
+      "window": "?window"
+    },
+    "roles": {
+      "definition": [
+        "E/E12364",
+        "E/E12365"
+      ]
+    }
+  },
+  "ref/ALFRED": {
+    "op": "ref",
+    "p": {
+      "cluster": "ref/ALFRED",
+      "known": "2026-12-26T23:59:59Z",
+      "label": "ALFRED",
+      "origin": "4.4.1",
+      "role": "reference",
+      "rule": "reference/1",
+      "url": "https://alfred.stlouisfed.org/"
+    },
+    "raw": {
+      "Source_ID": "ALFRED",
+      "URL": "https://alfred.stlouisfed.org/",
+      "Канал / доступ": "web / FRED API",
+      "Организация / вход": "ALFRED",
+      "Статус проверки": "Справочный вход; API не проверен",
+      "Что мониторить": "Архив винтажей макрорядов США; дата доступности и пересмотры"
+    },
+    "roles": {}
+  },
+  "test/E/E12364/anomaly": {
+    "op": "bind",
+    "p": {
+      "in": {
+        "base": "pp",
+        "baseline_known": "instant",
+        "correct_vintages": "bool",
+        "now": "pp",
+        "period": "key",
+        "previous_period": "key",
+        "release": "instant",
+        "threshold": "pp"
+      },
+      "nonnegative": [
+        "threshold"
+      ],
+      "origin": "interpretation_of_draft",
+      "out": {
+        "above_threshold": [
+          "above",
+          [
+            "difference",
+            "now",
+            "base"
+          ],
+          "threshold"
+        ],
+        "candidate": [
+          "and",
+          [
+            "and",
+            [
+              "before",
+              "baseline_known",
+              "release"
+            ],
+            [
+              "same",
+              "period",
+              "previous_period"
+            ],
+            "correct_vintages"
+          ],
+          [
+            "above",
+            [
+              "difference",
+              "now",
+              "base"
+            ],
+            "threshold"
+          ]
+        ],
+        "eligible_base": [
+          "and",
+          [
+            "before",
+            "baseline_known",
+            "release"
+          ],
+          [
+            "same",
+            "period",
+            "previous_period"
+          ],
+          "correct_vintages"
+        ],
+        "signed_magnitude": [
+          "difference",
+          "now",
+          "base"
+        ]
+      },
+      "parts": {
+        "base": "measure",
+        "now": "measure"
+      },
+      "rule": "vintage_deviation/1",
+      "types": {
+        "above_threshold": "bool",
+        "candidate": "bool",
+        "eligible_base": "bool",
+        "signed_magnitude": "pp"
+      }
+    },
+    "roles": {
+      "base": [
+        "X/c45d3be1f272d082dd218496"
+      ],
+      "now": [
+        "X/c45d3be1f272d082dd218496"
+      ],
+      "subject": [
+        "E/E12364"
+      ]
+    }
+  },
+  "test/E/E12364/change": {
+    "op": "bind",
+    "p": {
+      "in": {
+        "base": "pp",
+        "now": "pp",
+        "threshold": "pp"
+      },
+      "nonnegative": [
+        "threshold"
+      ],
+      "origin": "interpretation",
+      "out": {
+        "delta": [
+          "difference",
+          "now",
+          "base"
+        ],
+        "direction": [
+          "positive",
+          [
+            "difference",
+            "now",
+            "base"
+          ]
+        ],
+        "test": [
+          "above",
+          [
+            "difference",
+            "now",
+            "base"
+          ],
+          "threshold"
+        ]
+      },
+      "parts": {
+        "base": "measure",
+        "now": "measure"
+      },
+      "rule": "deviation/1",
+      "types": {
+        "delta": "pp",
+        "direction": "bool",
+        "test": "bool"
+      }
+    },
+    "roles": {
+      "base": [
+        "X/c45d3be1f272d082dd218496"
+      ],
+      "now": [
+        "X/c45d3be1f272d082dd218496"
+      ],
+      "subject": [
+        "E/E12364"
+      ]
+    }
+  }
+}

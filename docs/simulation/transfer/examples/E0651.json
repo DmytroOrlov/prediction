@@ -1,0 +1,355 @@
+{
+  "E/E0651": {
+    "op": "ref",
+    "p": {
+      "binding": "UNRESOLVED_OR_NON_GEO",
+      "canonical": "E0651",
+      "cluster": "E0651",
+      "definition": "Существенный дефицит/сокращение доступной мощности",
+      "direction": "UNPARSED",
+      "evidence": {
+        "cat/SEC": "https://www.sec.gov/search-filings/edgar-application-programming-interfaces"
+      },
+      "flags": [
+        "threshold"
+      ],
+      "geo_role": "NONE",
+      "groups": [
+        "pair/PG_E0651"
+      ],
+      "has_test": true,
+      "kind": "event",
+      "known": "2026-12-26T23:59:59Z",
+      "label": "Существенный дефицит/сокращение доступной мощности: Передовые логические чипы",
+      "locations": [],
+      "loss": "slash",
+      "meaning": {
+        "action": "decrease",
+        "alternatives": [
+          "shortage",
+          "cut"
+        ],
+        "episode": false,
+        "mechanism_mentions": [
+          {
+            "marker": "↑",
+            "term": "Цены чипов"
+          },
+          {
+            "marker": "↓",
+            "term": "потребители"
+          }
+        ],
+        "mode": "pattern",
+        "participants": [
+          "?participant"
+        ],
+        "requires": "same horizon and delivered units, ambiguity remains",
+        "subject": "Существенный дефицит/сокращение доступной мощности"
+      },
+      "meaning_origin": "interpretation",
+      "meaning_rule": "alternatives/1",
+      "mechanism": "Цены чипов ↑, потребители ↓; ограниченные поставки сдерживают выпуск",
+      "opposite": "E0652",
+      "origin": "4.4.1",
+      "quality": "UNCALIBRATED|THRESHOLD_UNDEFINED|SOURCE_ENDPOINT_UNVERIFIED|ASSET_EXPOSURE_UNVERIFIED",
+      "raw_scope": "Передовые логические чипы",
+      "role": "concept",
+      "rule": "alternatives/1",
+      "scope": "SCOPE:A5BF20766C88C7E4",
+      "status": "HYPOTHESIS_ONLY",
+      "threshold": null,
+      "version": "v0.1",
+      "window": null
+    },
+    "raw": {
+      "Canonical_Event_ID": "E0651",
+      "Direction": "UNPARSED",
+      "Empirical_Annual_Rate": "",
+      "Event_ID": "E0651",
+      "Execution_Status": "HYPOTHESIS_ONLY",
+      "Frequency Score": "50.0",
+      "Frequency_Semantics": "EVENT_INTERVAL_PRIOR",
+      "Frequency_Status": "EXPERT_PRIOR",
+      "Graph_Roles": "ROOT",
+      "Impact Score": "68.0",
+      "Impact_Status": "EXPERT_PRIOR",
+      "Metric_or_Event": "Существенный дефицит/сокращение доступной мощности",
+      "Node_Kind": "PRIMARY_EVENT",
+      "Opposite_ID": "E0652",
+      "Pair_Group_ID": "PG_E0651",
+      "Quality_Flags": "UNCALIBRATED|THRESHOLD_UNDEFINED|SOURCE_ENDPOINT_UNVERIFIED|ASSET_EXPOSURE_UNVERIFIED",
+      "Scenario_ID": "",
+      "Scope_Label_Raw": "Передовые логические чипы",
+      "Source_ID": "SEC",
+      "State_Validity_Window": "",
+      "Threshold_Value": "",
+      "URL источника": "https://www.sec.gov/search-filings/edgar-application-programming-interfaces",
+      "Активы / экспозиция": "TSMC, foundries",
+      "Версия": "v0.1",
+      "Интервал, дней": "365.0",
+      "Категория": "ТЕХНОЛОГИИ И ПРОМЫШЛЕННОСТЬ",
+      "Механизм / интерпретация": "Цены чипов ↑, потребители ↓; ограниченные поставки сдерживают выпуск",
+      "Событие / триггер": "Существенный дефицит/сокращение доступной мощности: Передовые логические чипы"
+    },
+    "roles": {
+      "evidence": [
+        "ref/SEC"
+      ],
+      "opposite": [
+        "E/E0652"
+      ],
+      "quantity.capacity": [
+        "X/5b0ec93e05815ee6842b977a"
+      ],
+      "quantity.demand": [
+        "X/bcb7c5ded57a583233cf1bae"
+      ],
+      "quantity.supply": [
+        "X/b81f74e78748f61df047faca"
+      ],
+      "scope": [
+        "scope/SCOPE:A5BF20766C88C7E4"
+      ]
+    }
+  },
+  "X/5b0ec93e05815ee6842b977a": {
+    "op": "template",
+    "p": {
+      "basis": "?base",
+      "measure": "доступная мощность",
+      "owner": "?owner",
+      "rule": "formal/1",
+      "scope": "SCOPE:A5BF20766C88C7E4",
+      "series": "?series",
+      "time": "?time",
+      "unit": "?u",
+      "vintage": "v0.1",
+      "window": "?window"
+    },
+    "roles": {
+      "definition": [
+        "E/E0651"
+      ]
+    }
+  },
+  "X/b81f74e78748f61df047faca": {
+    "op": "template",
+    "p": {
+      "basis": "?base",
+      "measure": "доступное предложение",
+      "owner": "?owner",
+      "rule": "formal/1",
+      "scope": "SCOPE:A5BF20766C88C7E4",
+      "series": "?series",
+      "time": "?time",
+      "unit": "?u",
+      "vintage": "v0.1",
+      "window": "?window"
+    },
+    "roles": {
+      "definition": [
+        "E/E0651"
+      ]
+    }
+  },
+  "X/bcb7c5ded57a583233cf1bae": {
+    "op": "template",
+    "p": {
+      "basis": "?base",
+      "measure": "потребность",
+      "owner": "?owner",
+      "rule": "formal/1",
+      "scope": "SCOPE:A5BF20766C88C7E4",
+      "series": "?series",
+      "time": "?time",
+      "unit": "?u",
+      "vintage": "v0.1",
+      "window": "?window"
+    },
+    "roles": {
+      "definition": [
+        "E/E0651"
+      ]
+    }
+  },
+  "map/B/B001@2026-12-26T01:31:54Z/0": {
+    "op": "match",
+    "p": {
+      "executable": false,
+      "limit": "фабрика и заказ не идентифицированы",
+      "origin": "interpretation",
+      "rule": "logic/1",
+      "status": "candidate",
+      "target": "E/E0651",
+      "witness": "производство логики"
+    },
+    "roles": {
+      "case": [
+        "B/B001@2026-12-26T01:31:54Z"
+      ],
+      "concept": [
+        "E/E0651"
+      ]
+    }
+  },
+  "map/B/B002@2026-12-26T01:31:54Z/0": {
+    "op": "match",
+    "p": {
+      "executable": false,
+      "limit": "фабрика и заказ не идентифицированы",
+      "origin": "interpretation",
+      "rule": "logic/1",
+      "status": "candidate",
+      "target": "E/E0651",
+      "witness": "tsmc 5 нм экспонирование критических слоёв процесс n5, рынок логики hpc tsmc квалифицировала 5 нм"
+    },
+    "roles": {
+      "case": [
+        "B/B002@2026-12-26T01:31:54Z"
+      ],
+      "concept": [
+        "E/E0651"
+      ]
+    }
+  },
+  "map/B/B022@2026-12-26T01:31:54Z/0": {
+    "op": "match",
+    "p": {
+      "executable": false,
+      "limit": "фабрика и заказ не идентифицированы",
+      "origin": "interpretation",
+      "rule": "logic/1",
+      "status": "candidate",
+      "target": "E/E0651",
+      "witness": "tsmc 5 нм проверка соответствия процессу перед выпуском масок проектировщики в экосистеме oip tsmc предоставила pdk и квалифицировала инструменты нескольких разработчиков под 5 нм"
+    },
+    "roles": {
+      "case": [
+        "B/B022@2026-12-26T01:31:54Z"
+      ],
+      "concept": [
+        "E/E0651"
+      ]
+    }
+  },
+  "map/object/TS5-DESIGN/0": {
+    "op": "match",
+    "p": {
+      "executable": false,
+      "limit": "фабрика и заказ не идентифицированы",
+      "origin": "interpretation",
+      "rule": "logic/1",
+      "status": "candidate",
+      "target": "E/E0651",
+      "witness": "tsmc 5 нм"
+    },
+    "roles": {
+      "case": [
+        "object/TS5-DESIGN"
+      ],
+      "concept": [
+        "E/E0651"
+      ]
+    }
+  },
+  "map/object/TSMC5/0": {
+    "op": "match",
+    "p": {
+      "executable": false,
+      "limit": "фабрика и заказ не идентифицированы",
+      "origin": "interpretation",
+      "rule": "logic/1",
+      "status": "candidate",
+      "target": "E/E0651",
+      "witness": "5-нм кристаллов tsmc"
+    },
+    "roles": {
+      "case": [
+        "object/TSMC5"
+      ],
+      "concept": [
+        "E/E0651"
+      ]
+    }
+  },
+  "ref/SEC": {
+    "op": "ref",
+    "p": {
+      "cluster": "ref/SEC",
+      "known": "2026-12-26T23:59:59Z",
+      "label": "SEC EDGAR / Investor Relations",
+      "origin": "4.4.1",
+      "role": "reference",
+      "rule": "reference/1",
+      "url": "https://www.sec.gov/search-filings/edgar-application-programming-interfaces"
+    },
+    "raw": {
+      "Source_ID": "SEC",
+      "URL": "https://www.sec.gov/search-filings/edgar-application-programming-interfaces",
+      "Канал / доступ": "REST API / RSS / web",
+      "Организация / вход": "SEC EDGAR / Investor Relations",
+      "Статус проверки": "Проверена веб-страница",
+      "Что мониторить": "10-K, 10-Q, 8-K, 20-F, 6-K и IR; для неамериканских эмитентов — локальный раскрывающий регулятор"
+    },
+    "roles": {}
+  },
+  "test/E/E0651/contrast": {
+    "op": "bind",
+    "p": {
+      "in": {
+        "capacity": "?u",
+        "demand": "?u",
+        "previous": "?u",
+        "supply": "?u"
+      },
+      "nonnegative": [
+        "capacity",
+        "previous",
+        "demand",
+        "supply"
+      ],
+      "origin": "interpretation",
+      "out": {
+        "cut": [
+          "below",
+          "capacity",
+          "previous"
+        ],
+        "shortage": [
+          "below",
+          "supply",
+          "demand"
+        ]
+      },
+      "parts": {
+        "capacity": "capacity",
+        "demand": "demand",
+        "previous": "capacity",
+        "supply": "supply"
+      },
+      "rule": "capacity_shortage/1",
+      "types": {
+        "cut": "bool",
+        "shortage": "bool"
+      }
+    },
+    "roles": {
+      "capacity": [
+        "X/5b0ec93e05815ee6842b977a"
+      ],
+      "demand": [
+        "X/bcb7c5ded57a583233cf1bae"
+      ],
+      "previous": [
+        "X/5b0ec93e05815ee6842b977a"
+      ],
+      "subject": [
+        "E/E0651"
+      ],
+      "supply": [
+        "X/b81f74e78748f61df047faca"
+      ]
+    }
+  }
+}

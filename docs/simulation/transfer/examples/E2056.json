@@ -1,0 +1,283 @@
+{
+  "E/E2056": {
+    "op": "ref",
+    "p": {
+      "binding": "DIRECT_REFERENCE",
+      "canonical": "E2056",
+      "cluster": "E2056",
+      "definition": "Чистые продажи иностранной валюты экспортёрами",
+      "direction": "CONDITIONAL",
+      "evidence": {
+        "cat/CB": "https://www.bis.org/central_bank_hub_overview.htm"
+      },
+      "flags": [
+        "threshold",
+        "owner",
+        "unit",
+        "window",
+        "base"
+      ],
+      "geo_role": "EXPLICIT_SCOPE",
+      "groups": [
+        "pair/PG_E2056"
+      ],
+      "has_test": true,
+      "kind": "change",
+      "known": "2026-12-26T23:59:59Z",
+      "label": "Существенное изменение (знак условный) — Чистые продажи иностранной валюты экспортёрами: США",
+      "locations": [
+        "GEO:ISO:US"
+      ],
+      "loss": "direction",
+      "meaning": {
+        "detection_basis": "?base",
+        "direction": "CONDITIONAL",
+        "measurement": "Чистые продажи иностранной валюты экспортёрами",
+        "mechanism_mentions": [
+          {
+            "marker": "↑",
+            "term": "Местная валюта"
+          }
+        ],
+        "observation_required": true,
+        "phenomenon": "change",
+        "threshold_policy": "unspecified"
+      },
+      "meaning_origin": "interpretation",
+      "meaning_rule": "change/1",
+      "mechanism": "Местная валюта ↑ при чистой конверсии экспортной выручки Направление определяется условием связи; до разрешения знака не использовать направленный сигнал.",
+      "opposite": "",
+      "origin": "4.4.1",
+      "quality": "UNCALIBRATED|THRESHOLD_UNDEFINED|SOURCE_ENDPOINT_UNVERIFIED|ASSET_EXPOSURE_UNVERIFIED|DIRECTION_UNRESOLVED",
+      "raw_scope": "США",
+      "role": "concept",
+      "rule": "change/1",
+      "scope": "SCOPE:FF70C1501AF7D008",
+      "status": "HYPOTHESIS_ONLY",
+      "threshold": null,
+      "version": "v0.2",
+      "window": null
+    },
+    "raw": {
+      "Canonical_Event_ID": "E2056",
+      "Direction": "CONDITIONAL",
+      "Empirical_Annual_Rate": "",
+      "Event_ID": "E2056",
+      "Execution_Status": "HYPOTHESIS_ONLY",
+      "Frequency Score": "60.0",
+      "Frequency_Semantics": "EVENT_INTERVAL_PRIOR",
+      "Frequency_Status": "EXPERT_PRIOR",
+      "Graph_Roles": "CAUSAL_TARGET",
+      "Impact Score": "55.0",
+      "Impact_Status": "EXPERT_PRIOR",
+      "Metric_or_Event": "Чистые продажи иностранной валюты экспортёрами",
+      "Node_Kind": "METRIC_CHANGE",
+      "Opposite_ID": "",
+      "Pair_Group_ID": "PG_E2056",
+      "Quality_Flags": "UNCALIBRATED|THRESHOLD_UNDEFINED|SOURCE_ENDPOINT_UNVERIFIED|ASSET_EXPOSURE_UNVERIFIED|DIRECTION_UNRESOLVED",
+      "Scenario_ID": "",
+      "Scope_Label_Raw": "США",
+      "Source_ID": "CB",
+      "State_Validity_Window": "",
+      "Threshold_Value": "",
+      "URL источника": "https://www.bis.org/central_bank_hub_overview.htm",
+      "Активы / экспозиция": "USD",
+      "Версия": "v0.2",
+      "Интервал, дней": "30.0",
+      "Категория": "ТОРГОВЛЯ И ЛОГИСТИКА",
+      "Механизм / интерпретация": "Местная валюта ↑ при чистой конверсии экспортной выручки Направление определяется условием связи; до разрешения знака не использовать направленный сигнал.",
+      "Событие / триггер": "Существенное изменение (знак условный) — Чистые продажи иностранной валюты экспортёрами: США"
+    },
+    "roles": {
+      "evidence": [
+        "ref/CB"
+      ],
+      "place": [
+        "place/GEO:ISO:US"
+      ],
+      "quantity.measure": [
+        "X/5952a7c5e37e1e8fc2159088"
+      ],
+      "scope": [
+        "scope/SCOPE:FF70C1501AF7D008"
+      ]
+    }
+  },
+  "X/5952a7c5e37e1e8fc2159088": {
+    "op": "template",
+    "p": {
+      "basis": "?base",
+      "measure": "чистые продажи иностранной валюты экспортёрами",
+      "owner": "?owner",
+      "rule": "formal/1",
+      "scope": "SCOPE:FF70C1501AF7D008",
+      "series": "?series",
+      "time": "?time",
+      "unit": "?u",
+      "unit_hint": "",
+      "vintage": "v0.2",
+      "window": "?window"
+    },
+    "roles": {
+      "definition": [
+        "E/E2056"
+      ]
+    }
+  },
+  "ref/CB": {
+    "op": "ref",
+    "p": {
+      "cluster": "ref/CB",
+      "known": "2026-12-26T23:59:59Z",
+      "label": "BIS / национальные центральные банки",
+      "origin": "4.4.1",
+      "role": "reference",
+      "rule": "reference/1",
+      "url": "https://www.bis.org/central_bank_hub_overview.htm"
+    },
+    "raw": {
+      "Source_ID": "CB",
+      "URL": "https://www.bis.org/central_bank_hub_overview.htm",
+      "Канал / доступ": "web / RSS где доступно",
+      "Организация / вход": "BIS / национальные центральные банки",
+      "Статус проверки": "Справочный вход; API и актуальность маршрута не проверены индивидуально",
+      "Что мониторить": "Заявления, балансы, решения конкретного ЦБ"
+    },
+    "roles": {}
+  },
+  "test/E/E2056/change": {
+    "op": "bind",
+    "p": {
+      "in": {
+        "base": "?u",
+        "now": "?u",
+        "threshold": "?u"
+      },
+      "nonnegative": [
+        "threshold"
+      ],
+      "origin": "interpretation",
+      "out": {
+        "delta": [
+          "difference",
+          "now",
+          "base"
+        ],
+        "direction": [
+          "positive",
+          [
+            "abs",
+            [
+              "difference",
+              "now",
+              "base"
+            ]
+          ]
+        ],
+        "test": [
+          "above",
+          [
+            "abs",
+            [
+              "difference",
+              "now",
+              "base"
+            ]
+          ],
+          "threshold"
+        ]
+      },
+      "parts": {
+        "base": "measure",
+        "now": "measure"
+      },
+      "rule": "change/1",
+      "types": {
+        "delta": "?u",
+        "direction": "bool",
+        "test": "bool"
+      }
+    },
+    "roles": {
+      "base": [
+        "X/5952a7c5e37e1e8fc2159088"
+      ],
+      "now": [
+        "X/5952a7c5e37e1e8fc2159088"
+      ],
+      "subject": [
+        "E/E2056"
+      ]
+    }
+  },
+  "test/E/E2056/relative": {
+    "op": "bind",
+    "p": {
+      "in": {
+        "base": "?u",
+        "cutoff_pct": "%",
+        "now": "?u"
+      },
+      "nonnegative": [
+        "cutoff_pct"
+      ],
+      "origin": "interpretation",
+      "out": {
+        "percent_change": [
+          "percent",
+          "now",
+          "base"
+        ],
+        "test": [
+          "and",
+          [
+            "above",
+            [
+              "abs",
+              [
+                "abs",
+                [
+                  "percent",
+                  "now",
+                  "base"
+                ]
+              ]
+            ],
+            "cutoff_pct"
+          ],
+          [
+            "positive",
+            [
+              "abs",
+              [
+                "percent",
+                "now",
+                "base"
+              ]
+            ]
+          ]
+        ]
+      },
+      "parts": {
+        "base": "measure",
+        "now": "measure"
+      },
+      "rule": "relative/1",
+      "types": {
+        "percent_change": "%",
+        "test": "bool"
+      }
+    },
+    "roles": {
+      "base": [
+        "X/5952a7c5e37e1e8fc2159088"
+      ],
+      "now": [
+        "X/5952a7c5e37e1e8fc2159088"
+      ],
+      "subject": [
+        "E/E2056"
+      ]
+    }
+  }
+}

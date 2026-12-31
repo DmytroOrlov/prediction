@@ -1,0 +1,314 @@
+{
+  "B/B007@2026-12-26T01:31:54Z": {
+    "op": "needs",
+    "p": {
+      "check": "Проверить бронь и ETA, сравнить ожидание с обходом Африки. Снижение потока через канал не измеряет потерю экспорта или спроса.",
+      "cluster": "B007",
+      "evidence": {
+        "doc/ACP48": "С. 2–3, таблица 1–31 декабря, Neopanamax — 6 слотов из 22.",
+        "doc/ACP54": "С. 1, Neopanamax Locks — отдельно от ежедневного аукциона предусмотрен специальный для контейнеровозов по A-52-2023.",
+        "doc/BW23": "US Gulf — Far East Route Selection, график 02 — Панама основная, обходы через Суэц и мыс выросли с 32 до 135 рейсов за год.",
+        "doc/EIA23": "Houston–Chiba, задержки VLGC — обычный маршрут и цена длинного пути, влияние спроса и доступности флота.",
+        "doc/EIA24": "График monthly U.S. petroleum product exports (Vortexa) и текст о VLGC — шлюзы, аукцион, −23% СУГ и изменение маршрутов."
+      },
+      "family": "Панамский канал",
+      "flags": [
+        "no_volume",
+        "check_substitution"
+      ],
+      "has_test": true,
+      "known": "2026-12-26T01:31:54Z",
+      "limit": "Декабрьское расписание предусматривало 6 обычных окон Neopanamax в сутки суммарно. Дополнительный аукцион для контейнеровозов газовозу недоступен. За ноябрь–декабрь поток СУГ из США через канал был на 23% ниже среднего за январь–октябрь.",
+      "loss": "evidence_limit",
+      "meaning": {
+        "admitted_path": true,
+        "common_input": false,
+        "common_volume_established": false,
+        "evidence_terms": [
+          "delay"
+        ],
+        "excluded": [
+          "container_auction"
+        ],
+        "mode": "allocation",
+        "numbers": [
+          {
+            "field": "limit",
+            "quote": "23%"
+          }
+        ],
+        "purpose": "historical_requirement",
+        "review": [
+          "substitution"
+        ],
+        "schedule": {
+          "category": "Neopanamax",
+          "field": "limit",
+          "pool": "ordinary",
+          "quote": "6 обычных окон Neopanamax в сутки суммарно",
+          "unit": "slots/day",
+          "value": 6
+        },
+        "stage_evidence": "доступ к окну",
+        "status": "confirmed"
+      },
+      "meaning_origin": "interpretation",
+      "meaning_rule": "needs/2",
+      "origin": "M1",
+      "product": "Рейс VLGC с СУГ",
+      "rule": "needs/2",
+      "scope": "Побережье Мексиканского залива США → Восточная Азия через Панаму",
+      "sector": "Транспорт",
+      "since": "2023-12-01",
+      "stage": "Доступ к окну Neopanamax",
+      "status": "confirmed",
+      "until": "2024-01-01",
+      "use": "По короткому маршруту крупному газовозу нужен проход через новые шлюзы. Тоннаж чувствителен к очереди и конкуренции за бронь."
+    },
+    "raw": {
+      "check": "Проверить бронь и ETA, сравнить ожидание с обходом Африки. Снижение потока через канал не измеряет потерю экспорта или спроса.",
+      "consumers": [
+        "US-LPG"
+      ],
+      "evidence": {
+        "ACP48": "С. 2–3, таблица 1–31 декабря, Neopanamax — 6 слотов из 22.",
+        "ACP54": "С. 1, Neopanamax Locks — отдельно от ежедневного аукциона предусмотрен специальный для контейнеровозов по A-52-2023.",
+        "BW23": "US Gulf — Far East Route Selection, график 02 — Панама основная, обходы через Суэц и мыс выросли с 32 до 135 рейсов за год.",
+        "EIA23": "Houston–Chiba, задержки VLGC — обычный маршрут и цена длинного пути, влияние спроса и доступности флота.",
+        "EIA24": "График monthly U.S. petroleum product exports (Vortexa) и текст о VLGC — шлюзы, аукцион, −23% СУГ и изменение маршрутов."
+      },
+      "family": "Панамский канал",
+      "id": "B007",
+      "limit": "Декабрьское расписание предусматривало 6 обычных окон Neopanamax в сутки суммарно. Дополнительный аукцион для контейнеровозов газовозу недоступен. За ноябрь–декабрь поток СУГ из США через канал был на 23% ниже среднего за январь–октябрь.",
+      "product": "Рейс VLGC с СУГ",
+      "scope": "Побережье Мексиканского залива США → Восточная Азия через Панаму",
+      "sector": "Транспорт",
+      "since": "2023-12-01",
+      "source": "NEO",
+      "stage": "Доступ к окну Neopanamax",
+      "status": "confirmed",
+      "until": "2024-01-01",
+      "use": "По короткому маршруту крупному газовозу нужен проход через новые шлюзы. Тоннаж чувствителен к очереди и конкуренции за бронь."
+    },
+    "roles": {
+      "evidence": [
+        "doc/ACP48",
+        "doc/ACP54",
+        "doc/BW23",
+        "doc/EIA23",
+        "doc/EIA24"
+      ],
+      "input": [
+        "object/NEO"
+      ],
+      "user": [
+        "object/US-LPG"
+      ]
+    }
+  },
+  "doc/ACP48": {
+    "op": "ref",
+    "p": {
+      "cluster": "doc/ACP48",
+      "kind": "primary",
+      "known": "2026-12-26T01:31:54Z",
+      "label": "Извещение A-48-2023",
+      "origin": "M1",
+      "published": "2023-10-30",
+      "publisher": "ACP",
+      "role": "document",
+      "rule": "reference/1",
+      "url": "https://pancanal.com/wp-content/uploads/2023/01/ADV48-2023-Reduction-in-Transits-Due-to-the-Ongoing-Deficit-in-Precipitation-in-the-Canal-Watershed.pdf"
+    },
+    "raw": {
+      "id": "ACP48",
+      "kind": "primary",
+      "origin": "ACP",
+      "published": "2023-10-30",
+      "retrieved": "2026-12-26T01:31:54Z",
+      "title": "Извещение A-48-2023",
+      "url": "https://pancanal.com/wp-content/uploads/2023/01/ADV48-2023-Reduction-in-Transits-Due-to-the-Ongoing-Deficit-in-Precipitation-in-the-Canal-Watershed.pdf"
+    },
+    "roles": {}
+  },
+  "doc/ACP54": {
+    "op": "ref",
+    "p": {
+      "cluster": "doc/ACP54",
+      "kind": "primary",
+      "known": "2026-12-26T01:31:54Z",
+      "label": "Извещение A-54-2023",
+      "origin": "M1",
+      "published": "2023-12-15",
+      "publisher": "ACP",
+      "role": "document",
+      "rule": "reference/1",
+      "url": "https://pancanal.com/wp-content/uploads/2023/01/ADV54-2023-Increase-in-the-Number-of-Booking-Slots-in-the-Panamax-and-Neopanamax-Locks-and-Other-Modifications-to-the-Transit-Reservation-System.pdf"
+    },
+    "raw": {
+      "id": "ACP54",
+      "kind": "primary",
+      "origin": "ACP",
+      "published": "2023-12-15",
+      "retrieved": "2026-12-26T01:31:54Z",
+      "title": "Извещение A-54-2023",
+      "url": "https://pancanal.com/wp-content/uploads/2023/01/ADV54-2023-Increase-in-the-Number-of-Booking-Slots-in-the-Panamax-and-Neopanamax-Locks-and-Other-Modifications-to-the-Transit-Reservation-System.pdf"
+    },
+    "roles": {}
+  },
+  "doc/BW23": {
+    "op": "ref",
+    "p": {
+      "cluster": "doc/BW23",
+      "kind": "primary",
+      "known": "2026-12-26T01:31:54Z",
+      "label": "Годовой отчёт BW LPG за 2023 год",
+      "origin": "M1",
+      "published": "2024-03-27",
+      "publisher": "BW LPG",
+      "role": "document",
+      "rule": "reference/1",
+      "url": "https://www.bwlpg.com/wp-content/uploads/2026/02/BW-LPG-Integrated-Annual-Report-2023.pdf"
+    },
+    "raw": {
+      "id": "BW23",
+      "kind": "primary",
+      "origin": "BW LPG",
+      "published": "2024-03-27",
+      "retrieved": "2026-12-26T01:31:54Z",
+      "title": "Годовой отчёт BW LPG за 2023 год",
+      "url": "https://www.bwlpg.com/wp-content/uploads/2026/02/BW-LPG-Integrated-Annual-Report-2023.pdf"
+    },
+    "roles": {}
+  },
+  "doc/EIA23": {
+    "op": "ref",
+    "p": {
+      "cluster": "doc/EIA23",
+      "kind": "analysis",
+      "known": "2026-12-26T01:31:54Z",
+      "label": "Задержки и ставки фрахта в Панаме",
+      "origin": "M1",
+      "published": "2023-10-31",
+      "publisher": "EIA",
+      "role": "document",
+      "rule": "reference/1",
+      "url": "https://www.eia.gov/todayinenergy/detail.php?id=60842"
+    },
+    "raw": {
+      "id": "EIA23",
+      "kind": "analysis",
+      "origin": "EIA",
+      "published": "2023-10-31",
+      "retrieved": "2026-12-26T01:31:54Z",
+      "title": "Задержки и ставки фрахта в Панаме",
+      "url": "https://www.eia.gov/todayinenergy/detail.php?id=60842"
+    },
+    "roles": {}
+  },
+  "doc/EIA24": {
+    "op": "ref",
+    "p": {
+      "cluster": "doc/EIA24",
+      "kind": "analysis",
+      "known": "2026-12-26T01:31:54Z",
+      "label": "Потоки энергоносителей из США через Панаму в январе",
+      "origin": "M1",
+      "published": "2024-02-21",
+      "publisher": "EIA",
+      "role": "document",
+      "rule": "reference/1",
+      "url": "https://www.eia.gov/todayinenergy/detail.php?id=61443"
+    },
+    "raw": {
+      "id": "EIA24",
+      "kind": "analysis",
+      "origin": "EIA",
+      "published": "2024-02-21",
+      "retrieved": "2026-12-26T01:31:54Z",
+      "title": "Потоки энергоносителей из США через Панаму в январе",
+      "url": "https://www.eia.gov/todayinenergy/detail.php?id=61443"
+    },
+    "roles": {}
+  },
+  "map/B/B007@2026-12-26T01:31:54Z/0": {
+    "op": "match",
+    "p": {
+      "executable": false,
+      "limit": "тот же проход, окно не гарантирует рейс",
+      "origin": "interpretation",
+      "rule": "passage/1",
+      "status": "applies",
+      "target": "E/E0527",
+      "witness": "панамский канал рейс vlgc с суг доступ к окну neopanamax"
+    },
+    "roles": {
+      "case": [
+        "B/B007@2026-12-26T01:31:54Z"
+      ],
+      "concept": [
+        "E/E0527"
+      ]
+    }
+  },
+  "map/B/B007@2026-12-26T01:31:54Z/1": {
+    "op": "match",
+    "p": {
+      "executable": false,
+      "limit": "тождество места, ограничение не место",
+      "origin": "interpretation",
+      "rule": "named_place/1",
+      "status": "context",
+      "target": "place/GEO:AREA:PANAMA",
+      "witness": "Панамский канал"
+    },
+    "roles": {
+      "case": [
+        "B/B007@2026-12-26T01:31:54Z"
+      ],
+      "concept": [
+        "place/GEO:AREA:PANAMA"
+      ]
+    }
+  },
+  "test/B/B007@2026-12-26T01:31:54Z/slot": {
+    "op": "bind",
+    "p": {
+      "in": {
+        "booking": "bool",
+        "compatible": "bool",
+        "free": "slots/day",
+        "ordinary": "bool",
+        "requested": "slots/day"
+      },
+      "nonnegative": [
+        "free",
+        "requested"
+      ],
+      "origin": "interpretation",
+      "out": {
+        "eligible": [
+          "and",
+          "ordinary",
+          "booking",
+          "compatible",
+          [
+            "at_least",
+            "free",
+            "requested"
+          ]
+        ]
+      },
+      "parts": {},
+      "rule": "slot_access/1",
+      "types": {
+        "eligible": "bool"
+      }
+    },
+    "roles": {
+      "subject": [
+        "B/B007@2026-12-26T01:31:54Z"
+      ]
+    }
+  }
+}

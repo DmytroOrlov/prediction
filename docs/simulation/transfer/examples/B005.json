@@ -1,0 +1,140 @@
+{
+  "B/B005@2026-12-26T01:31:54Z": {
+    "op": "open",
+    "p": {
+      "check": "Разделить очистку и изготовление полупроводника, запросить класс чистоты, спецификации установки и срок поставки. Нет подтверждённого заказа.",
+      "cluster": "B005",
+      "evidence": {
+        "doc/IEA26": "Executive summary, абзац Outside the dominant supplier — оценка одного-двух поставщиков для описанных стадий, без разбивки по проектам."
+      },
+      "family": "Чистые материалы",
+      "flags": [
+        "no_volume",
+        "check_time"
+      ],
+      "has_test": false,
+      "known": "2026-12-26T01:31:54Z",
+      "limit": "Гипотеза — новая линия ждёт квалифицированную установку даже при наличии сырья.",
+      "loss": "unconfirmed",
+      "meaning": {
+        "admitted_path": false,
+        "common_input": false,
+        "common_volume_established": false,
+        "evidence_terms": [
+          "joint"
+        ],
+        "mode": "requirement",
+        "numbers": [],
+        "purpose": "investigate",
+        "review": [
+          "time",
+          "identity"
+        ],
+        "scope_of_doubt": [
+          "availability"
+        ],
+        "stage_evidence": "",
+        "status": "candidate"
+      },
+      "meaning_origin": "interpretation",
+      "meaning_rule": "open/2",
+      "origin": "M1",
+      "product": "Галлий сверхвысокой чистоты",
+      "rule": "open/2",
+      "scope": "Новые мощности вне Китая",
+      "sector": "Материалы",
+      "since": "2026-07-16",
+      "stage": "Оснащение очистки",
+      "status": "candidate",
+      "until": "2026-07-17",
+      "use": "По оценке МЭА для глубокой очистки и производства соединений доступен очень узкий круг специализированных изготовителей оборудования."
+    },
+    "raw": {
+      "check": "Разделить очистку и изготовление полупроводника, запросить класс чистоты, спецификации установки и срок поставки. Нет подтверждённого заказа.",
+      "evidence": {
+        "IEA26": "Executive summary, абзац Outside the dominant supplier — оценка одного-двух поставщиков для описанных стадий, без разбивки по проектам."
+      },
+      "family": "Чистые материалы",
+      "id": "B005",
+      "limit": "Гипотеза — новая линия ждёт квалифицированную установку даже при наличии сырья.",
+      "product": "Галлий сверхвысокой чистоты",
+      "scope": "Новые мощности вне Китая",
+      "sector": "Материалы",
+      "since": "2026-07-16",
+      "stage": "Оснащение очистки",
+      "status": "candidate",
+      "until": "2026-07-17",
+      "use": "По оценке МЭА для глубокой очистки и производства соединений доступен очень узкий круг специализированных изготовителей оборудования."
+    },
+    "roles": {
+      "evidence": [
+        "doc/IEA26"
+      ]
+    }
+  },
+  "doc/IEA26": {
+    "op": "ref",
+    "p": {
+      "cluster": "doc/IEA26",
+      "kind": "analysis",
+      "known": "2026-12-26T01:31:54Z",
+      "label": "Global Critical Minerals Outlook 2026, резюме",
+      "origin": "M1",
+      "published": "2026-07-16",
+      "publisher": "IEA",
+      "role": "document",
+      "rule": "reference/1",
+      "url": "https://www.iea.org/reports/global-critical-minerals-outlook-2026/executive-summary"
+    },
+    "raw": {
+      "id": "IEA26",
+      "kind": "analysis",
+      "origin": "IEA",
+      "published": "2026-07-16",
+      "retrieved": "2026-12-26T01:31:54Z",
+      "title": "Global Critical Minerals Outlook 2026, резюме",
+      "url": "https://www.iea.org/reports/global-critical-minerals-outlook-2026/executive-summary"
+    },
+    "roles": {}
+  },
+  "map/B/B005@2026-12-26T01:31:54Z/0": {
+    "op": "match",
+    "p": {
+      "executable": false,
+      "limit": "чистота и оборудование",
+      "origin": "interpretation",
+      "rule": "materials/1",
+      "status": "candidate",
+      "target": "E/E11221",
+      "witness": "галлий"
+    },
+    "roles": {
+      "case": [
+        "B/B005@2026-12-26T01:31:54Z"
+      ],
+      "concept": [
+        "E/E11221"
+      ]
+    }
+  },
+  "map/B/B005@2026-12-26T01:31:54Z/1": {
+    "op": "match",
+    "p": {
+      "executable": false,
+      "limit": "чистота и оборудование",
+      "origin": "interpretation",
+      "rule": "materials/1",
+      "status": "candidate",
+      "target": "E/E11222",
+      "witness": "галлий"
+    },
+    "roles": {
+      "case": [
+        "B/B005@2026-12-26T01:31:54Z"
+      ],
+      "concept": [
+        "E/E11222"
+      ]
+    }
+  }
+}

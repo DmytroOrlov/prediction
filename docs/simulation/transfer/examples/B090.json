@@ -1,0 +1,316 @@
+{
+  "B/B090@2026-12-26T02:10:43Z": {
+    "op": "needs",
+    "p": {
+      "check": "У каждой компании возможны импорт, запасы и другие контракты. Проверять происхождение резервной партии и свободную суточную квоту. После января объявлено новое соглашение.",
+      "cluster": "B089",
+      "evidence": {
+        "doc/BEISF": "Первые абзацы от 1 февраля — новые условия продолжения работы.",
+        "doc/BEISP": "Абзац о доле CF и новой цене — роль в масштабе страны.",
+        "doc/CF02": "Таблица The date и описание Billingham — договор Nippon и дата.",
+        "doc/CF03": "Стр. 3, Description и Date — первоначальный срок BOC по 31 января включительно, дни подписи сторон различаются.",
+        "doc/CF04": "Пп. 4–5 — собственное подтверждение Air Liquide по Биллингему.",
+        "doc/CF06": "Пп. 2–5 — три контрагента, одна площадка, начало исполнения 13 октября.",
+        "doc/CFOCT": "Первые абзацы — цены, срок и продолжающаяся остановка Ince."
+      },
+      "family": "Пищевая углекислота",
+      "flags": [
+        "no_volume",
+        "check_independence"
+      ],
+      "has_test": true,
+      "known": "2026-12-26T02:10:43Z",
+      "limit": "Площадка возобновила работу после остановки. Доступ зависел от согласованной цены и работающей мощности. Около 60% потребности приходилось на CF в целом.",
+      "loss": "evidence_limit",
+      "meaning": {
+        "admitted_path": true,
+        "common_input": true,
+        "common_volume_established": false,
+        "evidence_terms": [],
+        "mode": "access",
+        "numbers": [
+          {
+            "field": "limit",
+            "quote": "Около 60%"
+          }
+        ],
+        "purpose": "historical_requirement",
+        "review": [
+          "independence",
+          "quantity",
+          "time",
+          "inventory",
+          "substitution",
+          "contract"
+        ],
+        "stage_evidence": "доступ",
+        "status": "confirmed"
+      },
+      "meaning_origin": "interpretation",
+      "meaning_rule": "needs/2",
+      "origin": "M1",
+      "product": "Поставка коммерческого CO₂",
+      "rule": "needs/2",
+      "scope": "Рынок Великобритании и три соглашения Air Liquide, BOC, Nippon Gases с CF",
+      "sector": "Химия и питание",
+      "since": "2021-10-13",
+      "stage": "Доступ к выпуску в Биллингеме",
+      "status": "confirmed",
+      "until": "2022-02-01",
+      "use": "Три дистрибьютора заключили отдельные соглашения на поставки с одной площадки, включая общий источник для британского рынка."
+    },
+    "raw": {
+      "check": "У каждой компании возможны импорт, запасы и другие контракты. Проверять происхождение резервной партии и свободную суточную квоту. После января объявлено новое соглашение.",
+      "consumers": [
+        "UK-CO2",
+        "AL-UK",
+        "BOC-UK",
+        "NIP-UK"
+      ],
+      "evidence": {
+        "BEISF": "Первые абзацы от 1 февраля — новые условия продолжения работы.",
+        "BEISP": "Абзац о доле CF и новой цене — роль в масштабе страны.",
+        "CF02": "Таблица The date и описание Billingham — договор Nippon и дата.",
+        "CF03": "Стр. 3, Description и Date — первоначальный срок BOC по 31 января включительно, дни подписи сторон различаются.",
+        "CF04": "Пп. 4–5 — собственное подтверждение Air Liquide по Биллингему.",
+        "CF06": "Пп. 2–5 — три контрагента, одна площадка, начало исполнения 13 октября.",
+        "CFOCT": "Первые абзацы — цены, срок и продолжающаяся остановка Ince."
+      },
+      "family": "Пищевая углекислота",
+      "id": "B090",
+      "limit": "Площадка возобновила работу после остановки. Доступ зависел от согласованной цены и работающей мощности. Около 60% потребности приходилось на CF в целом.",
+      "product": "Поставка коммерческого CO₂",
+      "scope": "Рынок Великобритании и три соглашения Air Liquide, BOC, Nippon Gases с CF",
+      "sector": "Химия и питание",
+      "since": "2021-10-13",
+      "source": "CF-CO2",
+      "stage": "Доступ к выпуску в Биллингеме",
+      "status": "confirmed",
+      "until": "2022-02-01",
+      "use": "Три дистрибьютора заключили отдельные соглашения на поставки с одной площадки, включая общий источник для британского рынка."
+    },
+    "roles": {
+      "evidence": [
+        "doc/BEISF",
+        "doc/BEISP",
+        "doc/CF02",
+        "doc/CF03",
+        "doc/CF04",
+        "doc/CF06",
+        "doc/CFOCT"
+      ],
+      "input": [
+        "object/CF-CO2"
+      ],
+      "user": [
+        "object/AL-UK",
+        "object/BOC-UK",
+        "object/NIP-UK",
+        "object/UK-CO2"
+      ]
+    }
+  },
+  "doc/BEISF": {
+    "op": "ref",
+    "p": {
+      "cluster": "doc/BEISF",
+      "kind": "primary",
+      "known": "2026-12-26T02:10:43Z",
+      "label": "Следующее соглашение по Биллингему",
+      "origin": "M1",
+      "published": "2022-02-01",
+      "publisher": "BEIS",
+      "role": "document",
+      "rule": "reference/1",
+      "url": "https://www.gov.uk/government/news/new-agreement-to-ensure-supplies-of-co2"
+    },
+    "raw": {
+      "id": "BEISF",
+      "kind": "primary",
+      "origin": "BEIS",
+      "published": "2022-02-01",
+      "retrieved": "2026-12-26T02:10:43Z",
+      "title": "Следующее соглашение по Биллингему",
+      "url": "https://www.gov.uk/government/news/new-agreement-to-ensure-supplies-of-co2"
+    },
+    "roles": {}
+  },
+  "doc/BEISP": {
+    "op": "ref",
+    "p": {
+      "cluster": "doc/BEISP",
+      "kind": "primary",
+      "known": "2026-12-26T02:10:43Z",
+      "label": "Ценовые условия продолжения работы",
+      "origin": "M1",
+      "published": "2021-10-11",
+      "publisher": "BEIS",
+      "role": "document",
+      "rule": "reference/1",
+      "url": "https://www.gov.uk/government/news/agreement-reached-to-ensure-supplies-of-co2-to-businesses"
+    },
+    "raw": {
+      "id": "BEISP",
+      "kind": "primary",
+      "origin": "BEIS",
+      "published": "2021-10-11",
+      "retrieved": "2026-12-26T02:10:43Z",
+      "title": "Ценовые условия продолжения работы",
+      "url": "https://www.gov.uk/government/news/agreement-reached-to-ensure-supplies-of-co2-to-businesses"
+    },
+    "roles": {}
+  },
+  "doc/CF02": {
+    "op": "ref",
+    "p": {
+      "cluster": "doc/CF02",
+      "kind": "primary",
+      "known": "2026-12-26T02:10:43Z",
+      "label": "Nippon о контракте с CF",
+      "origin": "M1",
+      "published": "2021-11-26",
+      "publisher": "Nippon Gases",
+      "role": "document",
+      "rule": "reference/1",
+      "url": "https://assets.publishing.service.gov.uk/media/61fa92a0e90e0768a0d0bd14/C02_Nippon_Agreement_with_CF_notification_BEIS_R_-_accessible.pdf"
+    },
+    "raw": {
+      "id": "CF02",
+      "kind": "primary",
+      "origin": "Nippon Gases",
+      "published": "2021-11-26",
+      "retrieved": "2026-12-26T02:10:43Z",
+      "title": "Nippon о контракте с CF",
+      "url": "https://assets.publishing.service.gov.uk/media/61fa92a0e90e0768a0d0bd14/C02_Nippon_Agreement_with_CF_notification_BEIS_R_-_accessible.pdf"
+    },
+    "roles": {}
+  },
+  "doc/CF03": {
+    "op": "ref",
+    "p": {
+      "cluster": "doc/CF03",
+      "kind": "primary",
+      "known": "2026-12-26T02:10:43Z",
+      "label": "BOC о поставках от CF",
+      "origin": "M1",
+      "published": "2021-11-26",
+      "publisher": "BOC",
+      "role": "document",
+      "rule": "reference/1",
+      "url": "https://assets.publishing.service.gov.uk/media/61fa92c1d3bf7f78eab15928/C03_BOC_EO_Notification_26th_November_2021_R_-_accessible.pdf"
+    },
+    "raw": {
+      "id": "CF03",
+      "kind": "primary",
+      "origin": "BOC",
+      "published": "2021-11-26",
+      "retrieved": "2026-12-26T02:10:43Z",
+      "title": "BOC о поставках от CF",
+      "url": "https://assets.publishing.service.gov.uk/media/61fa92c1d3bf7f78eab15928/C03_BOC_EO_Notification_26th_November_2021_R_-_accessible.pdf"
+    },
+    "roles": {}
+  },
+  "doc/CF04": {
+    "op": "ref",
+    "p": {
+      "cluster": "doc/CF04",
+      "kind": "primary",
+      "known": "2026-12-26T02:10:43Z",
+      "label": "Air Liquide о договоре с CF",
+      "origin": "M1",
+      "published": "2021-11-29",
+      "publisher": "Air Liquide",
+      "role": "document",
+      "rule": "reference/1",
+      "url": "https://assets.publishing.service.gov.uk/media/61fa92db8fa8f53889c83a99/C04_Air_Liquide_-_Notice_to_the_Secretary_of_State_-_AL_CFF_agreement.pdf"
+    },
+    "raw": {
+      "id": "CF04",
+      "kind": "primary",
+      "origin": "Air Liquide",
+      "published": "2021-11-29",
+      "retrieved": "2026-12-26T02:10:43Z",
+      "title": "Air Liquide о договоре с CF",
+      "url": "https://assets.publishing.service.gov.uk/media/61fa92db8fa8f53889c83a99/C04_Air_Liquide_-_Notice_to_the_Secretary_of_State_-_AL_CFF_agreement.pdf"
+    },
+    "roles": {}
+  },
+  "doc/CF06": {
+    "op": "ref",
+    "p": {
+      "cluster": "doc/CF06",
+      "kind": "primary",
+      "known": "2026-12-26T02:10:43Z",
+      "label": "CF о трёх договорах на поставки CO₂",
+      "origin": "M1",
+      "published": "2021-11-29",
+      "publisher": "CF Industries",
+      "role": "document",
+      "rule": "reference/1",
+      "url": "https://assets.publishing.service.gov.uk/media/61fa93148fa8f538921d1e83/C06_CF_Fertilisers_Notice_to_the_Secretary_of_State.pdf"
+    },
+    "raw": {
+      "id": "CF06",
+      "kind": "primary",
+      "origin": "CF Industries",
+      "published": "2021-11-29",
+      "retrieved": "2026-12-26T02:10:43Z",
+      "title": "CF о трёх договорах на поставки CO₂",
+      "url": "https://assets.publishing.service.gov.uk/media/61fa93148fa8f538921d1e83/C06_CF_Fertilisers_Notice_to_the_Secretary_of_State.pdf"
+    },
+    "roles": {}
+  },
+  "doc/CFOCT": {
+    "op": "ref",
+    "p": {
+      "cluster": "doc/CFOCT",
+      "kind": "primary",
+      "known": "2026-12-26T02:10:43Z",
+      "label": "Срок действия договорённостей",
+      "origin": "M1",
+      "published": "2021-10-11",
+      "publisher": "CF Industries",
+      "role": "document",
+      "rule": "reference/1",
+      "url": "https://www.cfindustries.com/newsroom/2021/billinghamco2agreements"
+    },
+    "raw": {
+      "id": "CFOCT",
+      "kind": "primary",
+      "origin": "CF Industries",
+      "published": "2021-10-11",
+      "retrieved": "2026-12-26T02:10:43Z",
+      "title": "Срок действия договорённостей",
+      "url": "https://www.cfindustries.com/newsroom/2021/billinghamco2agreements"
+    },
+    "roles": {}
+  },
+  "test/B/B090@2026-12-26T02:10:43Z/access": {
+    "op": "bind",
+    "p": {
+      "in": {
+        "operating": "bool",
+        "price_agreed": "bool"
+      },
+      "nonnegative": [],
+      "origin": "interpretation",
+      "out": {
+        "test": [
+          "and",
+          "price_agreed",
+          "operating"
+        ]
+      },
+      "parts": {},
+      "rule": "commercial_access/1",
+      "types": {
+        "test": "bool"
+      }
+    },
+    "roles": {
+      "subject": [
+        "B/B090@2026-12-26T02:10:43Z"
+      ]
+    }
+  }
+}

@@ -1,0 +1,229 @@
+{
+  "E/E0761": {
+    "op": "ref",
+    "p": {
+      "binding": "DIRECT_REFERENCE",
+      "canonical": "E0761",
+      "cluster": "E0761",
+      "definition": "Уровень воды критически снижается",
+      "direction": "UNPARSED",
+      "evidence": {
+        "cat/WEATHER": "https://www.ecmwf.int/"
+      },
+      "flags": [
+        "occurrence_test"
+      ],
+      "geo_role": "NAMED_SCOPE",
+      "groups": [
+        "pair/PG_E0761"
+      ],
+      "has_test": true,
+      "kind": "event",
+      "known": "2026-12-26T23:59:59Z",
+      "label": "Уровень воды критически снижается: Бассейн Рейна",
+      "locations": [
+        "GEO:AREA:RHINE_BASIN"
+      ],
+      "loss": "critical_level_or_change",
+      "meaning": {
+        "action": "decrease",
+        "episode": false,
+        "mechanism_mentions": [
+          {
+            "marker": "↑",
+            "term": "электричество или агротовары"
+          },
+          {
+            "marker": "↓",
+            "term": "выпуск"
+          }
+        ],
+        "mode": "pattern",
+        "participants": [
+          "affected_system"
+        ],
+        "subject": "Уровень воды критически снижается"
+      },
+      "meaning_origin": "interpretation",
+      "meaning_rule": "participant/2",
+      "mechanism": "Фрахт, электричество или агротовары ↑ по соответствующему каналу дефицита; выпуск ↓",
+      "opposite": "E0762",
+      "origin": "4.4.1",
+      "quality": "UNCALIBRATED|THRESHOLD_UNDEFINED|SOURCE_ENDPOINT_UNVERIFIED|ASSET_EXPOSURE_UNVERIFIED",
+      "raw_scope": "Бассейн Рейна",
+      "role": "concept",
+      "rule": "participant/2",
+      "scope": "SCOPE:0665033DA529F5B6",
+      "status": "HYPOTHESIS_ONLY",
+      "threshold": null,
+      "version": "v0.1",
+      "window": null
+    },
+    "raw": {
+      "Canonical_Event_ID": "E0761",
+      "Direction": "UNPARSED",
+      "Empirical_Annual_Rate": "",
+      "Event_ID": "E0761",
+      "Execution_Status": "HYPOTHESIS_ONLY",
+      "Frequency Score": "50.0",
+      "Frequency_Semantics": "EVENT_INTERVAL_PRIOR",
+      "Frequency_Status": "EXPERT_PRIOR",
+      "Graph_Roles": "ROOT",
+      "Impact Score": "63.0",
+      "Impact_Status": "EXPERT_PRIOR",
+      "Metric_or_Event": "Уровень воды критически снижается",
+      "Node_Kind": "PRIMARY_EVENT",
+      "Opposite_ID": "E0762",
+      "Pair_Group_ID": "PG_E0761",
+      "Quality_Flags": "UNCALIBRATED|THRESHOLD_UNDEFINED|SOURCE_ENDPOINT_UNVERIFIED|ASSET_EXPOSURE_UNVERIFIED",
+      "Scenario_ID": "",
+      "Scope_Label_Raw": "Бассейн Рейна",
+      "Source_ID": "WEATHER",
+      "State_Validity_Window": "",
+      "Threshold_Value": "",
+      "URL источника": "https://www.ecmwf.int/",
+      "Активы / экспозиция": "freight, chemicals",
+      "Версия": "v0.1",
+      "Интервал, дней": "365.0",
+      "Категория": "ПОГОДА И ПРИРОДНЫЕ КАТАСТРОФЫ",
+      "Механизм / интерпретация": "Фрахт, электричество или агротовары ↑ по соответствующему каналу дефицита; выпуск ↓",
+      "Событие / триггер": "Уровень воды критически снижается: Бассейн Рейна"
+    },
+    "roles": {
+      "evidence": [
+        "ref/WEATHER"
+      ],
+      "opposite": [
+        "E/E0762"
+      ],
+      "place": [
+        "place/GEO:AREA:RHINE_BASIN"
+      ],
+      "quantity.water": [
+        "X/570bb94a78744adc92af0d0d"
+      ],
+      "scope": [
+        "scope/SCOPE:0665033DA529F5B6"
+      ]
+    }
+  },
+  "X/570bb94a78744adc92af0d0d": {
+    "op": "template",
+    "p": {
+      "basis": "previous",
+      "measure": "уровень воды",
+      "owner": "?owner",
+      "rule": "formal/1",
+      "scope": "SCOPE:0665033DA529F5B6",
+      "series": "?series",
+      "time": "?time",
+      "unit": "?u",
+      "vintage": "v0.1",
+      "window": "?window"
+    },
+    "roles": {
+      "definition": [
+        "E/E0761"
+      ]
+    }
+  },
+  "map/B/B076@2026-12-26T02:05:10Z/0": {
+    "op": "match",
+    "p": {
+      "executable": false,
+      "limit": "уровень в том же бассейне, не порог конкретного судна",
+      "origin": "interpretation",
+      "rule": "basin/1",
+      "status": "applies",
+      "target": "E/E0761",
+      "witness": "рейн при низкой воде"
+    },
+    "roles": {
+      "case": [
+        "B/B076@2026-12-26T02:05:10Z"
+      ],
+      "concept": [
+        "E/E0761"
+      ]
+    }
+  },
+  "ref/WEATHER": {
+    "op": "ref",
+    "p": {
+      "cluster": "ref/WEATHER",
+      "known": "2026-12-26T23:59:59Z",
+      "label": "ECMWF / национальные гидрометеослужбы",
+      "origin": "4.4.1",
+      "role": "reference",
+      "rule": "reference/1",
+      "url": "https://www.ecmwf.int/"
+    },
+    "raw": {
+      "Source_ID": "WEATHER",
+      "URL": "https://www.ecmwf.int/",
+      "Канал / доступ": "web / API / часть платная",
+      "Организация / вход": "ECMWF / национальные гидрометеослужбы",
+      "Статус проверки": "Справочный вход; API и актуальность маршрута не проверены индивидуально",
+      "Что мониторить": "Прогнозы температуры, осадки; уровни рек и водохранилищ — местные операторы"
+    },
+    "roles": {}
+  },
+  "test/E/E0761/level": {
+    "op": "bind",
+    "p": {
+      "in": {
+        "critical": "?level",
+        "now": "?level",
+        "previous": "?level"
+      },
+      "nonnegative": [],
+      "origin": "interpretation",
+      "out": {
+        "decline": [
+          "below",
+          "now",
+          "previous"
+        ],
+        "joint": [
+          "and",
+          [
+            "below",
+            "now",
+            "previous"
+          ],
+          [
+            "below",
+            "now",
+            "critical"
+          ]
+        ],
+        "low": [
+          "below",
+          "now",
+          "critical"
+        ]
+      },
+      "parts": {
+        "now": "water",
+        "previous": "water"
+      },
+      "rule": "critical_drop/1",
+      "types": {
+        "decline": "bool",
+        "joint": "bool",
+        "low": "bool"
+      }
+    },
+    "roles": {
+      "now": [
+        "X/570bb94a78744adc92af0d0d"
+      ],
+      "previous": [
+        "X/570bb94a78744adc92af0d0d"
+      ],
+      "subject": [
+        "E/E0761"
+      ]
+    }
+  }
+}

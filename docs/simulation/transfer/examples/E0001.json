@@ -1,0 +1,252 @@
+{
+  "E/E0001": {
+    "op": "ref",
+    "p": {
+      "binding": "CONTEXT_ANCHOR",
+      "canonical": "E0001",
+      "cluster": "E0001",
+      "definition": "Неожиданное повышение ключевой ставки",
+      "direction": "UNPARSED",
+      "evidence": {
+        "cat/FED": "https://www.federalreserve.gov/"
+      },
+      "flags": [
+        "market_expectation"
+      ],
+      "geo_role": "ACTOR_JURISDICTION",
+      "groups": [
+        "pair/PG_E0001"
+      ],
+      "has_test": true,
+      "kind": "event",
+      "known": "2026-12-26T23:59:59Z",
+      "label": "Неожиданное повышение ключевой ставки: ФРС",
+      "locations": [
+        "GEO:ISO:US"
+      ],
+      "loss": "surprise_definition",
+      "meaning": {
+        "action": "increase",
+        "episode": false,
+        "mechanism_mentions": [
+          {
+            "marker": "↑",
+            "term": "Валюта ЦБ"
+          },
+          {
+            "marker": "↓",
+            "term": "акции и цена облигаций"
+          }
+        ],
+        "mode": "pattern",
+        "participants": [
+          "central_bank"
+        ],
+        "subject": "Неожиданное повышение ключевой ставки"
+      },
+      "meaning_origin": "interpretation",
+      "meaning_rule": "rate/1",
+      "mechanism": "Валюта ЦБ ↑, акции и цена облигаций ↓; ставка дисконтирования и дифференциал доходности растут",
+      "opposite": "E0002",
+      "origin": "4.4.1",
+      "quality": "UNCALIBRATED|THRESHOLD_UNDEFINED|SOURCE_ENDPOINT_UNVERIFIED|ASSET_EXPOSURE_UNVERIFIED",
+      "raw_scope": "ФРС",
+      "role": "concept",
+      "rule": "rate/1",
+      "scope": "SCOPE:62CCC5776E2E4812",
+      "status": "HYPOTHESIS_ONLY",
+      "threshold": null,
+      "version": "v0.1",
+      "window": null
+    },
+    "raw": {
+      "Canonical_Event_ID": "E0001",
+      "Direction": "UNPARSED",
+      "Empirical_Annual_Rate": "",
+      "Event_ID": "E0001",
+      "Execution_Status": "HYPOTHESIS_ONLY",
+      "Frequency Score": "55.0",
+      "Frequency_Semantics": "EVENT_INTERVAL_PRIOR",
+      "Frequency_Status": "EXPERT_PRIOR",
+      "Graph_Roles": "ROOT",
+      "Impact Score": "85.0",
+      "Impact_Status": "EXPERT_PRIOR",
+      "Metric_or_Event": "Неожиданное повышение ключевой ставки",
+      "Node_Kind": "PRIMARY_EVENT",
+      "Opposite_ID": "E0002",
+      "Pair_Group_ID": "PG_E0001",
+      "Quality_Flags": "UNCALIBRATED|THRESHOLD_UNDEFINED|SOURCE_ENDPOINT_UNVERIFIED|ASSET_EXPOSURE_UNVERIFIED",
+      "Scenario_ID": "",
+      "Scope_Label_Raw": "ФРС",
+      "Source_ID": "FED",
+      "State_Validity_Window": "",
+      "Threshold_Value": "",
+      "URL источника": "https://www.federalreserve.gov/",
+      "Активы / экспозиция": "USD, S&P 500",
+      "Версия": "v0.1",
+      "Интервал, дней": "90.0",
+      "Категория": "ДЕНЕЖНАЯ ПОЛИТИКА",
+      "Механизм / интерпретация": "Валюта ЦБ ↑, акции и цена облигаций ↓; ставка дисконтирования и дифференциал доходности растут",
+      "Событие / триггер": "Неожиданное повышение ключевой ставки: ФРС"
+    },
+    "roles": {
+      "evidence": [
+        "ref/FED"
+      ],
+      "opposite": [
+        "E/E0002"
+      ],
+      "place": [
+        "place/GEO:ISO:US"
+      ],
+      "quantity.expectation": [
+        "X/d0da0932dac626853644a827"
+      ],
+      "quantity.policy": [
+        "X/a922135e3ae528a66029787c"
+      ],
+      "scope": [
+        "scope/SCOPE:62CCC5776E2E4812"
+      ]
+    }
+  },
+  "X/a922135e3ae528a66029787c": {
+    "op": "template",
+    "p": {
+      "basis": "previous_decision",
+      "measure": "ключевая ставка",
+      "owner": "?owner",
+      "rule": "formal/1",
+      "scope": "SCOPE:62CCC5776E2E4812",
+      "series": "?series",
+      "time": "?time",
+      "unit": "bp",
+      "vintage": "v0.1",
+      "window": "?window"
+    },
+    "roles": {
+      "definition": [
+        "E/E0001",
+        "E/E0002"
+      ]
+    }
+  },
+  "X/d0da0932dac626853644a827": {
+    "op": "template",
+    "p": {
+      "basis": "pre_decision",
+      "measure": "ожидаемое изменение ставки",
+      "owner": "?owner",
+      "rule": "formal/1",
+      "scope": "SCOPE:62CCC5776E2E4812",
+      "series": "?series",
+      "time": "?time",
+      "unit": "bp",
+      "vintage": "v0.1",
+      "window": "?window"
+    },
+    "roles": {
+      "definition": [
+        "E/E0001",
+        "E/E0002"
+      ]
+    }
+  },
+  "ref/FED": {
+    "op": "ref",
+    "p": {
+      "cluster": "ref/FED",
+      "known": "2026-12-26T23:59:59Z",
+      "label": "Federal Reserve",
+      "origin": "4.4.1",
+      "role": "reference",
+      "rule": "reference/1",
+      "url": "https://www.federalreserve.gov/"
+    },
+    "raw": {
+      "Source_ID": "FED",
+      "URL": "https://www.federalreserve.gov/",
+      "Канал / доступ": "web / RSS / FRED",
+      "Организация / вход": "Federal Reserve",
+      "Статус проверки": "Справочный вход; API и актуальность маршрута не проверены индивидуально",
+      "Что мониторить": "FOMC, H.4.1, H.8, G.17; SOFR публикует NY Fed"
+    },
+    "roles": {}
+  },
+  "test/E/E0001/rate": {
+    "op": "bind",
+    "p": {
+      "in": {
+        "after": "bp",
+        "before": "bp",
+        "expected_change": "bp"
+      },
+      "nonnegative": [],
+      "origin": "interpretation",
+      "out": {
+        "actual": [
+          "difference",
+          "after",
+          "before"
+        ],
+        "surprise": [
+          "difference",
+          [
+            "difference",
+            "after",
+            "before"
+          ],
+          "expected_change"
+        ],
+        "test": [
+          "and",
+          [
+            "positive",
+            [
+              "difference",
+              "after",
+              "before"
+            ]
+          ],
+          [
+            "positive",
+            [
+              "difference",
+              [
+                "difference",
+                "after",
+                "before"
+              ],
+              "expected_change"
+            ]
+          ]
+        ]
+      },
+      "parts": {
+        "after": "policy",
+        "before": "policy",
+        "expected_change": "expectation"
+      },
+      "rule": "rate_surprise/1",
+      "types": {
+        "actual": "bp",
+        "surprise": "bp",
+        "test": "bool"
+      }
+    },
+    "roles": {
+      "after": [
+        "X/a922135e3ae528a66029787c"
+      ],
+      "before": [
+        "X/a922135e3ae528a66029787c"
+      ],
+      "expected_change": [
+        "X/d0da0932dac626853644a827"
+      ],
+      "subject": [
+        "E/E0001"
+      ]
+    }
+  }
+}

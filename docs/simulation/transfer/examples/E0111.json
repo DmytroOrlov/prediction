@@ -1,0 +1,185 @@
+{
+  "E/E0111": {
+    "op": "ref",
+    "p": {
+      "binding": "CONTEXT_ANCHOR",
+      "canonical": "E0111",
+      "cluster": "E0111",
+      "definition": "Слабый спрос на аукционе гособлигаций",
+      "direction": "UNPARSED",
+      "evidence": {
+        "cat/TREAS": "https://fiscaldata.treasury.gov/"
+      },
+      "flags": [
+        "occurrence_test"
+      ],
+      "geo_role": "MENTIONED_GEO",
+      "groups": [
+        "pair/PG_E0111"
+      ],
+      "has_test": true,
+      "kind": "event",
+      "known": "2026-12-26T23:59:59Z",
+      "label": "Слабый спрос на аукционе гособлигаций: UST США",
+      "locations": [
+        "GEO:ISO:US"
+      ],
+      "loss": "component_criteria",
+      "meaning": {
+        "action": "auction_demand",
+        "episode": false,
+        "mechanism_mentions": [
+          {
+            "marker": "↓",
+            "term": "Цена облигаций"
+          },
+          {
+            "marker": "↑",
+            "term": "доходность"
+          }
+        ],
+        "mode": "pattern",
+        "participants": [
+          "bidders"
+        ],
+        "subject": "Слабый спрос на аукционе гособлигаций"
+      },
+      "meaning_origin": "interpretation",
+      "meaning_rule": "participant/2",
+      "mechanism": "Цена облигаций ↓, доходность ↑; премия за размещение расширяется",
+      "opposite": "E0112",
+      "origin": "4.4.1",
+      "quality": "UNCALIBRATED|THRESHOLD_UNDEFINED|SOURCE_ENDPOINT_UNVERIFIED|ASSET_EXPOSURE_UNVERIFIED",
+      "raw_scope": "UST США",
+      "role": "concept",
+      "rule": "participant/2",
+      "scope": "SCOPE:7BE1B907F785ADBC",
+      "status": "HYPOTHESIS_ONLY",
+      "threshold": null,
+      "version": "v0.1",
+      "window": null
+    },
+    "raw": {
+      "Canonical_Event_ID": "E0111",
+      "Direction": "UNPARSED",
+      "Empirical_Annual_Rate": "",
+      "Event_ID": "E0111",
+      "Execution_Status": "HYPOTHESIS_ONLY",
+      "Frequency Score": "63.0",
+      "Frequency_Semantics": "EVENT_INTERVAL_PRIOR",
+      "Frequency_Status": "EXPERT_PRIOR",
+      "Graph_Roles": "ROOT",
+      "Impact Score": "58.0",
+      "Impact_Status": "EXPERT_PRIOR",
+      "Metric_or_Event": "Слабый спрос на аукционе гособлигаций",
+      "Node_Kind": "PRIMARY_EVENT",
+      "Opposite_ID": "E0112",
+      "Pair_Group_ID": "PG_E0111",
+      "Quality_Flags": "UNCALIBRATED|THRESHOLD_UNDEFINED|SOURCE_ENDPOINT_UNVERIFIED|ASSET_EXPOSURE_UNVERIFIED",
+      "Scenario_ID": "",
+      "Scope_Label_Raw": "UST США",
+      "Source_ID": "TREAS",
+      "State_Validity_Window": "",
+      "Threshold_Value": "",
+      "URL источника": "https://fiscaldata.treasury.gov/",
+      "Активы / экспозиция": "UST, USD",
+      "Версия": "v0.1",
+      "Интервал, дней": "14.0",
+      "Категория": "БЮДЖЕТ И ГОСДОЛГ",
+      "Механизм / интерпретация": "Цена облигаций ↓, доходность ↑; премия за размещение расширяется",
+      "Событие / триггер": "Слабый спрос на аукционе гособлигаций: UST США"
+    },
+    "roles": {
+      "evidence": [
+        "ref/TREAS"
+      ],
+      "opposite": [
+        "E/E0112"
+      ],
+      "place": [
+        "place/GEO:ISO:US"
+      ],
+      "quantity.demand": [
+        "X/2ec6ff7ce6fb17bb591bd22b"
+      ],
+      "scope": [
+        "scope/SCOPE:7BE1B907F785ADBC"
+      ]
+    }
+  },
+  "X/2ec6ff7ce6fb17bb591bd22b": {
+    "op": "template",
+    "p": {
+      "basis": "threshold",
+      "measure": "спрос на аукционе гособлигаций",
+      "owner": "?owner",
+      "rule": "formal/1",
+      "scope": "SCOPE:7BE1B907F785ADBC",
+      "series": "?series",
+      "time": "?time",
+      "unit": "?u",
+      "vintage": "v0.1",
+      "window": "?window"
+    },
+    "roles": {
+      "definition": [
+        "E/E0111",
+        "E/E0112"
+      ]
+    }
+  },
+  "ref/TREAS": {
+    "op": "ref",
+    "p": {
+      "cluster": "ref/TREAS",
+      "known": "2026-12-26T23:59:59Z",
+      "label": "US Treasury Fiscal Data",
+      "origin": "4.4.1",
+      "role": "reference",
+      "rule": "reference/1",
+      "url": "https://fiscaldata.treasury.gov/"
+    },
+    "raw": {
+      "Source_ID": "TREAS",
+      "URL": "https://fiscaldata.treasury.gov/",
+      "Канал / доступ": "web / API",
+      "Организация / вход": "US Treasury Fiscal Data",
+      "Статус проверки": "Справочный вход; API и актуальность маршрута не проверены индивидуально",
+      "Что мониторить": "Долговая статистика и аукционы; бюджетные решения — Congress/OMB"
+    },
+    "roles": {}
+  },
+  "test/E/E0111/demand": {
+    "op": "bind",
+    "p": {
+      "in": {
+        "demand": "?u",
+        "threshold": "?u"
+      },
+      "nonnegative": [],
+      "origin": "interpretation",
+      "out": {
+        "test": [
+          "below",
+          "demand",
+          "threshold"
+        ]
+      },
+      "parts": {
+        "demand": "demand"
+      },
+      "rule": "auction/1",
+      "types": {
+        "test": "bool"
+      }
+    },
+    "roles": {
+      "demand": [
+        "X/2ec6ff7ce6fb17bb591bd22b"
+      ],
+      "subject": [
+        "E/E0111"
+      ]
+    }
+  }
+}

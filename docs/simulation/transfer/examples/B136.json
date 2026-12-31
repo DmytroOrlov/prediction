@@ -1,0 +1,458 @@
+{
+  "B/B136@2026-12-26T02:24:49Z": {
+    "op": "needs",
+    "p": {
+      "check": "Проверить договор с генератором, право зачёта и годовую выработку. Годовой объём не определяет часовую доступную мощность.",
+      "cluster": "B136",
+      "evidence": {
+        "doc/CRUIE": "Пункт Renewable Energy requirement — порог, переходный срок и исключения для прежних схем поддержки.",
+        "doc/EIRV3": "С. 3 и раздел 2.2 — подтверждение плана оператором и начало отсчёта срока."
+      },
+      "family": "Дополнительность генерации",
+      "flags": [
+        "no_volume",
+        "check_access"
+      ],
+      "has_test": true,
+      "known": "2026-12-26T02:24:49Z",
+      "limit": "Не менее 80% годового спроса по истечении шести лет от подачи напряжения. Действуют ограничения на учёт проектов с поддержкой.",
+      "loss": "evidence_limit",
+      "meaning": {
+        "admitted_path": true,
+        "common_input": false,
+        "common_volume_established": false,
+        "evidence_terms": [
+          "limit"
+        ],
+        "minimum_share": {
+          "field": "limit",
+          "quote": "Не менее 80% годового спроса",
+          "unit": "%",
+          "value": 80
+        },
+        "mode": "allocation",
+        "numbers": [
+          {
+            "field": "limit",
+            "quote": "80%"
+          }
+        ],
+        "purpose": "historical_requirement",
+        "review": [
+          "access",
+          "quantity",
+          "contract"
+        ],
+        "stage_evidence": "план покрытия",
+        "status": "confirmed"
+      },
+      "meaning_origin": "interpretation",
+      "meaning_rule": "needs/2",
+      "origin": "M1",
+      "product": "Право присоединения нового ЦОД",
+      "rule": "needs/2",
+      "scope": "Ирландия, новые заявки EirGrid, максимум импорта от 10 МВА",
+      "sector": "Допуск",
+      "since": "2026-05-20",
+      "stage": "План покрытия годовой потребности",
+      "status": "confirmed",
+      "until": "2026-05-21",
+      "use": "Оператору требуется проверяемый план подключения дополнительной ирландской возобновляемой генерации."
+    },
+    "raw": {
+      "check": "Проверить договор с генератором, право зачёта и годовую выработку. Годовой объём не определяет часовую доступную мощность.",
+      "consumers": [
+        "IE-DC"
+      ],
+      "evidence": {
+        "CRUIE": "Пункт Renewable Energy requirement — порог, переходный срок и исключения для прежних схем поддержки.",
+        "EIRV3": "С. 3 и раздел 2.2 — подтверждение плана оператором и начало отсчёта срока."
+      },
+      "family": "Дополнительность генерации",
+      "id": "B136",
+      "limit": "Не менее 80% годового спроса по истечении шести лет от подачи напряжения. Действуют ограничения на учёт проектов с поддержкой.",
+      "product": "Право присоединения нового ЦОД",
+      "scope": "Ирландия, новые заявки EirGrid, максимум импорта от 10 МВА",
+      "sector": "Допуск",
+      "since": "2026-05-20",
+      "source": "IE-GREEN",
+      "stage": "План покрытия годовой потребности",
+      "status": "confirmed",
+      "until": "2026-05-21",
+      "use": "Оператору требуется проверяемый план подключения дополнительной ирландской возобновляемой генерации."
+    },
+    "roles": {
+      "evidence": [
+        "doc/CRUIE",
+        "doc/EIRV3"
+      ],
+      "input": [
+        "object/IE-GREEN"
+      ],
+      "user": [
+        "object/IE-DC"
+      ]
+    }
+  },
+  "B/B136@2026-12-26T11:48:00Z": {
+    "op": "needs",
+    "p": {
+      "check": "Проверить договор, выделение мощности, срок ввода и фактическую годовую выработку с учётом сетевых ограничений. Почасовая доступность этим не установлена.",
+      "cluster": "B136",
+      "evidence": {
+        "doc/CRU236": "§6.2.1, с. 106–107 — критерий от 1 МВА, 80% и начало отсчёта шести лет.",
+        "doc/CRUIE": "Пункт Renewable Energy requirement — порог, переходный срок и исключения для прежних схем поддержки.",
+        "doc/EIRV3": "§2.2, табл. 3, с. 10–11 — исключения и отчётность с седьмого года. §3.2, с. 17–18 — содержание декларации и письма генератора."
+      },
+      "family": "Дополнительность генерации",
+      "flags": [
+        "no_volume",
+        "check_access"
+      ],
+      "has_test": true,
+      "known": "2026-12-26T11:48:00Z",
+      "limit": "Минимум 80% годового спроса с седьмого года от подачи напряжения. Выпуск с поддержкой REFIT, RESS или ORESS исключён, полная замена установки требует отдельной проверки.",
+      "loss": "evidence_limit",
+      "meaning": {
+        "admitted_path": true,
+        "common_input": false,
+        "common_volume_established": false,
+        "evidence_terms": [
+          "alternative"
+        ],
+        "minimum_share": {
+          "field": "limit",
+          "quote": "Минимум 80% годового спроса",
+          "unit": "%",
+          "value": 80
+        },
+        "mode": "allocation",
+        "numbers": [
+          {
+            "field": "use",
+            "quote": "от 10 МВА"
+          },
+          {
+            "field": "use",
+            "quote": "от 1 МВА"
+          },
+          {
+            "field": "limit",
+            "quote": "Минимум 80%"
+          }
+        ],
+        "purpose": "historical_requirement",
+        "review": [
+          "access",
+          "quantity",
+          "time",
+          "contract"
+        ],
+        "stage_evidence": "план покрытия",
+        "status": "confirmed"
+      },
+      "meaning_origin": "interpretation",
+      "meaning_rule": "needs/2",
+      "origin": "M1",
+      "product": "Право присоединения нового ЦОД",
+      "rule": "needs/2",
+      "scope": "Ирландия, новые заявки EirGrid, максимум импорта от 10 МВА",
+      "sector": "Допуск",
+      "since": "2026-05-20",
+      "stage": "План покрытия годовой потребности",
+      "status": "confirmed",
+      "until": "2026-05-21",
+      "use": "Для рассматриваемых заявок ЦОД от 10 МВА нужен проверяемый план покрытия спроса дополнительной генерацией из ВИЭ в Ирландии. Это условие действует также для меньших заявок от 1 МВА."
+    },
+    "raw": {
+      "check": "Проверить договор, выделение мощности, срок ввода и фактическую годовую выработку с учётом сетевых ограничений. Почасовая доступность этим не установлена.",
+      "consumers": [
+        "IE-DC"
+      ],
+      "evidence": {
+        "CRU236": "§6.2.1, с. 106–107 — критерий от 1 МВА, 80% и начало отсчёта шести лет.",
+        "CRUIE": "Пункт Renewable Energy requirement — порог, переходный срок и исключения для прежних схем поддержки.",
+        "EIRV3": "§2.2, табл. 3, с. 10–11 — исключения и отчётность с седьмого года. §3.2, с. 17–18 — содержание декларации и письма генератора."
+      },
+      "family": "Дополнительность генерации",
+      "id": "B136",
+      "limit": "Минимум 80% годового спроса с седьмого года от подачи напряжения. Выпуск с поддержкой REFIT, RESS или ORESS исключён, полная замена установки требует отдельной проверки.",
+      "product": "Право присоединения нового ЦОД",
+      "recorded": "2026-12-26T11:48:00Z",
+      "scope": "Ирландия, новые заявки EirGrid, максимум импорта от 10 МВА",
+      "sector": "Допуск",
+      "since": "2026-05-20",
+      "source": "IE-GREEN",
+      "stage": "План покрытия годовой потребности",
+      "status": "confirmed",
+      "until": "2026-05-21",
+      "use": "Для рассматриваемых заявок ЦОД от 10 МВА нужен проверяемый план покрытия спроса дополнительной генерацией из ВИЭ в Ирландии. Это условие действует также для меньших заявок от 1 МВА."
+    },
+    "roles": {
+      "evidence": [
+        "doc/CRU236",
+        "doc/CRUIE",
+        "doc/EIRV3"
+      ],
+      "input": [
+        "object/IE-GREEN"
+      ],
+      "user": [
+        "object/IE-DC"
+      ]
+    }
+  },
+  "doc/CRU236": {
+    "op": "ref",
+    "p": {
+      "cluster": "doc/CRU236",
+      "kind": "primary",
+      "known": "2026-12-26T11:45:34Z",
+      "label": "CRU/2025236 — решение и предписание сетевым операторам Ирландии",
+      "origin": "M1",
+      "published": "2025-12-12",
+      "publisher": "CRU Ireland",
+      "role": "document",
+      "rule": "reference/1",
+      "url": "https://cruie-live-96ca64acab2247eca8a850a7e54b-5b34f62.divio-media.com/documents/CRU2025236_Large_Energy_User_connection_policy_decision_paper.pdf"
+    },
+    "raw": {
+      "id": "CRU236",
+      "kind": "primary",
+      "origin": "CRU Ireland",
+      "published": "2025-12-12",
+      "retrieved": "2026-12-26T11:45:34Z",
+      "title": "CRU/2025236 — решение и предписание сетевым операторам Ирландии",
+      "url": "https://cruie-live-96ca64acab2247eca8a850a7e54b-5b34f62.divio-media.com/documents/CRU2025236_Large_Energy_User_connection_policy_decision_paper.pdf"
+    },
+    "roles": {}
+  },
+  "doc/CRUIE": {
+    "op": "ref",
+    "p": {
+      "cluster": "doc/CRUIE",
+      "kind": "primary",
+      "known": "2026-12-26T02:24:49Z",
+      "label": "Решение о подключении новых центров обработки данных в Ирландии",
+      "origin": "M1",
+      "published": "2025-12-12",
+      "publisher": "CRU Ireland",
+      "role": "document",
+      "rule": "reference/1",
+      "url": "https://www.cru.ie/about-us/news/the-cru-publishes-its-decision-on-new-electricity-connection-policy-for-data-centres/"
+    },
+    "raw": {
+      "id": "CRUIE",
+      "kind": "primary",
+      "origin": "CRU Ireland",
+      "published": "2025-12-12",
+      "retrieved": "2026-12-26T02:24:49Z",
+      "title": "Решение о подключении новых центров обработки данных в Ирландии",
+      "url": "https://www.cru.ie/about-us/news/the-cru-publishes-its-decision-on-new-electricity-connection-policy-for-data-centres/"
+    },
+    "roles": {}
+  },
+  "doc/EIRV3": {
+    "op": "ref",
+    "p": {
+      "cluster": "doc/EIRV3",
+      "kind": "primary",
+      "known": "2026-12-26T02:24:49Z",
+      "label": "DCCOPP v3, порядок выдачи предложения о присоединении к передающей сети",
+      "origin": "M1",
+      "published": "2026-05-20",
+      "publisher": "EirGrid",
+      "role": "document",
+      "rule": "reference/1",
+      "url": "https://www.eirgrid.ie/sites/default/files/publications/Data-Centre-Connection-Offer-Process-and-Policy-V3-May-2026.pdf"
+    },
+    "raw": {
+      "id": "EIRV3",
+      "kind": "primary",
+      "origin": "EirGrid",
+      "published": "2026-05-20",
+      "retrieved": "2026-12-26T02:24:49Z",
+      "title": "DCCOPP v3, порядок выдачи предложения о присоединении к передающей сети",
+      "url": "https://www.eirgrid.ie/sites/default/files/publications/Data-Centre-Connection-Offer-Process-and-Policy-V3-May-2026.pdf"
+    },
+    "roles": {}
+  },
+  "map/B/B136@2026-12-26T02:24:49Z/0": {
+    "op": "match",
+    "p": {
+      "executable": false,
+      "limit": "энергетическое подключение не подтверждает резерв",
+      "origin": "interpretation",
+      "rule": "energy/1",
+      "status": "candidate",
+      "target": "E/E15048",
+      "witness": "цод план покрытия годовой потребности ирландия, новые заявки eirgrid, максимум импорта от 10 мва оператору требуется проверяемый план подключения дополнительной ирланд"
+    },
+    "roles": {
+      "case": [
+        "B/B136@2026-12-26T02:24:49Z"
+      ],
+      "concept": [
+        "E/E15048"
+      ]
+    }
+  },
+  "map/B/B136@2026-12-26T02:24:49Z/1": {
+    "op": "match",
+    "p": {
+      "executable": false,
+      "limit": "энергетическое подключение не подтверждает резерв",
+      "origin": "interpretation",
+      "rule": "energy/1",
+      "status": "candidate",
+      "target": "E/E15049",
+      "witness": "цод план покрытия годовой потребности ирландия, новые заявки eirgrid, максимум импорта от 10 мва оператору требуется проверяемый план подключения дополнительной ирланд"
+    },
+    "roles": {
+      "case": [
+        "B/B136@2026-12-26T02:24:49Z"
+      ],
+      "concept": [
+        "E/E15049"
+      ]
+    }
+  },
+  "map/B/B136@2026-12-26T11:48:00Z/0": {
+    "op": "match",
+    "p": {
+      "executable": false,
+      "limit": "энергетическое подключение не подтверждает резерв",
+      "origin": "interpretation",
+      "rule": "energy/1",
+      "status": "candidate",
+      "target": "E/E15048",
+      "witness": "цод план покрытия годовой потребности ирландия, новые заявки eirgrid, максимум импорта от 10 мва для рассматриваемых заявок цод от 10 мва нужен проверяемый план покрытия спроса дополнительной генерацией из виэ в ирланд"
+    },
+    "roles": {
+      "case": [
+        "B/B136@2026-12-26T11:48:00Z"
+      ],
+      "concept": [
+        "E/E15048"
+      ]
+    }
+  },
+  "map/B/B136@2026-12-26T11:48:00Z/1": {
+    "op": "match",
+    "p": {
+      "executable": false,
+      "limit": "энергетическое подключение не подтверждает резерв",
+      "origin": "interpretation",
+      "rule": "energy/1",
+      "status": "candidate",
+      "target": "E/E15049",
+      "witness": "цод план покрытия годовой потребности ирландия, новые заявки eirgrid, максимум импорта от 10 мва для рассматриваемых заявок цод от 10 мва нужен проверяемый план покрытия спроса дополнительной генерацией из виэ в ирланд"
+    },
+    "roles": {
+      "case": [
+        "B/B136@2026-12-26T11:48:00Z"
+      ],
+      "concept": [
+        "E/E15049"
+      ]
+    }
+  },
+  "test/B/B136@2026-12-26T02:24:49Z/annual": {
+    "op": "bind",
+    "p": {
+      "constants": {
+        "minimum": {
+          "n": 80,
+          "unit": "%"
+        }
+      },
+      "in": {
+        "additional": "bool",
+        "after_six_years": "bool",
+        "auditable": "bool",
+        "eligible": "%",
+        "minimum": "%"
+      },
+      "maximum": {
+        "eligible": 100
+      },
+      "nonnegative": [
+        "eligible",
+        "minimum"
+      ],
+      "origin": "interpretation",
+      "out": {
+        "test": [
+          "and",
+          "after_six_years",
+          "additional",
+          "auditable",
+          [
+            "at_least",
+            "eligible",
+            "minimum"
+          ]
+        ]
+      },
+      "parts": {},
+      "rule": "annual_share/1",
+      "types": {
+        "test": "bool"
+      }
+    },
+    "roles": {
+      "subject": [
+        "B/B136@2026-12-26T02:24:49Z"
+      ]
+    }
+  },
+  "test/B/B136@2026-12-26T11:48:00Z/annual": {
+    "op": "bind",
+    "p": {
+      "constants": {
+        "minimum": {
+          "n": 80,
+          "unit": "%"
+        }
+      },
+      "in": {
+        "additional": "bool",
+        "after_six_years": "bool",
+        "auditable": "bool",
+        "eligible": "%",
+        "minimum": "%"
+      },
+      "maximum": {
+        "eligible": 100
+      },
+      "nonnegative": [
+        "eligible",
+        "minimum"
+      ],
+      "origin": "interpretation",
+      "out": {
+        "test": [
+          "and",
+          "after_six_years",
+          "additional",
+          "auditable",
+          [
+            "at_least",
+            "eligible",
+            "minimum"
+          ]
+        ]
+      },
+      "parts": {},
+      "rule": "annual_share/1",
+      "types": {
+        "test": "bool"
+      }
+    },
+    "roles": {
+      "subject": [
+        "B/B136@2026-12-26T11:48:00Z"
+      ]
+    }
+  }
+}

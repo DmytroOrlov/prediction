@@ -1,0 +1,169 @@
+{
+  "B/B023@2026-12-26T01:40:48Z": {
+    "op": "needs",
+    "p": {
+      "check": "Уточнить категорию и разрешение по периоду. Проверить локальный выпуск и поставки из других стран до вывода о дефиците на фабрике.",
+      "cluster": "B023",
+      "evidence": {
+        "doc/METI19": "П. 2 и дата вступления в силу — исключение трёх позиций из общего разрешения.",
+        "doc/RIETI23": "Таблица 1, §4.1 и таблица 6 — исходные поставки и оценка эффекта по данным торговли за январь 2017 – май 2021."
+      },
+      "family": "Материалы для фабрик",
+      "flags": [
+        "no_volume",
+        "check_access"
+      ],
+      "has_test": true,
+      "known": "2026-12-26T01:40:48Z",
+      "limit": "Исследование таможенной статистики оценивает спад стоимости японского экспорта по направлению на 87,9% относительно контроля. Оценка охватывает товарную категорию, не только особо чистый продукт.",
+      "loss": "evidence_limit",
+      "meaning": {
+        "admitted_path": true,
+        "common_input": false,
+        "common_volume_established": false,
+        "evidence_terms": [
+          "exception",
+          "rights"
+        ],
+        "mode": "permission",
+        "numbers": [
+          {
+            "field": "limit",
+            "quote": "87,9%"
+          }
+        ],
+        "purpose": "historical_requirement",
+        "review": [
+          "access",
+          "time"
+        ],
+        "stage_evidence": "разрешени",
+        "status": "confirmed"
+      },
+      "meaning_origin": "interpretation",
+      "meaning_rule": "needs/2",
+      "origin": "M1",
+      "product": "Фтористый водород под экспортным контролем",
+      "rule": "needs/2",
+      "scope": "Япония → Республика Корея",
+      "sector": "Допуск",
+      "since": "2019-07-04",
+      "stage": "Разрешение на отгрузку",
+      "status": "confirmed",
+      "until": "2021-06-01",
+      "use": "С 4 июля 2019 для подпадающей категории поставок Япония потребовала индивидуальные разрешения."
+    },
+    "raw": {
+      "check": "Уточнить категорию и разрешение по периоду. Проверить локальный выпуск и поставки из других стран до вывода о дефиците на фабрике.",
+      "consumers": [
+        "KR-HF"
+      ],
+      "evidence": {
+        "METI19": "П. 2 и дата вступления в силу — исключение трёх позиций из общего разрешения.",
+        "RIETI23": "Таблица 1, §4.1 и таблица 6 — исходные поставки и оценка эффекта по данным торговли за январь 2017 – май 2021."
+      },
+      "family": "Материалы для фабрик",
+      "id": "B023",
+      "limit": "Исследование таможенной статистики оценивает спад стоимости японского экспорта по направлению на 87,9% относительно контроля. Оценка охватывает товарную категорию, не только особо чистый продукт.",
+      "product": "Фтористый водород под экспортным контролем",
+      "scope": "Япония → Республика Корея",
+      "sector": "Допуск",
+      "since": "2019-07-04",
+      "source": "JP-PERMIT",
+      "stage": "Разрешение на отгрузку",
+      "status": "confirmed",
+      "until": "2021-06-01",
+      "use": "С 4 июля 2019 для подпадающей категории поставок Япония потребовала индивидуальные разрешения."
+    },
+    "roles": {
+      "evidence": [
+        "doc/METI19",
+        "doc/RIETI23"
+      ],
+      "input": [
+        "object/JP-PERMIT"
+      ],
+      "user": [
+        "object/KR-HF"
+      ]
+    }
+  },
+  "doc/METI19": {
+    "op": "ref",
+    "p": {
+      "cluster": "doc/METI19",
+      "kind": "primary",
+      "known": "2026-12-26T01:40:48Z",
+      "label": "Изменение порядка лицензирования в Японии",
+      "origin": "M1",
+      "published": "2019-07-01",
+      "publisher": "METI",
+      "role": "document",
+      "rule": "reference/1",
+      "url": "https://www.meti.go.jp/policy/anpo/law_document/tutatu/190701_gaiyo.pdf"
+    },
+    "raw": {
+      "id": "METI19",
+      "kind": "primary",
+      "origin": "METI",
+      "published": "2019-07-01",
+      "retrieved": "2026-12-26T01:40:48Z",
+      "title": "Изменение порядка лицензирования в Японии",
+      "url": "https://www.meti.go.jp/policy/anpo/law_document/tutatu/190701_gaiyo.pdf"
+    },
+    "roles": {}
+  },
+  "doc/RIETI23": {
+    "op": "ref",
+    "p": {
+      "cluster": "doc/RIETI23",
+      "kind": "analysis",
+      "known": "2026-12-26T01:40:48Z",
+      "label": "RIETI 23-E-017, экспортный контроль и торговля",
+      "origin": "M1",
+      "published": "2023-03",
+      "publisher": "Makioka-Zhang",
+      "role": "document",
+      "rule": "reference/1",
+      "url": "https://www.rieti.go.jp/jp/publications/dp/23e017.pdf"
+    },
+    "raw": {
+      "id": "RIETI23",
+      "kind": "analysis",
+      "origin": "Makioka-Zhang",
+      "published": "2023-03",
+      "retrieved": "2026-12-26T01:40:48Z",
+      "title": "RIETI 23-E-017, экспортный контроль и торговля",
+      "url": "https://www.rieti.go.jp/jp/publications/dp/23e017.pdf"
+    },
+    "roles": {}
+  },
+  "test/B/B023@2026-12-26T01:40:48Z/permit": {
+    "op": "bind",
+    "p": {
+      "in": {
+        "granted": "bool",
+        "valid_for_request": "bool"
+      },
+      "nonnegative": [],
+      "origin": "interpretation",
+      "out": {
+        "test": [
+          "and",
+          "granted",
+          "valid_for_request"
+        ]
+      },
+      "parts": {},
+      "rule": "permission/1",
+      "types": {
+        "test": "bool"
+      }
+    },
+    "roles": {
+      "subject": [
+        "B/B023@2026-12-26T01:40:48Z"
+      ]
+    }
+  }
+}

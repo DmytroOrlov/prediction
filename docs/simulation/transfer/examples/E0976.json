@@ -1,0 +1,121 @@
+{
+  "E/E0976": {
+    "op": "ref",
+    "p": {
+      "binding": "MISSING_LABEL",
+      "canonical": "E0976",
+      "cluster": "E0976",
+      "definition": "Ускоренный коллапс крупного ледникового барьера",
+      "direction": "UNPARSED",
+      "evidence": {
+        "cat/SCI": "https://www.crossref.org/"
+      },
+      "flags": [
+        "occurrence_test"
+      ],
+      "geo_role": "NONE",
+      "groups": [
+        "pair/PG_E0976",
+        "scenario/E0976"
+      ],
+      "has_test": false,
+      "kind": "scenario",
+      "known": "2026-12-26T23:59:59Z",
+      "label": "Ускоренный коллапс крупного ледникового барьера",
+      "locations": [],
+      "loss": "component_criteria",
+      "meaning": {
+        "action": "acceleration",
+        "episode": false,
+        "mechanism_mentions": [
+          {
+            "marker": "↓",
+            "term": "прибрежная недвижимость и страховщики"
+          }
+        ],
+        "mode": "scenario",
+        "participants": [
+          "?participant"
+        ],
+        "subject": "Ускоренный коллапс крупного ледникового барьера",
+        "underlying_process": "коллапс крупного ледникового барьера"
+      },
+      "meaning_origin": "interpretation",
+      "meaning_rule": "participant/2",
+      "mechanism": "прибрежная недвижимость и страховщики ↓; возрастает долгосрочный риск затопления активов",
+      "opposite": "",
+      "origin": "4.4.1",
+      "quality": "UNCALIBRATED|THRESHOLD_UNDEFINED|SOURCE_ENDPOINT_UNVERIFIED|ASSET_EXPOSURE_UNVERIFIED|SCENARIO_SCOPE_REVIEW|NO_UNCONDITIONAL_RATE|SCOPE_NOT_EXPLICIT",
+      "raw_scope": "",
+      "role": "concept",
+      "rule": "participant/2",
+      "scope": "SCOPE:E3B0C44298FC1C14",
+      "status": "HYPOTHESIS_ONLY",
+      "threshold": null,
+      "version": "v0.1",
+      "window": null
+    },
+    "raw": {
+      "Canonical_Event_ID": "E0976",
+      "Direction": "UNPARSED",
+      "Empirical_Annual_Rate": "",
+      "Event_ID": "E0976",
+      "Execution_Status": "HYPOTHESIS_ONLY",
+      "Frequency Score": "22.0",
+      "Frequency_Semantics": "RARE_SCENARIO_PRIOR",
+      "Frequency_Status": "EXPERT_PRIOR",
+      "Graph_Roles": "ROOT",
+      "Impact Score": "94.0",
+      "Impact_Status": "EXPERT_PRIOR",
+      "Metric_or_Event": "Ускоренный коллапс крупного ледникового барьера",
+      "Node_Kind": "RARE_SCENARIO",
+      "Opposite_ID": "",
+      "Pair_Group_ID": "PG_E0976",
+      "Quality_Flags": "UNCALIBRATED|THRESHOLD_UNDEFINED|SOURCE_ENDPOINT_UNVERIFIED|ASSET_EXPOSURE_UNVERIFIED|SCENARIO_SCOPE_REVIEW|NO_UNCONDITIONAL_RATE|SCOPE_NOT_EXPLICIT",
+      "Scenario_ID": "E0976",
+      "Scope_Label_Raw": "",
+      "Source_ID": "SCI",
+      "State_Validity_Window": "",
+      "Threshold_Value": "",
+      "URL источника": "https://www.crossref.org/",
+      "Активы / экспозиция": "прибрежная недвижимость и страховщики",
+      "Версия": "v0.1",
+      "Интервал, дней": "365000.0",
+      "Категория": "СИСТЕМНЫЕ И ЭКСТРЕМАЛЬНЫЕ СОБЫТИЯ",
+      "Механизм / интерпретация": "прибрежная недвижимость и страховщики ↓; возрастает долгосрочный риск затопления активов",
+      "Событие / триггер": "Ускоренный коллапс крупного ледникового барьера"
+    },
+    "roles": {
+      "evidence": [
+        "ref/SCI"
+      ],
+      "scenario": [
+        "E/E0976"
+      ],
+      "scope": [
+        "scope/SCOPE:E3B0C44298FC1C14"
+      ]
+    }
+  },
+  "ref/SCI": {
+    "op": "ref",
+    "p": {
+      "cluster": "ref/SCI",
+      "known": "2026-12-26T23:59:59Z",
+      "label": "Crossref / научные публикации",
+      "origin": "4.4.1",
+      "role": "reference",
+      "rule": "reference/1",
+      "url": "https://www.crossref.org/"
+    },
+    "raw": {
+      "Source_ID": "SCI",
+      "URL": "https://www.crossref.org/",
+      "Канал / доступ": "API / web",
+      "Организация / вход": "Crossref / научные публикации",
+      "Статус проверки": "Справочный вход; API и актуальность маршрута не проверены индивидуально",
+      "Что мониторить": "Публикации, независимая репликация, технические отчёты и данные коммерческой валидации; одного пресс-релиза недостаточно"
+    },
+    "roles": {}
+  }
+}

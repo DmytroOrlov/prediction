@@ -1,0 +1,126 @@
+{
+  "L/L14346": {
+    "op": "signal",
+    "p": {
+      "activation": "PREDICTOR_ONLY",
+      "cluster": "L14346",
+      "condition": "Только значимая доля импортных промежуточных товаров; не считать причинностью",
+      "context": "SAME_ANCHOR_SET",
+      "effect": "+",
+      "evidence": {
+        "cat/STAT2": "L14346"
+      },
+      "family": "",
+      "flags": [
+        "no_calibration",
+        "no_guard"
+      ],
+      "has_test": false,
+      "hours": [
+        "168",
+        "2160"
+      ],
+      "known": "2026-12-26T23:59:59Z",
+      "lag": [
+        "HOURS_EXACT",
+        "168",
+        "2160",
+        "ч"
+      ],
+      "loss": "atomic",
+      "meaning": {
+        "components": "material_imported_input_share",
+        "guard_grade": "atomic",
+        "purpose": "information_only",
+        "symmetric": false
+      },
+      "meaning_origin": "interpretation",
+      "meaning_rule": "clauses/1",
+      "orientation": "DIRECTED",
+      "origin": "4.4.1",
+      "pair": "",
+      "policy": "BLOCK_PENDING_TEST",
+      "quality": "UNCALIBRATED|CONDITION_NOT_EXECUTABLE|SOURCE_ENDPOINT_UNVERIFIED|SCOPE_REVIEW_REQUIRED|DIRECTION_PRIOR",
+      "review": {
+        "Conditional_upstream_Link_ID": "",
+        "Evidence_status": "UNVERIFIED",
+        "Legacy_sign_role": "",
+        "Mechanism": "Цены производителей и импортные дефляторы могут отражать общий внешний ценовой шок",
+        "Metric_slope_sign_prior": "",
+        "Mirror_Link_ID": "",
+        "Normalization_status": "OUT_OF_SCOPE_NONCAUSAL",
+        "Rule_ID": "R431B0009",
+        "Sign_differs_from_legacy": "",
+        "Test_status": "NOT_RUN"
+      },
+      "root": "",
+      "route": "REGISTRY_ONLY",
+      "rule": "clauses/1",
+      "sign": "+",
+      "sign_role": "SIGNAL_ONLY",
+      "status": "HYPOTHESIS_ONLY",
+      "subtype": "LEADING_SIGNAL_V0431B",
+      "timing": "FORWARD"
+    },
+    "raw": {
+      "Activation_Semantics": "PREDICTOR_ONLY",
+      "Baseline_Probability": "",
+      "Calibration_Test": "Out-of-sample predictive lift; no causal propagation",
+      "Condition": "Только значимая доля импортных промежуточных товаров; не считать причинностью",
+      "Conditional_Probability": "",
+      "Effect": "+",
+      "Effect_Coefficient": "",
+      "Execution_Status": "HYPOTHESIS_ONLY",
+      "From_Event_ID": "E8185",
+      "Lag_Encoding": "HOURS_EXACT",
+      "Lag_max": "2160",
+      "Lag_max_hours": "2160",
+      "Lag_min": "168",
+      "Lag_min_hours": "168",
+      "Lag_unit": "ч",
+      "Link_ID": "L14346",
+      "Metric_Effect_Sign": "+",
+      "Orientation": "DIRECTED",
+      "Quality_Flags": "UNCALIBRATED|CONDITION_NOT_EXECUTABLE|SOURCE_ENDPOINT_UNVERIFIED|SCOPE_REVIEW_REQUIRED|DIRECTION_PRIOR",
+      "Relation_Class": "PREDICTOR",
+      "Relation_Type": "LEADING_SIGNAL_V0431B",
+      "Root_Event_ID": "",
+      "Source_ID": "STAT2",
+      "Target_Link_ID": "",
+      "Temporal_Mode": "FORWARD",
+      "To_Event_ID": "E8441"
+    },
+    "roles": {
+      "evidence": [
+        "ref/STAT2"
+      ],
+      "x": [
+        "E/E8185"
+      ],
+      "y": [
+        "E/E8441"
+      ]
+    }
+  },
+  "ref/STAT2": {
+    "op": "ref",
+    "p": {
+      "cluster": "ref/STAT2",
+      "known": "2026-12-26T23:59:59Z",
+      "label": "Национальное статистическое ведомство / OECD",
+      "origin": "4.4.1",
+      "role": "reference",
+      "rule": "reference/1",
+      "url": "https://data-explorer.oecd.org/"
+    },
+    "raw": {
+      "Source_ID": "STAT2",
+      "URL": "https://data-explorer.oecd.org/",
+      "Канал / доступ": "web / API",
+      "Организация / вход": "Национальное статистическое ведомство / OECD",
+      "Статус проверки": "Справочный вход, точный ряд не проверен",
+      "Что мониторить": "Официальная статистика; OECD агрегирует; оперативный сигнал — первичный релиз страны"
+    },
+    "roles": {}
+  }
+}

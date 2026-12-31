@@ -1,0 +1,134 @@
+{
+  "L/L01935": {
+    "op": "cause",
+    "p": {
+      "activation": "EVENT_ACTIVATION_UNKNOWN",
+      "cluster": "L01935",
+      "condition": "Новая политика зависит от режима и контрактов",
+      "context": "UNRESOLVED_ENDPOINT",
+      "effect": "±",
+      "evidence": {
+        "cat/GOV": "L01935"
+      },
+      "family": "",
+      "flags": [
+        "no_calibration",
+        "no_guard",
+        "anchor"
+      ],
+      "has_test": false,
+      "hours": [
+        "",
+        ""
+      ],
+      "known": "2026-12-26T23:59:59Z",
+      "lag": [
+        "CALENDAR_MONTHS",
+        "0.0",
+        "12.0",
+        "мес."
+      ],
+      "loss": "controls",
+      "meaning": {
+        "components": [
+          "and",
+          "regime",
+          "contracts"
+        ],
+        "guard_grade": "review",
+        "purpose": "possible_consequence",
+        "symmetric": false
+      },
+      "meaning_origin": "interpretation",
+      "meaning_rule": "clauses/1",
+      "orientation": "DIRECTED",
+      "origin": "4.4.1",
+      "pair": "",
+      "policy": "BLOCK_PENDING_TEST",
+      "quality": "UNCALIBRATED|CONDITION_NOT_EXECUTABLE|SOURCE_ENDPOINT_UNVERIFIED|CALENDAR_ANCHOR_REQUIRED|METRIC_SIGN_UNRESOLVED",
+      "review": {
+        "Conditional_upstream_Link_ID": "",
+        "Evidence_status": "UNVERIFIED",
+        "Legacy_sign_role": "CONDITIONAL_TARGET_DIRECTION",
+        "Mechanism": "",
+        "Metric_slope_sign_prior": "",
+        "Mirror_Link_ID": "",
+        "Normalization_status": "CONDITIONAL_TARGET_BLOCKED",
+        "Rule_ID": "",
+        "Sign_differs_from_legacy": "NO",
+        "Test_status": "NOT_RUN"
+      },
+      "root": "E0968",
+      "route": "REGISTRY_ONLY",
+      "rule": "clauses/1",
+      "sign": "±",
+      "sign_role": "CONDITIONAL_TARGET_DIRECTION",
+      "status": "HYPOTHESIS_ONLY",
+      "subtype": "CAUSAL_V02",
+      "timing": "FORWARD"
+    },
+    "raw": {
+      "Activation_Semantics": "EVENT_ACTIVATION_UNKNOWN",
+      "Baseline_Probability": "",
+      "Calibration_Test": "P(B|A,regime), baseline, lift, эффект метрики",
+      "Condition": "Новая политика зависит от режима и контрактов",
+      "Conditional_Probability": "",
+      "Effect": "±",
+      "Effect_Coefficient": "",
+      "Execution_Status": "HYPOTHESIS_ONLY",
+      "From_Event_ID": "E0968",
+      "Lag_Encoding": "CALENDAR_MONTHS",
+      "Lag_max": "12.0",
+      "Lag_max_hours": "",
+      "Lag_min": "0.0",
+      "Lag_min_hours": "",
+      "Lag_unit": "мес.",
+      "Link_ID": "L01935",
+      "Metric_Effect_Sign": "±",
+      "Orientation": "DIRECTED",
+      "Quality_Flags": "UNCALIBRATED|CONDITION_NOT_EXECUTABLE|SOURCE_ENDPOINT_UNVERIFIED|CALENDAR_ANCHOR_REQUIRED|METRIC_SIGN_UNRESOLVED",
+      "Relation_Class": "CAUSAL_CANDIDATE",
+      "Relation_Type": "CAUSAL_V02",
+      "Root_Event_ID": "E0968",
+      "Source_ID": "GOV",
+      "Target_Link_ID": "",
+      "Temporal_Mode": "FORWARD",
+      "To_Event_ID": "E2904"
+    },
+    "roles": {
+      "evidence": [
+        "ref/GOV"
+      ],
+      "root": [
+        "E/E0968"
+      ],
+      "x": [
+        "E/E0968"
+      ],
+      "y": [
+        "E/E2904"
+      ]
+    }
+  },
+  "ref/GOV": {
+    "op": "ref",
+    "p": {
+      "cluster": "ref/GOV",
+      "known": "2026-12-26T23:59:59Z",
+      "label": "Национальные правительства / официальные вестники",
+      "origin": "4.4.1",
+      "role": "reference",
+      "rule": "reference/1",
+      "url": "https://www.govinfo.gov/"
+    },
+    "raw": {
+      "Source_ID": "GOV",
+      "URL": "https://www.govinfo.gov/",
+      "Канал / доступ": "web / API где доступно",
+      "Организация / вход": "Национальные правительства / официальные вестники",
+      "Статус проверки": "Справочный вход; API и актуальность маршрута не проверены индивидуально",
+      "Что мониторить": "Принятые законы, бюджеты, решения; URL пример США, для каждой страны нужен локальный портал"
+    },
+    "roles": {}
+  }
+}

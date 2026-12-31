@@ -1,0 +1,135 @@
+{
+  "B/B035@2026-12-26T01:46:52Z": {
+    "op": "needs",
+    "p": {
+      "check": "Сравнить дату появления одобренной смеси с покрытием запасом. Сезонность, налоги и сборы также влияют на розничную цену.",
+      "cluster": "B035",
+      "evidence": {
+        "doc/CAL25": "Разделы special blend и infrastructure — рецепт, узкий круг и импорт из Индии и Республики Корея.",
+        "doc/CEC19": "Абзацы petroleum island и California specification — способ доставки и ограничение быстрой замены."
+      },
+      "family": "Топливо Калифорнии",
+      "flags": [
+        "no_volume",
+        "check_time"
+      ],
+      "has_test": false,
+      "known": "2026-12-26T01:46:52Z",
+      "limit": "В центры переработки у Лос-Анджелеса и залива Сан-Франциско нет прямых трубопроводов от внешних НПЗ. Подвоз дополнительной партии морем может занять недели.",
+      "loss": "evidence_limit",
+      "meaning": {
+        "admitted_path": true,
+        "common_input": false,
+        "common_volume_established": false,
+        "evidence_terms": [
+          "limit"
+        ],
+        "mode": "requirement",
+        "numbers": [],
+        "purpose": "historical_requirement",
+        "review": [
+          "time",
+          "inventory"
+        ],
+        "stage_evidence": "",
+        "status": "confirmed"
+      },
+      "meaning_origin": "interpretation",
+      "meaning_rule": "needs/2",
+      "origin": "M1",
+      "product": "Автомобильный бензин",
+      "rule": "needs/2",
+      "scope": "Калифорния, рынок пополнения запасов",
+      "sector": "Нефть и газ",
+      "since": "2019-05-15",
+      "stage": "Соответствие рецептуре штата",
+      "status": "confirmed",
+      "until": "2025-05-06",
+      "use": "Особую смесь для Калифорнии выпускает ограниченная часть внешних НПЗ. Основной источник — местные предприятия."
+    },
+    "raw": {
+      "check": "Сравнить дату появления одобренной смеси с покрытием запасом. Сезонность, налоги и сборы также влияют на розничную цену.",
+      "consumers": [
+        "CA-GASOLINE"
+      ],
+      "evidence": {
+        "CAL25": "Разделы special blend и infrastructure — рецепт, узкий круг и импорт из Индии и Республики Корея.",
+        "CEC19": "Абзацы petroleum island и California specification — способ доставки и ограничение быстрой замены."
+      },
+      "family": "Топливо Калифорнии",
+      "id": "B035",
+      "limit": "В центры переработки у Лос-Анджелеса и залива Сан-Франциско нет прямых трубопроводов от внешних НПЗ. Подвоз дополнительной партии морем может занять недели.",
+      "product": "Автомобильный бензин",
+      "scope": "Калифорния, рынок пополнения запасов",
+      "sector": "Нефть и газ",
+      "since": "2019-05-15",
+      "source": "CA-BLEND",
+      "stage": "Соответствие рецептуре штата",
+      "status": "confirmed",
+      "until": "2025-05-06",
+      "use": "Особую смесь для Калифорнии выпускает ограниченная часть внешних НПЗ. Основной источник — местные предприятия."
+    },
+    "roles": {
+      "evidence": [
+        "doc/CAL25",
+        "doc/CEC19"
+      ],
+      "input": [
+        "object/CA-BLEND"
+      ],
+      "user": [
+        "object/CA-GASOLINE"
+      ]
+    }
+  },
+  "doc/CAL25": {
+    "op": "ref",
+    "p": {
+      "cluster": "doc/CAL25",
+      "kind": "analysis",
+      "known": "2026-12-26T01:46:52Z",
+      "label": "Формирование цен на калифорнийский бензин",
+      "origin": "M1",
+      "published": "2025-05-05",
+      "publisher": "EIA",
+      "role": "document",
+      "rule": "reference/1",
+      "url": "https://www.eia.gov/todayinenergy/detail.php?id=65184"
+    },
+    "raw": {
+      "id": "CAL25",
+      "kind": "analysis",
+      "origin": "EIA",
+      "published": "2025-05-05",
+      "retrieved": "2026-12-26T01:46:52Z",
+      "title": "Формирование цен на калифорнийский бензин",
+      "url": "https://www.eia.gov/todayinenergy/detail.php?id=65184"
+    },
+    "roles": {}
+  },
+  "doc/CEC19": {
+    "op": "ref",
+    "p": {
+      "cluster": "doc/CEC19",
+      "kind": "primary",
+      "known": "2026-12-26T01:46:52Z",
+      "label": "Калифорния, меморандум о ценах бензина",
+      "origin": "M1",
+      "published": "2019-05-15",
+      "publisher": "CEC",
+      "role": "document",
+      "rule": "reference/1",
+      "url": "https://efiling.energy.ca.gov/GetDocument.aspx?DocumentContentId=78511&tn=244450"
+    },
+    "raw": {
+      "id": "CEC19",
+      "kind": "primary",
+      "origin": "CEC",
+      "published": "2019-05-15",
+      "retrieved": "2026-12-26T01:46:52Z",
+      "title": "Калифорния, меморандум о ценах бензина",
+      "url": "https://efiling.energy.ca.gov/GetDocument.aspx?DocumentContentId=78511&tn=244450"
+    },
+    "roles": {}
+  }
+}

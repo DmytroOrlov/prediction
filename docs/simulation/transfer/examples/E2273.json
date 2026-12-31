@@ -1,0 +1,274 @@
+{
+  "E/E2273": {
+    "op": "ref",
+    "p": {
+      "binding": "UNRESOLVED_OR_NON_GEO",
+      "canonical": "E2273",
+      "cluster": "E2271",
+      "definition": "Объём выпуска конечной электроники, ограниченный чипами",
+      "direction": "UP",
+      "evidence": {
+        "cat/EDGAR2": "https://www.sec.gov/edgar/search/"
+      },
+      "flags": [
+        "threshold",
+        "owner",
+        "unit",
+        "window",
+        "base"
+      ],
+      "geo_role": "NONE",
+      "groups": [
+        "pair/PG_E2271"
+      ],
+      "has_test": true,
+      "kind": "change",
+      "known": "2026-12-26T23:59:59Z",
+      "label": "Существенный рост — Объём выпуска конечной электроники, ограниченный чипами: Передовые логические чипы",
+      "locations": [],
+      "loss": "",
+      "meaning": {
+        "detection_basis": "?base",
+        "direction": "UP",
+        "measurement": "Объём выпуска конечной электроники, ограниченный чипами",
+        "mechanism_mentions": [
+          {
+            "marker": "↑",
+            "term": "OEM"
+          },
+          {
+            "marker": "↑",
+            "term": "спрос на комплектующие"
+          }
+        ],
+        "observation_required": true,
+        "phenomenon": "change",
+        "threshold_policy": "unspecified"
+      },
+      "meaning_origin": "interpretation",
+      "meaning_rule": "change/1",
+      "mechanism": "OEM ↑ при росте выпуска; спрос на комплектующие ↑ Рост показателя: базовый канал из предыдущего столбца.",
+      "opposite": "E2271",
+      "origin": "4.4.1",
+      "quality": "UNCALIBRATED|THRESHOLD_UNDEFINED|SOURCE_ENDPOINT_UNVERIFIED|ASSET_EXPOSURE_UNVERIFIED",
+      "raw_scope": "Передовые логические чипы",
+      "role": "concept",
+      "rule": "change/1",
+      "scope": "SCOPE:A5BF20766C88C7E4",
+      "status": "HYPOTHESIS_ONLY",
+      "threshold": null,
+      "version": "v0.2",
+      "window": null
+    },
+    "raw": {
+      "Canonical_Event_ID": "E2273",
+      "Direction": "UP",
+      "Empirical_Annual_Rate": "",
+      "Event_ID": "E2273",
+      "Execution_Status": "HYPOTHESIS_ONLY",
+      "Frequency Score": "57.0",
+      "Frequency_Semantics": "EVENT_INTERVAL_PRIOR",
+      "Frequency_Status": "EXPERT_PRIOR",
+      "Graph_Roles": "CAUSAL_TARGET",
+      "Impact Score": "65.0",
+      "Impact_Status": "EXPERT_PRIOR",
+      "Metric_or_Event": "Объём выпуска конечной электроники, ограниченный чипами",
+      "Node_Kind": "METRIC_CHANGE",
+      "Opposite_ID": "E2271",
+      "Pair_Group_ID": "PG_E2271",
+      "Quality_Flags": "UNCALIBRATED|THRESHOLD_UNDEFINED|SOURCE_ENDPOINT_UNVERIFIED|ASSET_EXPOSURE_UNVERIFIED",
+      "Scenario_ID": "",
+      "Scope_Label_Raw": "Передовые логические чипы",
+      "Source_ID": "EDGAR2",
+      "State_Validity_Window": "",
+      "Threshold_Value": "",
+      "URL источника": "https://www.sec.gov/edgar/search/",
+      "Активы / экспозиция": "TSMC, foundries",
+      "Версия": "v0.2",
+      "Интервал, дней": "60.0",
+      "Категория": "ТЕХНОЛОГИИ И ПРОМЫШЛЕННОСТЬ",
+      "Механизм / интерпретация": "OEM ↑ при росте выпуска; спрос на комплектующие ↑ Рост показателя: базовый канал из предыдущего столбца.",
+      "Событие / триггер": "Существенный рост — Объём выпуска конечной электроники, ограниченный чипами: Передовые логические чипы"
+    },
+    "roles": {
+      "evidence": [
+        "ref/EDGAR2"
+      ],
+      "opposite": [
+        "E/E2271"
+      ],
+      "quantity.measure": [
+        "X/b3016488acf8fc4e4b323d5c"
+      ],
+      "scope": [
+        "scope/SCOPE:A5BF20766C88C7E4"
+      ]
+    }
+  },
+  "X/b3016488acf8fc4e4b323d5c": {
+    "op": "template",
+    "p": {
+      "basis": "?base",
+      "measure": "объём выпуска конечной электроники, ограниченный чипами",
+      "owner": "?owner",
+      "rule": "formal/1",
+      "scope": "SCOPE:A5BF20766C88C7E4",
+      "series": "?series",
+      "time": "?time",
+      "unit": "?u",
+      "unit_hint": "",
+      "vintage": "v0.2",
+      "window": "?window"
+    },
+    "roles": {
+      "definition": [
+        "E/E2271",
+        "E/E2273"
+      ]
+    }
+  },
+  "ref/EDGAR2": {
+    "op": "ref",
+    "p": {
+      "cluster": "ref/EDGAR2",
+      "known": "2026-12-26T23:59:59Z",
+      "label": "SEC EDGAR / IR соответствующего эмитента",
+      "origin": "4.4.1",
+      "role": "reference",
+      "rule": "reference/1",
+      "url": "https://www.sec.gov/edgar/search/"
+    },
+    "raw": {
+      "Source_ID": "EDGAR2",
+      "URL": "https://www.sec.gov/edgar/search/",
+      "Канал / доступ": "web / API / IR",
+      "Организация / вход": "SEC EDGAR / IR соответствующего эмитента",
+      "Статус проверки": "Веб-вход проверен 2026-12-10; метрики и coverage не проверены",
+      "Что мониторить": "10-Q, 10-K, 8-K, 6-K; для других эмитентов — локальный раскрывающий регулятор, IR"
+    },
+    "roles": {}
+  },
+  "test/E/E2273/change": {
+    "op": "bind",
+    "p": {
+      "in": {
+        "base": "?u",
+        "now": "?u",
+        "threshold": "?u"
+      },
+      "nonnegative": [
+        "threshold"
+      ],
+      "origin": "interpretation",
+      "out": {
+        "delta": [
+          "difference",
+          "now",
+          "base"
+        ],
+        "direction": [
+          "positive",
+          [
+            "difference",
+            "now",
+            "base"
+          ]
+        ],
+        "test": [
+          "above",
+          [
+            "difference",
+            "now",
+            "base"
+          ],
+          "threshold"
+        ]
+      },
+      "parts": {
+        "base": "measure",
+        "now": "measure"
+      },
+      "rule": "change/1",
+      "types": {
+        "delta": "?u",
+        "direction": "bool",
+        "test": "bool"
+      }
+    },
+    "roles": {
+      "base": [
+        "X/b3016488acf8fc4e4b323d5c"
+      ],
+      "now": [
+        "X/b3016488acf8fc4e4b323d5c"
+      ],
+      "subject": [
+        "E/E2273"
+      ]
+    }
+  },
+  "test/E/E2273/relative": {
+    "op": "bind",
+    "p": {
+      "in": {
+        "base": "?u",
+        "cutoff_pct": "%",
+        "now": "?u"
+      },
+      "nonnegative": [
+        "cutoff_pct"
+      ],
+      "origin": "interpretation",
+      "out": {
+        "percent_change": [
+          "percent",
+          "now",
+          "base"
+        ],
+        "test": [
+          "and",
+          [
+            "above",
+            [
+              "abs",
+              [
+                "percent",
+                "now",
+                "base"
+              ]
+            ],
+            "cutoff_pct"
+          ],
+          [
+            "positive",
+            [
+              "percent",
+              "now",
+              "base"
+            ]
+          ]
+        ]
+      },
+      "parts": {
+        "base": "measure",
+        "now": "measure"
+      },
+      "rule": "relative/1",
+      "types": {
+        "percent_change": "%",
+        "test": "bool"
+      }
+    },
+    "roles": {
+      "base": [
+        "X/b3016488acf8fc4e4b323d5c"
+      ],
+      "now": [
+        "X/b3016488acf8fc4e4b323d5c"
+      ],
+      "subject": [
+        "E/E2273"
+      ]
+    }
+  }
+}

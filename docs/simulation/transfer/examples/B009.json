@@ -1,0 +1,158 @@
+{
+  "B/B009@2026-12-26T01:31:54Z": {
+    "op": "needs",
+    "p": {
+      "check": "Следить за уровнем и балансом отбора, а не только за Эль-Ниньо. По одному сезону нельзя заключить об устойчивом климатическом тренде.",
+      "cluster": "B007",
+      "evidence": {
+        "doc/ACP48": "С. 1, наблюдения бассейна — в октябре осадки на 41% ниже обычного и продолжалось снижение уровня озера.",
+        "doc/WWA24": "Введение, рис. 1b CHIRPS и Main findings — независимая оценка сезонного дефицита осадков и вклада в уровень, неоднозначность тренда."
+      },
+      "family": "Панамский канал",
+      "flags": [
+        "no_volume",
+        "check_specifics"
+      ],
+      "has_test": false,
+      "known": "2026-12-26T01:31:54Z",
+      "limit": "Дефицит притока снижал доступный запас даже при высоком стартовом уровне. Расход городов и потери сети влияли одновременно.",
+      "loss": "evidence_limit",
+      "meaning": {
+        "admitted_path": true,
+        "common_input": false,
+        "common_volume_established": false,
+        "evidence_terms": [
+          "alternative",
+          "joint"
+        ],
+        "mode": "supply",
+        "numbers": [
+          {
+            "field": "use",
+            "quote": "2023 года"
+          }
+        ],
+        "purpose": "historical_requirement",
+        "review": [],
+        "stage_evidence": "приток",
+        "status": "confirmed"
+      },
+      "meaning_origin": "interpretation",
+      "meaning_rule": "needs/2",
+      "origin": "M1",
+      "product": "Пополнение Гатуна",
+      "rule": "needs/2",
+      "scope": "Бассейн канала, Панама",
+      "sector": "Вода",
+      "since": "2023-05-01",
+      "stage": "Сезонный приток",
+      "status": "confirmed",
+      "until": "2024-01-01",
+      "use": "Водосбор питает резервуар. В семь из восьми месяцев сезона дождей 2023 года осадки были ниже нормы."
+    },
+    "raw": {
+      "check": "Следить за уровнем и балансом отбора, а не только за Эль-Ниньо. По одному сезону нельзя заключить об устойчивом климатическом тренде.",
+      "consumers": [
+        "GATUN"
+      ],
+      "evidence": {
+        "ACP48": "С. 1, наблюдения бассейна — в октябре осадки на 41% ниже обычного и продолжалось снижение уровня озера.",
+        "WWA24": "Введение, рис. 1b CHIRPS и Main findings — независимая оценка сезонного дефицита осадков и вклада в уровень, неоднозначность тренда."
+      },
+      "family": "Панамский канал",
+      "id": "B009",
+      "limit": "Дефицит притока снижал доступный запас даже при высоком стартовом уровне. Расход городов и потери сети влияли одновременно.",
+      "product": "Пополнение Гатуна",
+      "scope": "Бассейн канала, Панама",
+      "sector": "Вода",
+      "since": "2023-05-01",
+      "source": "PCW-RAIN",
+      "stage": "Сезонный приток",
+      "status": "confirmed",
+      "until": "2024-01-01",
+      "use": "Водосбор питает резервуар. В семь из восьми месяцев сезона дождей 2023 года осадки были ниже нормы."
+    },
+    "roles": {
+      "evidence": [
+        "doc/ACP48",
+        "doc/WWA24"
+      ],
+      "input": [
+        "object/PCW-RAIN"
+      ],
+      "user": [
+        "object/GATUN"
+      ]
+    }
+  },
+  "doc/ACP48": {
+    "op": "ref",
+    "p": {
+      "cluster": "doc/ACP48",
+      "kind": "primary",
+      "known": "2026-12-26T01:31:54Z",
+      "label": "Извещение A-48-2023",
+      "origin": "M1",
+      "published": "2023-10-30",
+      "publisher": "ACP",
+      "role": "document",
+      "rule": "reference/1",
+      "url": "https://pancanal.com/wp-content/uploads/2023/01/ADV48-2023-Reduction-in-Transits-Due-to-the-Ongoing-Deficit-in-Precipitation-in-the-Canal-Watershed.pdf"
+    },
+    "raw": {
+      "id": "ACP48",
+      "kind": "primary",
+      "origin": "ACP",
+      "published": "2023-10-30",
+      "retrieved": "2026-12-26T01:31:54Z",
+      "title": "Извещение A-48-2023",
+      "url": "https://pancanal.com/wp-content/uploads/2023/01/ADV48-2023-Reduction-in-Transits-Due-to-the-Ongoing-Deficit-in-Precipitation-in-the-Canal-Watershed.pdf"
+    },
+    "roles": {}
+  },
+  "doc/WWA24": {
+    "op": "ref",
+    "p": {
+      "cluster": "doc/WWA24",
+      "kind": "analysis",
+      "known": "2026-12-26T01:31:54Z",
+      "label": "Гидрологический разбор Эль-Ниньо и спроса на воду Панамы",
+      "origin": "M1",
+      "published": "2024-05-01",
+      "publisher": "WWA",
+      "role": "document",
+      "rule": "reference/1",
+      "url": "https://www.worldweatherattribution.org/low-water-levels-in-panama-canal-due-to-increasing-demand-exacerbated-by-el-nino-event/"
+    },
+    "raw": {
+      "id": "WWA24",
+      "kind": "analysis",
+      "origin": "WWA",
+      "published": "2024-05-01",
+      "retrieved": "2026-12-26T01:31:54Z",
+      "title": "Гидрологический разбор Эль-Ниньо и спроса на воду Панамы",
+      "url": "https://www.worldweatherattribution.org/low-water-levels-in-panama-canal-due-to-increasing-demand-exacerbated-by-el-nino-event/"
+    },
+    "roles": {}
+  },
+  "map/B/B009@2026-12-26T01:31:54Z/0": {
+    "op": "match",
+    "p": {
+      "executable": false,
+      "limit": "тождество места, ограничение не место",
+      "origin": "interpretation",
+      "rule": "named_place/1",
+      "status": "context",
+      "target": "place/GEO:AREA:PANAMA",
+      "witness": "Панамский канал"
+    },
+    "roles": {
+      "case": [
+        "B/B009@2026-12-26T01:31:54Z"
+      ],
+      "concept": [
+        "place/GEO:AREA:PANAMA"
+      ]
+    }
+  }
+}

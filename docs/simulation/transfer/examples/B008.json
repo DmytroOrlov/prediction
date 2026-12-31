@@ -1,0 +1,236 @@
+{
+  "B/B008@2026-12-26T01:31:54Z": {
+    "op": "needs",
+    "p": {
+      "check": "Проверить действующее извещение, класс и период торгов. Водосбережение и осадка меняют доступный режим. Слоты не равны фактическим проходам.",
+      "cluster": "B007",
+      "evidence": {
+        "doc/ACP48": "С. 1 и заключение — связь числа окон с уровнем озера и мерами экономии.",
+        "doc/ACP54": "С. 1, таблица и с. 3, приоритеты — пересмотр после прогноза уровня и сроки конкурсов.",
+        "doc/EIA24": "Абзац об открытых окнах в январе и данные Vortexa — объём СУГ через канал вырос на 12% к декабрю.",
+        "doc/WWA24": "Введение, рис. 1 и Main findings — потребность шлюзов в воде, альтернативные нагрузки на водохранилище."
+      },
+      "family": "Панамский канал",
+      "flags": [
+        "no_volume",
+        "check_access"
+      ],
+      "has_test": false,
+      "known": "2026-12-26T01:31:54Z",
+      "limit": "После снижения уровня ACP сократила бронь и пересмотрела лимиты при более благоприятном прогнозе. С 16 января для Neopanamax предусмотрено 7 окон.",
+      "loss": "evidence_limit",
+      "meaning": {
+        "admitted_path": true,
+        "common_input": false,
+        "common_volume_established": false,
+        "evidence_terms": [
+          "limit"
+        ],
+        "mode": "supply",
+        "numbers": [
+          {
+            "field": "limit",
+            "quote": "7 окон"
+          }
+        ],
+        "purpose": "historical_requirement",
+        "review": [
+          "access",
+          "time"
+        ],
+        "stage_evidence": "обеспечени",
+        "status": "confirmed"
+      },
+      "meaning_origin": "interpretation",
+      "meaning_rule": "needs/2",
+      "origin": "M1",
+      "product": "Транзит Neopanamax",
+      "rule": "needs/2",
+      "scope": "Панама, система Гатун",
+      "sector": "Вода",
+      "since": "2023-11-01",
+      "stage": "Обеспечение водой при шлюзовании",
+      "status": "confirmed",
+      "until": "2024-02-01",
+      "use": "Уровень и прогноз воды в Гатуне ограничивают число окон. Воду также используют жители."
+    },
+    "raw": {
+      "check": "Проверить действующее извещение, класс и период торгов. Водосбережение и осадка меняют доступный режим. Слоты не равны фактическим проходам.",
+      "consumers": [
+        "NEO"
+      ],
+      "evidence": {
+        "ACP48": "С. 1 и заключение — связь числа окон с уровнем озера и мерами экономии.",
+        "ACP54": "С. 1, таблица и с. 3, приоритеты — пересмотр после прогноза уровня и сроки конкурсов.",
+        "EIA24": "Абзац об открытых окнах в январе и данные Vortexa — объём СУГ через канал вырос на 12% к декабрю.",
+        "WWA24": "Введение, рис. 1 и Main findings — потребность шлюзов в воде, альтернативные нагрузки на водохранилище."
+      },
+      "family": "Панамский канал",
+      "id": "B008",
+      "limit": "После снижения уровня ACP сократила бронь и пересмотрела лимиты при более благоприятном прогнозе. С 16 января для Neopanamax предусмотрено 7 окон.",
+      "product": "Транзит Neopanamax",
+      "scope": "Панама, система Гатун",
+      "sector": "Вода",
+      "since": "2023-11-01",
+      "source": "GATUN",
+      "stage": "Обеспечение водой при шлюзовании",
+      "status": "confirmed",
+      "until": "2024-02-01",
+      "use": "Уровень и прогноз воды в Гатуне ограничивают число окон. Воду также используют жители."
+    },
+    "roles": {
+      "evidence": [
+        "doc/ACP48",
+        "doc/ACP54",
+        "doc/EIA24",
+        "doc/WWA24"
+      ],
+      "input": [
+        "object/GATUN"
+      ],
+      "user": [
+        "object/NEO"
+      ]
+    }
+  },
+  "doc/ACP48": {
+    "op": "ref",
+    "p": {
+      "cluster": "doc/ACP48",
+      "kind": "primary",
+      "known": "2026-12-26T01:31:54Z",
+      "label": "Извещение A-48-2023",
+      "origin": "M1",
+      "published": "2023-10-30",
+      "publisher": "ACP",
+      "role": "document",
+      "rule": "reference/1",
+      "url": "https://pancanal.com/wp-content/uploads/2023/01/ADV48-2023-Reduction-in-Transits-Due-to-the-Ongoing-Deficit-in-Precipitation-in-the-Canal-Watershed.pdf"
+    },
+    "raw": {
+      "id": "ACP48",
+      "kind": "primary",
+      "origin": "ACP",
+      "published": "2023-10-30",
+      "retrieved": "2026-12-26T01:31:54Z",
+      "title": "Извещение A-48-2023",
+      "url": "https://pancanal.com/wp-content/uploads/2023/01/ADV48-2023-Reduction-in-Transits-Due-to-the-Ongoing-Deficit-in-Precipitation-in-the-Canal-Watershed.pdf"
+    },
+    "roles": {}
+  },
+  "doc/ACP54": {
+    "op": "ref",
+    "p": {
+      "cluster": "doc/ACP54",
+      "kind": "primary",
+      "known": "2026-12-26T01:31:54Z",
+      "label": "Извещение A-54-2023",
+      "origin": "M1",
+      "published": "2023-12-15",
+      "publisher": "ACP",
+      "role": "document",
+      "rule": "reference/1",
+      "url": "https://pancanal.com/wp-content/uploads/2023/01/ADV54-2023-Increase-in-the-Number-of-Booking-Slots-in-the-Panamax-and-Neopanamax-Locks-and-Other-Modifications-to-the-Transit-Reservation-System.pdf"
+    },
+    "raw": {
+      "id": "ACP54",
+      "kind": "primary",
+      "origin": "ACP",
+      "published": "2023-12-15",
+      "retrieved": "2026-12-26T01:31:54Z",
+      "title": "Извещение A-54-2023",
+      "url": "https://pancanal.com/wp-content/uploads/2023/01/ADV54-2023-Increase-in-the-Number-of-Booking-Slots-in-the-Panamax-and-Neopanamax-Locks-and-Other-Modifications-to-the-Transit-Reservation-System.pdf"
+    },
+    "roles": {}
+  },
+  "doc/EIA24": {
+    "op": "ref",
+    "p": {
+      "cluster": "doc/EIA24",
+      "kind": "analysis",
+      "known": "2026-12-26T01:31:54Z",
+      "label": "Потоки энергоносителей из США через Панаму в январе",
+      "origin": "M1",
+      "published": "2024-02-21",
+      "publisher": "EIA",
+      "role": "document",
+      "rule": "reference/1",
+      "url": "https://www.eia.gov/todayinenergy/detail.php?id=61443"
+    },
+    "raw": {
+      "id": "EIA24",
+      "kind": "analysis",
+      "origin": "EIA",
+      "published": "2024-02-21",
+      "retrieved": "2026-12-26T01:31:54Z",
+      "title": "Потоки энергоносителей из США через Панаму в январе",
+      "url": "https://www.eia.gov/todayinenergy/detail.php?id=61443"
+    },
+    "roles": {}
+  },
+  "doc/WWA24": {
+    "op": "ref",
+    "p": {
+      "cluster": "doc/WWA24",
+      "kind": "analysis",
+      "known": "2026-12-26T01:31:54Z",
+      "label": "Гидрологический разбор Эль-Ниньо и спроса на воду Панамы",
+      "origin": "M1",
+      "published": "2024-05-01",
+      "publisher": "WWA",
+      "role": "document",
+      "rule": "reference/1",
+      "url": "https://www.worldweatherattribution.org/low-water-levels-in-panama-canal-due-to-increasing-demand-exacerbated-by-el-nino-event/"
+    },
+    "raw": {
+      "id": "WWA24",
+      "kind": "analysis",
+      "origin": "WWA",
+      "published": "2024-05-01",
+      "retrieved": "2026-12-26T01:31:54Z",
+      "title": "Гидрологический разбор Эль-Ниньо и спроса на воду Панамы",
+      "url": "https://www.worldweatherattribution.org/low-water-levels-in-panama-canal-due-to-increasing-demand-exacerbated-by-el-nino-event/"
+    },
+    "roles": {}
+  },
+  "map/B/B008@2026-12-26T01:31:54Z/0": {
+    "op": "match",
+    "p": {
+      "executable": false,
+      "limit": "тот же проход, окно не гарантирует рейс",
+      "origin": "interpretation",
+      "rule": "passage/1",
+      "status": "applies",
+      "target": "E/E0527",
+      "witness": "панамский канал транзит neopanamax"
+    },
+    "roles": {
+      "case": [
+        "B/B008@2026-12-26T01:31:54Z"
+      ],
+      "concept": [
+        "E/E0527"
+      ]
+    }
+  },
+  "map/B/B008@2026-12-26T01:31:54Z/1": {
+    "op": "match",
+    "p": {
+      "executable": false,
+      "limit": "тождество места, ограничение не место",
+      "origin": "interpretation",
+      "rule": "named_place/1",
+      "status": "context",
+      "target": "place/GEO:AREA:PANAMA",
+      "witness": "Панамский канал"
+    },
+    "roles": {
+      "case": [
+        "B/B008@2026-12-26T01:31:54Z"
+      ],
+      "concept": [
+        "place/GEO:AREA:PANAMA"
+      ]
+    }
+  }
+}

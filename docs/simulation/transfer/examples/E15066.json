@@ -1,0 +1,176 @@
+{
+  "E/E15066": {
+    "op": "ref",
+    "p": {
+      "baseline": "Последнее доступное состояние правового акта или подтверждённого эпизода",
+      "binding": "CONTEXT_ANCHOR",
+      "canonical": "E15066",
+      "cluster": "E15066",
+      "definition": "Одновременная недоступность двух независимых энергосистем с потерей трансграничной поддержки",
+      "detection": "Подтвердить оба компонента, пересечение периода воздействия и общую экспозицию; не считать независимость доказанной; исключить двойной счёт компонентных событий; направление OCCURRENCE",
+      "direction": "OCCURRENCE",
+      "evidence": {
+        "cat/POWER": "https://transparency.entsoe.eu/"
+      },
+      "family": "F4220165",
+      "flags": [
+        "simultaneous"
+      ],
+      "geo_role": "MENTIONED_GEO",
+      "groups": [
+        "scenario/F4220165"
+      ],
+      "has_test": true,
+      "integration": "UNLINKED_REVIEW",
+      "kind": "scenario",
+      "known": "2026-12-26T23:59:59Z",
+      "label": "Одновременная недоступность двух независимых энергосистем с потерей трансграничной поддержки: Северная Америка: соседние балансирующие зоны",
+      "locations": [
+        "GEO:AREA:NORTH_AMERICA"
+      ],
+      "loss": "component_criteria",
+      "meaning": {
+        "action": "unclassified",
+        "constituents": [
+          "system_1",
+          "system_2",
+          "lost_interchange"
+        ],
+        "episode": false,
+        "mode": "scenario",
+        "participants": [
+          "?participant"
+        ],
+        "subject": "Одновременная недоступность двух независимых энергосистем с потерей трансграничной поддержки"
+      },
+      "meaning_origin": "interpretation",
+      "meaning_rule": "joint/1",
+      "mechanism": "снижает возможность взаимного резервирования и увеличивает каскадные потери; условно, при прочих равных; контекст: Северная Америка: соседние балансирующие зоны",
+      "opposite": "",
+      "origin": "4.4.1",
+      "quality": "UNCALIBRATED|SCOPE_UNVERIFIED|SOURCE_SERIES_UNVERIFIED|ASSET_EXPOSURE_UNVERIFIED|UNLINKED_V0422|THRESHOLD_UNCALIBRATED|JOINT_RATE_NOT_ESTIMATED",
+      "raw_scope": "Северная Америка: соседние балансирующие зоны",
+      "role": "concept",
+      "rule": "joint/1",
+      "scope": "SCOPE:9A4B74E9B39537A8",
+      "status": "HYPOTHESIS_ONLY",
+      "threshold": null,
+      "unit_hint": "подтверждённый эпизод",
+      "version": "v0.4.2.2",
+      "window": null
+    },
+    "raw": {
+      "Canonical_Event_ID": "E15066",
+      "Direction": "OCCURRENCE",
+      "Empirical_Annual_Rate": "",
+      "Event_ID": "E15066",
+      "Execution_Status": "HYPOTHESIS_ONLY",
+      "Frequency Score": "41",
+      "Frequency_Semantics": "EVENT_INTERVAL_PRIOR",
+      "Frequency_Status": "EXPERT_PRIOR",
+      "Graph_Roles": "UNLINKED_V0422",
+      "Impact Score": "92",
+      "Impact_Status": "EXPERT_PRIOR",
+      "Metric_or_Event": "Одновременная недоступность двух независимых энергосистем с потерей трансграничной поддержки",
+      "Node_Kind": "RARE_SCENARIO",
+      "Opposite_ID": "",
+      "Pair_Group_ID": "",
+      "Quality_Flags": "UNCALIBRATED|SCOPE_UNVERIFIED|SOURCE_SERIES_UNVERIFIED|ASSET_EXPOSURE_UNVERIFIED|UNLINKED_V0422|THRESHOLD_UNCALIBRATED|JOINT_RATE_NOT_ESTIMATED",
+      "Scenario_ID": "F4220165",
+      "Scope_Label_Raw": "Северная Америка: соседние балансирующие зоны",
+      "Source_ID": "POWER",
+      "State_Validity_Window": "",
+      "Threshold_Value": "",
+      "URL источника": "https://transparency.entsoe.eu/",
+      "Активы / экспозиция": "электроэнергия, промышленность, страхование",
+      "Версия": "v0.4.2.2",
+      "Интервал, дней": "3650",
+      "Категория": "СИСТЕМНЫЕ И ЭКСТРЕМАЛЬНЫЕ СОБЫТИЯ",
+      "Механизм / интерпретация": "снижает возможность взаимного резервирования и увеличивает каскадные потери; условно, при прочих равных; контекст: Северная Америка: соседние балансирующие зоны",
+      "Событие / триггер": "Одновременная недоступность двух независимых энергосистем с потерей трансграничной поддержки: Северная Америка: соседние балансирующие зоны"
+    },
+    "roles": {
+      "evidence": [
+        "ref/POWER"
+      ],
+      "family": [
+        "family/F4220165"
+      ],
+      "place": [
+        "place/GEO:AREA:NORTH_AMERICA"
+      ],
+      "scenario": [
+        "family/F4220165"
+      ],
+      "scope": [
+        "scope/SCOPE:9A4B74E9B39537A8"
+      ]
+    }
+  },
+  "ref/POWER": {
+    "op": "ref",
+    "p": {
+      "cluster": "ref/POWER",
+      "known": "2026-12-26T23:59:59Z",
+      "label": "ENTSO-E Transparency Platform",
+      "origin": "4.4.1",
+      "role": "reference",
+      "rule": "reference/1",
+      "url": "https://transparency.entsoe.eu/"
+    },
+    "raw": {
+      "Source_ID": "POWER",
+      "URL": "https://transparency.entsoe.eu/",
+      "Канал / доступ": "web / API с регистрацией",
+      "Организация / вход": "ENTSO-E Transparency Platform",
+      "Статус проверки": "Справочный вход; API и актуальность маршрута не проверены индивидуально",
+      "Что мониторить": "Генерация, нагрузка, outages, межсистемные потоки ЕС"
+    },
+    "roles": {}
+  },
+  "test/E/E15066/joint": {
+    "op": "bind",
+    "p": {
+      "in": {
+        "a_end": "instant",
+        "a_start": "instant",
+        "b_end": "instant",
+        "b_start": "instant",
+        "common_exposure": "bool",
+        "distinct": "bool",
+        "lost_interchange": "bool",
+        "system_1": "bool",
+        "system_2": "bool"
+      },
+      "nonnegative": [],
+      "origin": "interpretation",
+      "out": {
+        "test": [
+          "and",
+          "system_1",
+          "system_2",
+          "lost_interchange",
+          "common_exposure",
+          "distinct",
+          [
+            "overlap",
+            "a_start",
+            "a_end",
+            "b_start",
+            "b_end"
+          ]
+        ]
+      },
+      "parts": {},
+      "rule": "joint_failure/1",
+      "types": {
+        "test": "bool"
+      }
+    },
+    "roles": {
+      "subject": [
+        "E/E15066"
+      ]
+    }
+  }
+}
