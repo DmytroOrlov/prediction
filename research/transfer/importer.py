@@ -15,6 +15,7 @@ from .relations import dependency, link
 from .matching import align
 from .refine import improve
 from .conditions import downstream
+from .arithmetic import compile_rule
 from .storage import digest, stamp, write, load
 
 EXTRA = ("families_all_expansion", "detection_all_expansion", "data_dictionary",
@@ -211,5 +212,7 @@ def generate(folder, variant):
     gc.collect()
     tables, catalogs = read_layers()
     facts, groups = convert((d, core, grouping), variant, tables)
+    for rule in catalogs["rule"]:
+        facts["spec/" + rule["rule_id"]]["p"]["arithmetic"] = compile_rule(rule)
     return dict(schema="X008/1", base=SNAPSHOT, snapshot=STAMP, variant=variant, source=meta,
                 control=previous, facts=facts, groups=groups, layers=tables, catalogs=catalogs)

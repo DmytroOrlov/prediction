@@ -1,0 +1,63 @@
+{
+  "version": "X008-1",
+  "status": "учебное",
+  "known": "2026-12-26T23:59:59Z",
+  "balance": "spec/R31-013",
+  "basis": "Comparable receipt before use, other R31-013 terms zero. Daily plan resets. No probability.",
+  "line": {
+    "owner": "training/assembly",
+    "stock": "E/E6224",
+    "output": "E/E2271",
+    "modifier": "L/L07208",
+    "unit": "part",
+    "norm": 1,
+    "delay": 0,
+    "plan": 100,
+    "days": 14,
+    "preparation": [4, 6],
+    "mode": "divisible"
+  },
+  "forward": {
+    "opening_days": "2",
+    "arrival_share": "4/5",
+    "loss_range": ["1/10", "3/10"]
+  },
+  "observation": {
+    "status": "учебное наблюдение",
+    "source": "S3, условие дополнительной проверки",
+    "first_miss": 11,
+    "known_arrival_share": "4/5"
+  },
+  "supply": {
+    "on": "2021-11-03",
+    "assume_snapshot_days": 7,
+    "owner": "training/drink",
+    "unit": "kg",
+    "plan": 10,
+    "capacity": 12,
+    "packages": 12,
+    "norm": 2,
+    "initial": 24,
+    "larger_stock": 44,
+    "orders": [
+      {"via": "object/NIP-UK", "max": 20, "delay": 1, "start": 1},
+      {"via": "object/NIP-RES", "max": 12, "delay": 1, "start": 2}
+    ],
+    "pools": [
+      {"at": "object/CF-CO2", "max": 24, "held": 4, "unit": "kg", "kind": "physical"},
+      {"at": "training/outside", "max": 12, "held": 0, "unit": "kg", "kind": "physical"}
+    ],
+    "local_right": {"at": "object/AL-UK", "max": 12, "unit": "kg", "kind": "share"},
+    "episode": {"key": "training/strike", "pattern": "E/E0581", "start": 2, "end": 5},
+    "reports": [{"key": "a", "about": "training/strike"}, {"key": "b", "about": "training/strike"}],
+    "effect": {"on": "object/CF-CO2", "episode": "training/strike", "ceiling": 0},
+    "counterfactual": {"fact": "B/B093", "replace_input": "training/outside"}
+  },
+  "mixed": {
+    "on": "2023-12-05",
+    "definition": "E/E0527",
+    "consumer": "object/US-LPG",
+    "ordinary_demand": 7,
+    "alternative_daily_limit": 7
+  }
+}
