@@ -29,7 +29,7 @@ def bound_x(g, src, role, owner, unit, time, base, version):
     return dict(template=template_id, binding=binding, key=stamp(address(p, binding)))
 
 
-def run_line(g, scenario, opening_days, loss, *, plan=None, horizon=None):
+def run_line(g, scenario, opening_days, loss, *, plan=None, horizon=None, reserve_start=None):
     """S3. An observation is deliberately not an argument to the forward operator."""
     p = scenario["line"]
     check(p["mode"] == "divisible" and p["delay"] == 0, "only receipts before use")
@@ -38,6 +38,9 @@ def run_line(g, scenario, opening_days, loss, *, plan=None, horizon=None):
     plan = number(p["plan"] if plan is None else plan)
     check(n > 0 and 0 <= rate <= 1 and plan > 0 and opening_days >= 0 and
           type(days) is int and days > 0, "S3 domain")
+    if reserve_start is not None:
+        natural(reserve_start, True)
+        natural(p["reserve"]["amount"])
     stock_id, output_id = p["stock"], p["output"]
     matrix = g.relation(p["modifier"])
     check(matrix["op"] == "modify" and matrix["endpoints"] == [stock_id, output_id], "modifier address")
@@ -52,6 +55,8 @@ def run_line(g, scenario, opening_days, loss, *, plan=None, horizon=None):
     results, total, first = [], 0, None
     for t in range(1, days + 1):
         sent = need * (1 - rate)
+        if reserve_start is not None and t >= reserve_start:
+            sent += p["reserve"]["amount"]
         output = min(plan, (stock + sent) / n)
         closing = close(spec, stock, sent, n * output)
         comparison = g.test("test/" + output_id + "/change",
@@ -90,6 +95,9 @@ def range_check(g, scenario):
 def first_miss_study(g, known_design, observation):
     """One inequality, no search. Input design does not contain the control opening or output."""
     check(set(known_design) == {"line", "balance", "version", "status"}, "unexpected information")
+    check(set(known_design["line"]) == {"days", "plan", "norm", "unit", "mode", "owner", "reference",
+          "preparation", "delay", "stock", "output", "modifier"}, "unexpected line parameter")
+    check(observation["status"] == "учебное наблюдение", "observation provenance")
     check(set(observation) == {"status", "source", "first_miss", "known_arrival_share"},
           "expected the first miss only")
     day = observation["first_miss"]
@@ -128,6 +136,99 @@ def trial(g, scenario, on, uid, change):
     branch.rows = {**g.rows, key: record}
     # All paths in this branch are recomputed by Slice directly from roles.
     return branch.slice(scenario["known"], on)
+
+
+def allocate(spec, days, jobs, orders, limits, stop):
+    """One allocator and one ledger for the discrete teaching cases. Priority is an input."""
+    natural(days, True)
+    for cap in limits.values():
+        check(natural(cap["held"]) <= natural(cap["max"]), "held")
+    if stop:
+        check(stop["on"] in limits and natural(stop["start"], True) < natural(stop["end"], True),
+              "inactive or unknown effect")
+        natural(stop["ceiling"])
+    balances, rows = {}, {}
+    for customer, item in jobs.items():
+        balances[customer] = natural(item["initial"])
+        rows[customer] = []
+        for attr in ("norm", "capacity", "plan", "packages"):
+            natural(item[attr], attr == "norm")
+    ranks, missing, resources = set(), set(), defaultdict(set)
+    for order in orders:
+        who, pool = order["to"], order["pool"]
+        check(who in jobs and natural(order["rank"]) not in ranks, "job and strict priority required")
+        ranks.add(order["rank"])
+        natural(order["max"])
+        natural(order["delay"])
+        natural(order["start"], True)
+        accounts = [pool, *order.get("shares", [])]
+        check(len(set(accounts)) == len(accounts), "repeated limit")
+        for at in accounts:
+            if at is None:
+                missing.add(who)
+            else:
+                check(at in limits, ("unknown physical address", at))
+                resources[at].add(who)
+    # Unresolved exposure contaminates only the component of known competitors.
+    while any(group & missing and group - missing for group in resources.values()):
+        for group in resources.values():
+            if group & missing:
+                missing.update(group)
+    for who in missing:
+        rows[who] = None
+    queue = {who: defaultdict(int) for who in jobs}
+    for t in range(1, days+1):
+        available = {}
+        for at, cap in limits.items():
+            ceiling = cap["max"]
+            if stop and stop["on"] == at and stop["start"] <= t < stop["end"]:
+                ceiling = min(ceiling, stop["ceiling"])
+            available[at] = max(0, ceiling - cap["held"])
+        demand = {who: j["plan"] * j["norm"] for who, j in jobs.items()}
+        sent = defaultdict(list)
+        for order in sorted(orders, key=lambda x: x["rank"]):
+            who = order["to"]
+            if who in missing:
+                continue
+            accounts = [order["pool"], *order.get("shares", [])]
+            flow = min(demand[who], order["max"], *(available[a] for a in accounts)) if t >= order["start"] else 0
+            for at in accounts:
+                available[at] -= flow
+            demand[who] -= flow
+            sent[who].append(flow)
+            if flow:
+                queue[who][t + order["delay"]] += flow
+        for who, j in jobs.items():
+            if who in missing:
+                continue
+            accepted = queue[who].pop(t, 0)
+            stock = balances[who]
+            out = min(j["plan"], j["capacity"], j["packages"], (stock + accepted) // j["norm"])
+            end = close(spec, stock, accepted, out * j["norm"])
+            transit = sum(queue[who].values())
+            before = rows[who][-1]["transit"] if rows[who] else 0
+            check(end + transit == stock + before + sum(sent[who]) - out * j["norm"], ("balance", who, t))
+            rows[who].append(dict(day=t, opening=stock, sent=sent[who], receipts=accepted, closing=end,
+                                  output=out, transit=transit, due=sorted([d, q] for d, q in queue[who].items())))
+            balances[who] = end
+    return dict(daily=rows, totals={w: sum(r["output"] for r in data) if data else None
+                                    for w, data in rows.items()})
+
+
+def customers(g, scenario, config, reverse=False, gain=False):
+    """Independent synthetic consumers, no crosswalk to historical products."""
+    spec = g.rows[scenario["balance"]]["p"]["arithmetic"]
+    jobs = deepcopy(config["jobs"])
+    orders = deepcopy(config["orders"])
+    limits = {k: {"max": v, "held": 0} for k, v in config["pools"].items()}
+    if reverse:
+        top = max(o["rank"] for o in orders)
+        for order in orders:
+            order["rank"] = top - order["rank"]
+    if gain:
+        option = config["demand_case"]
+        jobs[option["job"]]["plan"] = option["plan"]
+    return allocate(spec, config["days"], jobs, orders, limits, config["stop"])
 
 
 def shipments(g, scenario, *, stopped, switch=False, larger=False, share=False):
@@ -184,32 +285,15 @@ def shipments(g, scenario, *, stopped, switch=False, larger=False, share=False):
     check(active_rights == set(rights), "unbound share")
     if stopped:
         check(effects["on"] in {r["pool"] for r in routes}, "unused effect")
-    stock = natural(d["larger_stock"] if larger else d["initial"])
-    plan, norm = natural(d["plan"], True), natural(d["norm"], True)
-    receipts, rows = defaultdict(int), []
-    for t in range(1, days + 1):
-        available = {}
-        for at, pool in pools.items():
-            cap = pool["max"]
-            if stopped and at == effects["on"] and ep["start"] <= t < ep["end"]:
-                cap = min(cap, effects["ceiling"])
-            available[at] = max(0, cap-pool["held"])
-        available.update({k: x["max"] for k, x in rights.items()})
-        demand, sent = plan * norm, []
-        for order, route in zip(d["orders"], routes):
-            accounts = [route["pool"], *route["shares"]]
-            flow = min(demand, order["max"], *(available[x] for x in accounts)) if t >= order["start"] else 0
-            demand -= flow
-            for account in accounts:
-                available[account] -= flow
-            receipts[t + order["delay"]] += flow
-            sent.append(flow)
-        accepted = receipts.pop(t, 0)
-        out = min(plan, natural(d["capacity"]), natural(d["packages"]), (stock+accepted)//norm)
-        end = close(spec, stock, accepted, out*norm)
-        rows.append(dict(day=t, opening=stock, sent=sent, receipts=accepted, closing=end,
-                         output=out, transit=sum(receipts.values())))
-        stock = end
+    check(not any(set(view.walk(k)) & set(pools) for k in pools if k.startswith("object/")),
+          "intermediate right cannot be a second physical origin")
+    limits = dict(pools, **{k: {"max": item["max"], "held": 0} for k, item in rights.items()})
+    job = {k: d[k] for k in ("norm", "capacity", "plan", "packages")}
+    job["initial"] = d["larger_stock"] if larger else d["initial"]
+    orders = [dict(o, to=d["owner"], pool=r["pool"], shares=r["shares"])
+              for o, r in zip(d["orders"], routes)]
+    stop = dict(effects, start=ep["start"], end=ep["end"]) if stopped else None
+    rows = allocate(spec, days, {d["owner"]: job}, orders, limits, stop)["daily"][d["owner"]]
     shared = set.intersection(*(set(view.walk(r["start"])) for r in routes))
     return dict(paths=routes, shared=sorted(shared), daily=rows, total=sum(r["output"] for r in rows),
                 effect=effects if stopped else None, reports=len(d["reports"]), independent_shocks=int(stopped),
@@ -255,6 +339,7 @@ def replay(g, scenario):
     s3 = scenario["forward"]
     p = scenario["line"]
     design = {k: scenario[k] for k in ("version", "line", "balance", "status")}
+    design["line"] = {k: v for k, v in p.items() if k != "reserve"}
     inverse = first_miss_study(g, design, scenario["observation"])
     d = 1 - number(s3["arrival_share"])
     normal = run_line(g, design, s3["opening_days"], d)
@@ -263,13 +348,39 @@ def replay(g, scenario):
                         scenario["version"]),
                 bound_x(g, p["output"], "measure", p["owner"], "product", "daily", "plan",
                         scenario["version"])]
-    return clean(dict(version=scenario["version"], status=scenario["status"], S3=normal,
+    money, delivery = scenario["monetary"], scenario["supply"]
+    rate_key = "test/" + money["definition"] + "/rate"
+    prices = [dict(expectation=h, **g.test(rate_key, dict(before=qty(money["from"], money["unit"]),
+              after=qty(money["to"], money["unit"]), expected_change=qty(h, money["unit"]))))
+              for h in money["expectations"]]
+    origins = {day: {o["via"]: g.slice(scenario["known"], day).walk(o["via"])
+                     for o in delivery["orders"]} for day in [delivery["on"], *delivery["interval_checks"]]}
+    clients, data = scenario["clients"], scenario["priorities"]
+    choice = clients["demand_case"]
+    base, gain = customers(g, scenario, clients), customers(g, scenario, clients, gain=True)
+    margin = (gain["totals"][choice["job"]] - base["totals"][choice["job"]]) * choice["margin"]
+    permits = g.slice(scenario["known"], data["on"])
+    constraint = permits.rows[permits.active[data["permit"]]]
+    return clean(dict(version=scenario["version"], status=scenario["status"],
+        S1=dict(test=rate_key, alternatives=prices), S2=origins, S3=normal,
+        S3_reserve={str(start): run_line(g, scenario, s3["opening_days"], d, reserve_start=start)
+                    for start in p["reserve"]["starts"]},
+        S5=dict(base=base, gain=gain, conditional_margin=margin),
+        S6=dict(permit=permits.active[data["permit"]], roles=constraint["roles"],
+                quantity=constraint["p"]["meaning"]["common_volume_established"],
+                synthetic=[customers(g, scenario, data, reverse=reverse) for reverse in (False, True)]),
         normalized=normalized, inverse=inverse, bounds=range_check(g, scenario),
         trace=dict(X=bindings, operations=[scenario["balance"], "job", "test/" + p["stock"] + "/days",
                    "test/" + p["output"] + "/change"], excluded=[p["modifier"]],
                    dependencies={"total": ["opening", "arrival_share", "norm", "plan", "days", "delay"],
                                  "deadline": ["first", "preparation"]},
-                   scenario_input=s3, observation=scenario["observation"], design=design),
+                   scenario_input=s3, observation=scenario["observation"], design=design,
+                   source_of_parameters="scenarios.json", assumption_version=stamp(scenario),
+                   units={"opening_days": "day", "arrival_share": "fraction", "plan": "product/day",
+                          "norm": p["unit"] + "/product", "preparation": "day"},
+                   basis={"observed": "observation", "substitution": "forward",
+                          "estimated": "inverse/estimate", "mechanism": scenario["balance"],
+                          "unknown_under_observation": ["opening_days", "total"]}),
         S4={tag: shipments(g, scenario, **kwargs) for tag, kwargs in [
             ("normal", dict(stopped=False)), ("stop", dict(stopped=True)),
             ("independent", dict(stopped=True, switch=True)), ("stock", dict(stopped=True, larger=True)),

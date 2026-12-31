@@ -14,13 +14,27 @@
     "delay": 0,
     "plan": 100,
     "days": 14,
-    "preparation": [4, 6],
-    "mode": "divisible"
+    "preparation": [
+      4,
+      6
+    ],
+    "mode": "divisible",
+    "reserve": {
+      "starts": [
+        8,
+        13
+      ],
+      "amount": 20
+    },
+    "reference": "учебные условия S3, X-007 и контроль R-008"
   },
   "forward": {
     "opening_days": "2",
     "arrival_share": "4/5",
-    "loss_range": ["1/10", "3/10"]
+    "loss_range": [
+      "1/10",
+      "3/10"
+    ]
   },
   "observation": {
     "status": "учебное наблюдение",
@@ -40,18 +54,73 @@
     "initial": 24,
     "larger_stock": 44,
     "orders": [
-      {"via": "object/NIP-UK", "max": 20, "delay": 1, "start": 1},
-      {"via": "object/NIP-RES", "max": 12, "delay": 1, "start": 2}
+      {
+        "via": "object/NIP-UK",
+        "max": 20,
+        "delay": 1,
+        "start": 1,
+        "rank": 1
+      },
+      {
+        "via": "object/NIP-RES",
+        "max": 12,
+        "delay": 1,
+        "start": 2,
+        "rank": 2
+      }
     ],
     "pools": [
-      {"at": "object/CF-CO2", "max": 24, "held": 4, "unit": "kg", "kind": "physical"},
-      {"at": "training/outside", "max": 12, "held": 0, "unit": "kg", "kind": "physical"}
+      {
+        "at": "object/CF-CO2",
+        "max": 24,
+        "held": 4,
+        "unit": "kg",
+        "kind": "physical"
+      },
+      {
+        "at": "training/outside",
+        "max": 12,
+        "held": 0,
+        "unit": "kg",
+        "kind": "physical"
+      }
     ],
-    "local_right": {"at": "object/AL-UK", "max": 12, "unit": "kg", "kind": "share"},
-    "episode": {"key": "training/strike", "pattern": "E/E0581", "start": 2, "end": 5},
-    "reports": [{"key": "a", "about": "training/strike"}, {"key": "b", "about": "training/strike"}],
-    "effect": {"on": "object/CF-CO2", "episode": "training/strike", "ceiling": 0},
-    "counterfactual": {"fact": "B/B093", "replace_input": "training/outside"}
+    "local_right": {
+      "at": "object/AL-UK",
+      "max": 12,
+      "unit": "kg",
+      "kind": "share"
+    },
+    "episode": {
+      "key": "training/strike",
+      "pattern": "E/E0581",
+      "start": 2,
+      "end": 5
+    },
+    "reports": [
+      {
+        "key": "a",
+        "about": "training/strike"
+      },
+      {
+        "key": "b",
+        "about": "training/strike"
+      }
+    ],
+    "effect": {
+      "on": "object/CF-CO2",
+      "episode": "training/strike",
+      "ceiling": 0
+    },
+    "counterfactual": {
+      "fact": "B/B093",
+      "replace_input": "training/outside"
+    },
+    "interval_checks": [
+      "2021-11-04",
+      "2022-02-01",
+      "2026-12-26"
+    ]
   },
   "mixed": {
     "on": "2023-12-05",
@@ -59,5 +128,147 @@
     "consumer": "object/US-LPG",
     "ordinary_demand": 7,
     "alternative_daily_limit": 7
+  },
+  "monetary": {
+    "definition": "E/E0001",
+    "unit": "bp",
+    "from": 500,
+    "to": 525,
+    "expectations": [
+      25,
+      0
+    ]
+  },
+  "clients": {
+    "source": "X-007 examples.customers, test_trials.test_s5, учебное",
+    "days": 3,
+    "pools": {
+      "fab": 12,
+      "other": 10
+    },
+    "stop": {
+      "on": "fab",
+      "start": 1,
+      "end": 3,
+      "ceiling": 0
+    },
+    "orders": [
+      {
+        "to": "A",
+        "pool": "fab",
+        "rank": 0,
+        "max": 10,
+        "delay": 0,
+        "start": 1
+      },
+      {
+        "to": "B",
+        "pool": "fab",
+        "rank": 1,
+        "max": 10,
+        "delay": 0,
+        "start": 1
+      },
+      {
+        "to": "C",
+        "pool": null,
+        "rank": 2,
+        "max": 10,
+        "delay": 0,
+        "start": 1
+      },
+      {
+        "to": "D",
+        "pool": "other",
+        "rank": 3,
+        "max": 10,
+        "delay": 0,
+        "start": 1
+      }
+    ],
+    "jobs": {
+      "A": {
+        "initial": 2,
+        "plan": 6,
+        "capacity": 10,
+        "packages": 10,
+        "norm": 1
+      },
+      "B": {
+        "initial": 12,
+        "plan": 6,
+        "capacity": 10,
+        "packages": 10,
+        "norm": 1
+      },
+      "C": {
+        "initial": 0,
+        "plan": 6,
+        "capacity": 10,
+        "packages": 10,
+        "norm": 1
+      },
+      "D": {
+        "initial": 0,
+        "plan": 6,
+        "capacity": 10,
+        "packages": 10,
+        "norm": 1
+      }
+    },
+    "demand_case": {
+      "job": "D",
+      "plan": 9,
+      "margin": 2
+    }
+  },
+  "priorities": {
+    "source": "X-007 reserve.reserved_inputs, учебное",
+    "days": 6,
+    "pools": {
+      "shared": 8
+    },
+    "stop": {
+      "on": "shared",
+      "start": 2,
+      "end": 4,
+      "ceiling": 0
+    },
+    "orders": [
+      {
+        "to": "0",
+        "pool": "shared",
+        "rank": 0,
+        "max": 5,
+        "delay": 2,
+        "start": 1
+      },
+      {
+        "to": "1",
+        "pool": "shared",
+        "rank": 1,
+        "max": 6,
+        "delay": 1,
+        "start": 1
+      }
+    ],
+    "jobs": {
+      "0": {
+        "initial": 3,
+        "plan": 3,
+        "capacity": 3,
+        "packages": 3,
+        "norm": 2
+      },
+      "1": {
+        "initial": 4,
+        "plan": 3,
+        "capacity": 3,
+        "packages": 1,
+        "norm": 3
+      }
+    },
+    "permit": "B/B143",
+    "on": "2022-09-01"
   }
 }

@@ -1,7 +1,6 @@
 """Read only the saved G. No source reader, NLP, policy table by ID or second network."""
 from collections import defaultdict, Counter, deque
 from datetime import date, timedelta
-import json
 from .algebra import check, utc, validate, evaluate, calendar_months
 from .storage import load, stamp
 
@@ -14,6 +13,19 @@ ROLES = {"cause": {"x": "E", "y": "E"}, "signal": {"x": "E", "y": "E"},
          "needs": {"input": "object", "user": "object"}, "open": {},
          "template": {"definition": "E"}, "ref": {}, "match": {"case": "object B", "concept": "E place"},
          "bind": {"subject": "E L B"}}
+
+# Context roles are additional typed references, separate from the original D ports.
+ATTACHMENTS = {
+    "E": {"scope": "scope", "place": "place", "opposite": "E", "scenario": "family E",
+          "family": "family", "evidence": "ref"},
+    "L": {"evidence": "ref", "root": "E", "via": "L", "design": "spec", "pair": "pair",
+          "family": "review", "Conditional_upstream_Link_ID": "L", "Mirror_Link_ID": "L"},
+    "B": {"evidence": "doc"}, "place": {"evidence": "georef"}, "geo": {"evidence": "georef"},
+    "spec": {"family": "review"}, "scope": {"place": "place"}, "pair": {"family": "review", "link": "L"}}
+OPERATORS = {
+    "L": LINKS, "B": ("needs", "open"), "test": ("bind",), "X": ("template",),
+    "map": ("match",), "geo": ("geo",)}
+MULTIPLE = {"evidence", "definition", "place", "user", "link", "design"}
 
 
 def space(key):
@@ -56,6 +68,22 @@ class Graph:
         self.by_alias = defaultdict(set)
         self.maps = defaultdict(list)
         self.guards = defaultdict(list)
+        self.inherited = defaultdict(list)
+        self.properties = defaultdict(list)
+        self.property_keys = {}
+        # Addresses, never another copy of an edge or a property value.
+        for name, table in sorted(data["layers"].items()):
+            for field, prefix in (("Event_ID", "E/"), ("Link_ID", "L/"), ("Geo_ID", "place/")):
+                if field not in table["fields"]:
+                    continue
+                col = table["fields"].index(field)
+                for index, row in enumerate(table["rows"]):
+                    if row[col]:
+                        target = prefix + row[col]
+                        prop = "layers/" + name + "/rows/" + str(index)
+                        check(target in self.rows, (prop, target))
+                        self.properties[target].append(prop)
+                        self.property_keys[prop] = target
         for key, r in self.rows.items():
             if space(key) in CORE:
                 self.core.append(key)
@@ -85,6 +113,8 @@ class Graph:
         for k in self.core:
             for upstream in self.rows[k]["roles"].get("via", []):
                 self.guards[k].extend(self.guards[upstream])
+                for test in self.guards[upstream]:
+                    self.inherited[test].append(k)
 
     @classmethod
     def read(cls, path):
@@ -93,7 +123,23 @@ class Graph:
     def validate(self):
         for key, r in self.rows.items():
             op, roles, p = r["op"], r["roles"], r["p"]
-            check(op in ROLES, ("invalid operation", key))
+            ns = space(key)
+            check(ns in (*CORE, "test", "map", "X", "review", "pair", "scope", "family", "spec") and
+                  op in ROLES and op in OPERATORS.get(ns, ("ref",)), ("invalid operation", key))
+            meta = ATTACHMENTS.get(ns, {})
+            for name, targets in roles.items():
+                if name in ROLES[op]:
+                    continue
+                expected = "X" if ((ns == "E" and name.startswith("quantity.")) or
+                                   (ns == "test" and name in p["parts"])) else meta.get(name, "")
+                check(expected and all(space(x) in expected.split() for x in targets) and
+                      (name in MULTIPLE or len(targets) == 1), ("role", key, name))
+            if ns in ("E", "L", "place", "geo", "B"):
+                check("evidence" in roles, ("missing evidence", key))
+            if ns == "E":
+                check(p["status"] == "HYPOTHESIS_ONLY" and "scope" in roles, key)
+            if ns == "spec":
+                check(p["policy"] == "BLOCK_PENDING_TEST", key)
             for role, target in ROLES[op].items():
                 refs = roles.get(role, [])
                 check(refs and (len(refs) == 1 or role in ("user", "definition"))
@@ -199,14 +245,22 @@ class Graph:
         return None
 
     def origins(self, key):
+        if key in self.property_keys:
+            return [self.property_keys[key]]
         r = self.rows[key]
         if space(key) in CORE:
             return [key]
-        if r["op"] in ("template", "bind", "match"):
-            return r["roles"][{"template": "definition", "bind": "subject", "match": "case"}[r["op"]]]
+        if r["op"] == "bind":
+            return [one(r, "subject"), *self.inherited.get(key, ())]
+        if r["op"] in ("template", "match"):
+            return r["roles"]["definition" if r["op"] == "template" else "case"]
         return sorted({k for k, _ in self.incident[key] if space(k) in CORE})
 
     def property_row(self, key):
+        if key in self.property_keys:
+            _, name, _, index = key.split("/")
+            table = self.data["layers"][name]
+            return dict(zip(table["fields"], table["rows"][int(index)]))
         r = self.rows[key]
         if "layer" not in r["p"]:
             return None
@@ -240,6 +294,8 @@ class Slice:
         return seen
 
     def visible(self, key):
+        if key in self.graph.property_keys:
+            return self.known >= self.graph.snapshot
         if key not in self.rows:
             return False
         if space(key) == "B":
@@ -272,14 +328,19 @@ class Slice:
     def query(self, identity):
         docs = []
         for key in self.lookup(identity):
+            if key in self.graph.property_keys:
+                docs.append(dict(key=key, origins=self.graph.origins(key), properties=self.graph.property_row(key)))
+                continue
             r = self.rows[key]
             public = r
             if self.known < self.graph.snapshot:
-                public = {**r, "p": {k: v for k, v in r["p"].items() if k != "cluster"}}
+                public = {**r, "p": {k: v for k, v in r["p"].items() if
+                          k not in ("cluster", "meaning", "rule", "loss", "flags", "has_test")}}
             answer = dict(key=key, fact=public, origins=self.graph.origins(key),
                           properties=self.graph.property_row(key), matches=self.joins(key))
             if space(key) in CORE:
-                answer["tests"] = {q: self.rows[q] for q in self.graph.guards[key]}
+                answer["tests"] = {q: self.rows[q] for q in self.graph.guards[key] if self.visible(q)}
+                answer["layers"] = [q for q in self.graph.properties.get(key, ()) if self.visible(q)]
                 answer["addresses"] = [x for x in self.graph.addresses(key) if self.visible(x)]
                 answer["references"] = {e: {k: v for k, v in self.rows[e]["p"].items() if k != "cluster"} for e in r["roles"].get("evidence", [])
                                         if self.visible(e)}
@@ -293,6 +354,8 @@ class Slice:
                 answer.update(inputs=self.walk(key), dependents=self.walk(key, True))
             if space(key) == "E":
                 answer["links"] = [(k, role) for k, role in self.graph.incident[key] if space(k) == "L"]
+                answer["group_members"] = {k: self.graph.data["groups"][k] for k in r["p"]["groups"]
+                                           if k in self.graph.data["groups"]}
                 answer["templates"] = {x: self.rows[x]["p"] for x in self.graph.derived[key] if space(x) == "X"}
             docs.append(answer)
         return docs

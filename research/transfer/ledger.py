@@ -133,7 +133,7 @@ def entry(g, k):
         questions["match"] = outcome("missing", dict(identity="not established", association=alignment(g, k)))
     source = "M1" if ns in ("B", "doc", "object") else "4.4.1"
     return dict(source=source, key=k, **address_key(k, item), category=c, family=p["cluster"],
-                addresses=g.addresses(k), rule=p["rule"], provenance=evidence(g, k, ns, item),
+                addresses=g.addresses(k), layers=g.properties.get(k, []), rule=p["rule"], provenance=evidence(g, k, ns, item),
                 form=form, main=main, question=QUESTIONS[main], answer=questions[main],
                 questions=questions, free=free, permission=permit, origin_status=p.get("status"),
                 automatic=False, complete=status, cause=loss, reason=reason[0], blocks=reason[1],

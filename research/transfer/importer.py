@@ -19,7 +19,12 @@ from .arithmetic import compile_rule
 from .storage import digest, stamp, write, load
 
 EXTRA = ("families_all_expansion", "detection_all_expansion", "data_dictionary",
-         "frequency_scale", "root_expansion")
+         "frequency_scale", "root_expansion", "historical_episodes",
+         "rules_v0431", "rules_v0431b", "rules_v0431c", "edge_details_all_v0431ab",
+         "edge_details_v0431c", "semantic_contract_v0433a", "family_semantics_v0433a",
+         "parameter_contracts_v0433b31", "causal_parameter_contracts_v0433b321",
+         "forecast_parameter_contracts_v0433b322", "dedup_groups_v0433b31",
+         "sources_v0433b31", "sources_v0433b321", "sources_v0433b322")
 CORE_FILES = {"nodes", "edges", "geography_entities", "geography_relations", "geography_sources"}
 SNAPSHOT = "41677f818079ea85bde93cdf0ab1d7d26730dacb"
 
@@ -139,6 +144,10 @@ def convert(source, variant, tables):
         ports = {k: [old_keys[x] for x in (v if isinstance(v, list) else [v])]
                  for k, v in row.ports.items()}
         ports["evidence"] = [old_keys[x] for x in p.get("evidence", {})]
+        if space in ("place", "geo"):
+            # D serializes the evidence dictionary in key order. Restore the
+            # source order as well as the set of referenced documents.
+            ports["evidence"] = ["georef/" + k for k in raw["Source_ID"].split("|")]
         ports.update(attached(space, p, groups))
         if space == "place":
             p["aliases"] = aliases[key]
@@ -198,8 +207,7 @@ def generate(folder, variant):
     core, meta, aux = collect()
     grouping = families(core, aux)
     summary = dict(census=census(core), selection=select(core, grouping), inputs=meta["hashes"])
-    require(summary == json.loads(Path(__file__).with_name("register.json").read_bytes(),
-                                  parse_int=int) or json.loads(json.dumps(summary)) ==
+    require(json.loads(json.dumps(summary)) ==
             load(Path(__file__).with_name("register.json")), "frozen inputs or split changed")
     write(folder / "register.json", summary)
     old = read_material()
@@ -214,5 +222,8 @@ def generate(folder, variant):
     facts, groups = convert((d, core, grouping), variant, tables)
     for rule in catalogs["rule"]:
         facts["spec/" + rule["rule_id"]]["p"]["arithmetic"] = compile_rule(rule)
+    if variant == 5:
+        from .comparisons import compare
+        compare(folder, (d, core, grouping), tables, facts, previous)
     return dict(schema="X008/1", base=SNAPSHOT, snapshot=STAMP, variant=variant, source=meta,
                 control=previous, facts=facts, groups=groups, layers=tables, catalogs=catalogs)
