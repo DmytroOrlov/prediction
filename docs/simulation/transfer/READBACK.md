@@ -44,6 +44,7 @@ python -m research.transfer query build/X008 B082 --versions --on 2023-05-12
 python -m research.transfer query build/X008 E6224 --test level --values '{"level":{"n":200,"unit":"part"}}'
 python -m research.transfer query build/X008 E6224 --test level --values '{"level":{"n":200,"unit":"part"},"threshold":{"n":199,"unit":"part"}}'
 python -m research.transfer query build/X008 E6224 --test days --values '{"stock":{"n":200,"unit":"part"},"use":{"n":100,"unit":"part/day"}}'
+python -m research.transfer query build/X008 E12364 --test anomaly --values '{"now":{"n":"2.1","unit":"pp"},"base":{"n":"1.8","unit":"pp"},"period":"Q1","previous_period":"Q1","baseline_known":"2020-04-30T00:00:00Z","release":"2020-05-30T00:00:00Z","correct_vintages":true,"threshold":{"n":"0.2","unit":"pp"}}'
 python -m research.transfer query build/X008 E0001 --test rate --values '{"before":{"n":500,"unit":"bp"},"after":{"n":525,"unit":"bp"},"expected_change":{"n":25,"unit":"bp"}}'
 ```
 
