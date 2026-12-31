@@ -2,6 +2,7 @@
 import re
 from .definitions import program
 from .inventory import norm
+from .conditions import enrich_link, dependency_tests
 
 
 def detector(f, r, d):
@@ -63,4 +64,9 @@ def detector(f, r, d):
 def improve(f, space, row, detection, variant):
     if variant >= 2 and space == "E" and row["Node_Kind"] == "METRIC_CHANGE":
         detector(f, row, detection)
+    if variant >= 4:
+        if space == "L":
+            enrich_link(f, row)
+        elif space == "B":
+            dependency_tests(f, row)
     return f

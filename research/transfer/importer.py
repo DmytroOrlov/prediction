@@ -14,6 +14,7 @@ from .definitions import definition
 from .relations import dependency, link
 from .matching import align
 from .refine import improve
+from .conditions import downstream
 from .storage import digest, stamp, write, load
 
 EXTRA = ("families_all_expansion", "detection_all_expansion", "data_dictionary",
@@ -179,6 +180,8 @@ def convert(source, variant, tables):
             put("test/" + target + "/" + name, fact("bind", args, prog))
         if xs:
             facts[target]["roles"].update({"quantity." + name: [x] for name, x in xs.items()})
+    if variant >= 4:
+        downstream(facts)
     for src, links in align(core):
         for j, r in enumerate(links):
             put("map/" + src + "/" + str(j), fact("match", {"case": src, "concept": r["target"]},

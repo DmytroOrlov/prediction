@@ -31,7 +31,7 @@ def tri_or(values):
 # Operator -> permitted signatures. U is the *same* unit on both sides.
 # Numeric values and time stamps cannot be used as truth values.
 OPS = {
-    "difference": ("U U", "U"), "percent": ("U U", "%"),
+    "difference": ("U U", "U"), "percent": ("U U", "%"), "share": ("U U", "%"),
     "coverage": ("U U/day", "day"), "points": ("% %", "pp"),
     "above": ("U U", "bool"), "below": ("U U", "bool"),
     "at_least": ("U U", "bool"), "positive": ("U", "bool"),
@@ -79,6 +79,9 @@ def evaluate(program, values):
     """Values are an explicit substitution for ONE template, never an observation in G."""
     validate(program)
     check(set(values) <= program["in"].keys(), ("unknown input", sorted(set(values) - program["in"].keys())))
+    constants = program.get("constants", {})
+    check(not set(constants).intersection(values), "override of source constant")
+    values = dict(values, **constants)
     bound, variables = {}, {}
     for name, unit in program["in"].items():
         v = values.get(name)
@@ -103,6 +106,8 @@ def evaluate(program, values):
                 unit = variables.setdefault(variable, actual[:len(actual)-len(suffix)]) + suffix
             check(unit == actual, ("unit", name, unit, actual))
             bound[name] = number(v["n"])
+            if name in program.get("maximum", {}):
+                check(bound[name] <= program["maximum"][name], ("above domain", name))
             if name in program.get("nonnegative", []):
                 check(bound[name] >= 0, ("negative", name))
 
@@ -123,6 +128,7 @@ def evaluate(program, values):
             return max(x, a[2]) < min(y, a[3])
         return {
             "difference": lambda: x - y, "points": lambda: x - y,
+            "share": lambda: 100 * x / y if y > 0 else None,
             "percent": lambda: 100 * (x - y) / y if y > 0 else None,
             "coverage": lambda: x / y if y > 0 else None,
             "above": lambda: x > y, "below": lambda: x < y,
