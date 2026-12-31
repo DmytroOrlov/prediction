@@ -66,6 +66,8 @@ def align(core):
             for tag, pattern, targets, status, why in patterns:
                 match = pattern.search(label)
                 if match:
+                    if tag == "transformer" and space == "B" and "трансформатор" not in norm(row["product"]):
+                        status, why = "candidate", "сталь относится к входу, срок готового изделия не установлен"
                     for uid in targets:
                         hits.append(dict(rule=tag, target="E/" + uid, status=status,
                                          witness=match.group(), limit=why))

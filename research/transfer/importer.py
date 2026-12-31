@@ -156,6 +156,7 @@ def convert(source, variant, tables):
             else:
                 f = dependency(raw)
             improve(f, space, raw, detection.get(uid), variant)
+            p['has_test'] = bool(f['tests'])
             programs.append((key, f.pop("tests"), f.pop("quantities")))
             p.update(f)
         else:

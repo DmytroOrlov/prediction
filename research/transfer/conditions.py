@@ -107,12 +107,12 @@ def dependency_tests(f, r):
                                 ["at_least", "free", "requested"]]}, nonnegative=["free", "requested"])
     if "включение в план" in s and "инспекц" in s:
         if "после рассмотрения" in use:
-            tests["permit"] = program("inspection_then_permit", {"scheduled": "bool", "inspected": "instant",
+            tests["inspection"] = program("inspection_then_permit", {"scheduled": "bool", "inspected": "instant",
                 "reviewed": "instant", "granted": "instant", "jcc": "bool", "turkish_waters": "bool"},
                 {"test": ["and", "scheduled", "turkish_waters", "jcc", ["before", "inspected", "reviewed"],
                           ["before", "reviewed", "granted"]]})
         else:
-            tests["permit"] = bools("scheduled_inspection", ["scheduled", "positive"],
+            tests["inspection"] = bools("scheduled_inspection", ["scheduled", "positive"],
                                     ["and", "scheduled", "positive"])
     if "накопител" in s and "после поправок" in s:
         terms = ["generation", "storage", "local"]

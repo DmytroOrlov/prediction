@@ -2,6 +2,7 @@
 import re
 from .definitions import program
 from .inventory import norm
+from .components import components
 from .conditions import enrich_link, dependency_tests
 
 
@@ -69,4 +70,6 @@ def improve(f, space, row, detection, variant):
             enrich_link(f, row)
         elif space == "B":
             dependency_tests(f, row)
+    if variant >= 5 and space == "E":
+        components(f, row)
     return f

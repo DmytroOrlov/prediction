@@ -32,7 +32,7 @@ def tri_or(values):
 # Numeric values and time stamps cannot be used as truth values.
 OPS = {
     "difference": ("U U", "U"), "percent": ("U U", "%"), "share": ("U U", "%"),
-    "coverage": ("U U/day", "day"), "points": ("% %", "pp"),
+    "coverage": ("U U/day", "day"), "ratio": ("U U", "ratio"), "subset": ("U U", "%"), "points": ("% %", "pp"),
     "above": ("U U", "bool"), "below": ("U U", "bool"),
     "at_least": ("U U", "bool"), "positive": ("U", "bool"),
     "negative": ("U", "bool"), "abs": ("U", "U"),
@@ -128,6 +128,8 @@ def evaluate(program, values):
             return max(x, a[2]) < min(y, a[3])
         return {
             "difference": lambda: x - y, "points": lambda: x - y,
+            "ratio": lambda: x / y if y > 0 else None,
+            "subset": lambda: 100 * x / y if 0 <= x <= y and y > 0 else None,
             "share": lambda: 100 * x / y if y > 0 else None,
             "percent": lambda: 100 * (x - y) / y if y > 0 else None,
             "coverage": lambda: x / y if y > 0 else None,
@@ -153,7 +155,7 @@ def address(template, binding):
     required = {"owner", "unit", "time", "window", "base", "series_version", "scope", "measure"}
     check(set(binding) == required and all(isinstance(x, str) and x.strip() and
           not x.startswith("?") for x in binding.values()), "incomplete X")
-    for field in ("measure", "scope", "unit"):
+    for field in ("measure", "scope", "unit", "window"):
         if not template[field].startswith("?"):
             check(binding[field] == template[field], ("wrong binding", field))
     return tuple(binding[k] for k in sorted(required)) + (template["vintage"], template["basis"])
