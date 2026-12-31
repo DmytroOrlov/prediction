@@ -1,0 +1,58 @@
+rule,programs,subjects,operator_shapes,typed_forms,templates,free_ports,operator_calls_in_trees,examples
+aligned/1,3371,3371,2,3,0,46574,26658,test/L/L10001/guard test/L/L10002/guard test/L/L10003/guard
+alternative_capacity/1,2,2,2,2,0,15,6,test/B/B135@2026-12-26T02:24:49Z/availability test/B/B135@2026-12-26T11:48:00Z/availability
+annual_share/1,2,2,1,1,0,8,4,test/B/B136@2026-12-26T02:24:49Z/annual test/B/B136@2026-12-26T11:48:00Z/annual
+at_shock/1,4000,4000,1,1,0,24000,12000,test/L/L02005/guard test/L/L02006/guard test/L/L02007/guard
+auction/1,10,10,2,2,5,20,10,test/E/E0111/demand test/E/E0112/demand test/E/E0113/demand
+binding_constraint/1,10,10,1,1,0,30,30,test/L/L01302/guard test/L/L01304/guard test/L/L01306/guard
+both/1,8,8,1,1,0,16,8,test/E/E0969/both test/E/E0970/both test/E/E0971/both
+bypass/1,10,10,1,1,0,20,10,test/L/L01041/guard test/L/L01043/guard test/L/L01045/guard
+capacity_shortage/1,5,5,1,1,15,20,10,test/E/E0651/contrast test/E/E0653/contrast test/E/E0655/contrast
+catch_up/1,10,10,1,1,0,20,10,test/L/L01161/guard test/L/L01163/guard test/L/L01165/guard
+change/1,5968,5968,2,3,3134,17904,29866,test/E/E1001/change test/E/E1002/change test/E/E1003/change
+channel_quota/1,1,1,1,1,0,8,6,test/B/B104@2026-12-26T02:19:10Z/allocation
+choice/1,30,30,1,1,0,60,30,test/E/E0432/any test/E/E0434/any test/E/E0436/any
+clauses/1,2775,2775,54,342,0,7477,4852,test/L/L00042/guard test/L/L00044/guard test/L/L00046/guard
+commercial_access/1,1,1,1,1,0,2,1,test/B/B090@2026-12-26T02:10:43Z/access
+contact/1,1,1,1,1,0,3,1,test/B/B014@2026-12-26T01:40:48Z/contact
+critical_drop/1,5,5,1,1,5,15,25,test/E/E0761/level test/E/E0763/level test/E/E0765/level
+days/1,20,20,1,2,40,40,20,test/E/E4624/days test/E/E4634/days test/E/E4644/days
+debt/1,36,36,1,1,0,72,36,test/L/L13993/guard test/L/L13994/guard test/L/L13995/guard
+deviation/1,6774,6774,1,180,3387,20322,33870,test/E/E10000/change test/E/E10001/change test/E/E10002/change
+directional_tail/1,6760,6760,3,198,3380,81120,150192,test/E/E10000/anomaly test/E/E10001/anomaly test/E/E10002/anomaly
+disclosure/1,329,329,1,1,0,1974,2303,test/E/E11833/disclosure test/E/E11834/disclosure test/E/E11835/disclosure
+document_kind/1,324,324,3,20,0,668,324,test/E/E11833/document_kind test/E/E11834/document_kind test/E/E11835/document_kind
+equipment/1,1,1,1,1,0,3,1,test/B/B004@2026-12-26T01:31:54Z/equipment
+forecast_revision/1,20,20,2,2,10,120,80,test/E/E0751/revision test/E/E0752/revision test/E/E0753/revision
+funding/1,42,42,1,1,0,84,42,test/L/L14829/guard test/L/L14830/guard test/L/L14831/guard
+gap/1,106,106,1,1,108,212,318,test/E/E12420/gap test/E/E12421/gap test/E/E12422/gap
+high/1,1075,1050,1,3,1075,2150,1075,test/E/E2973/level test/E/E2974/level test/E/E2983/level
+inspection_then_permit/1,1,1,1,1,0,6,3,test/B/B082@2026-12-26T11:47:12Z/inspection
+joint_failure/1,15,15,1,4,0,135,30,test/E/E15066/joint test/E/E15067/joint test/E/E15068/joint
+joint_restart/1,1,1,1,1,0,2,1,test/B/B091@2026-12-26T02:10:43Z/restart
+multi_region/1,1,1,1,1,0,3,1,test/E/E0977/regions
+multiple/1,10,10,1,1,10,20,10,test/E/E1041/multiple test/E/E1042/multiple test/E/E1043/multiple
+next/1,100,100,1,1,0,300,200,test/L/L13310/guard test/L/L13311/guard test/L/L13312/guard
+not_offset/1,10,10,1,1,0,10,10,test/L/L00001/guard test/L/L00003/guard test/L/L00005/guard
+overlap/1,1,1,1,1,0,4,1,test/E/E0975/periods
+percentage_points/1,1776,1776,1,2,888,5328,5328,test/E/E10377/points test/E/E10378/points test/E/E10379/points
+permission/1,16,16,1,1,0,32,16,test/B/B012@2026-12-26T01:40:56Z/permit test/B/B023@2026-12-26T01:40:48Z/permit test/B/B025@2026-12-26T01:46:52Z/permit
+pit/1,1000,1000,1,1,0,3000,5000,test/L/L02002/guard test/L/L02010/guard test/L/L02018/guard
+prior/1,1000,1000,1,1,0,3000,3000,test/L/L02001/guard test/L/L02009/guard test/L/L02017/guard
+qualification/1,1,1,1,1,0,3,1,test/B/B049@2026-12-26T01:53:57Z/factory
+qualified/1,4,4,1,1,0,12,4,test/B/B014@2026-12-26T01:40:48Z/qualified test/B/B022@2026-12-26T01:31:54Z/qualified test/B/B097@2026-12-26T02:10:43Z/qualified
+rate_surprise/1,10,10,2,2,10,30,90,test/E/E0001/rate test/E/E0002/rate test/E/E0003/rate
+ratio/1,112,112,1,1,118,224,224,test/E/E1163/ratio test/E/E1165/ratio test/E/E1167/ratio
+readings/1,210,210,1,1,0,420,420,test/E/E0011/readings test/E/E0012/readings test/E/E0013/readings
+relative/1,10640,10640,3,177,5470,31920,74506,test/E/E1001/relative test/E/E1002/relative test/E/E1003/relative
+scheduled_inspection/1,1,1,1,1,0,2,1,test/B/B082@2026-12-26T02:05:10Z/inspection
+sequence/1,16,16,1,1,0,64,32,test/E/E0272/order test/E/E0274/order test/E/E0276/order
+site_screen/1,2,2,1,1,0,2,2,test/B/B137@2026-12-26T02:24:49Z/site test/B/B137@2026-12-26T11:48:00Z/site
+slot_access/1,1,1,1,1,0,5,2,test/B/B007@2026-12-26T01:31:54Z/slot
+subset_share/1,3366,3366,1,1,3786,6732,6732,test/E/E10000/share test/E/E10001/share test/E/E10002/share
+surprise/1,100,100,2,2,100,200,300,test/E/E0051/surprise test/E/E0052/surprise test/E/E0053/surprise
+transfer/1,1,1,1,1,0,3,4,test/B/B093@2026-12-26T02:10:43Z/transfer
+transit/1,5,5,1,1,5,15,5,test/E/E0521/contrast test/E/E0523/contrast test/E/E0525/contrast
+unexpected/1,156,156,1,1,0,312,312,test/E/E0021/surprise test/E/E0022/surprise test/E/E0023/surprise
+vintage_deviation/1,14,14,1,4,7,112,168,test/E/E12364/anomaly test/E/E12365/anomaly test/E/E12366/anomaly
+without/1,2,2,1,1,0,4,4,test/E/E0962/exclude test/E/E0995/exclude

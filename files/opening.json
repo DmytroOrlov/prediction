@@ -1,0 +1,94 @@
+{
+  "sha256": "f97851b93e24cdbb59c1675432039edb5ddffa9ae16e0e91dce5f19d6cbe20f7",
+  "bytes": 28875855,
+  "member_count": 342,
+  "verified": 341,
+  "no_git": true,
+  "calls": [
+    {
+      "arguments": [
+        "-m",
+        "research.transfer",
+        "query",
+        "../result/G.json.gz",
+        "E6224",
+        "--test",
+        "level",
+        "--values",
+        "{\"level\":{\"unit\":\"part\",\"n\":200}}"
+      ],
+      "seconds": 1.866,
+      "output_sha256": "141a5e9b4d1da1fcdbee19e8d0bdebff1a3d366cf512630b616cc4c00571e8c4"
+    },
+    {
+      "arguments": [
+        "-m",
+        "research.transfer",
+        "query",
+        "../result",
+        "B093",
+        "--on",
+        "2021-11-03",
+        "--brief"
+      ],
+      "seconds": 1.864,
+      "output_sha256": "87ccbf377d2527d5ad607d55d24cebc149affac4e1e6618ba4e456b77c240f8f"
+    },
+    {
+      "arguments": [
+        "-m",
+        "research.transfer",
+        "run",
+        "../result"
+      ],
+      "seconds": 2.133,
+      "output_sha256": "e26245f2503d0e61c74c2544691b058900e645bd40cc1d1698539d6e628ae6fc"
+    },
+    {
+      "arguments": [
+        "-m",
+        "research.transfer",
+        "summary",
+        "../result"
+      ],
+      "seconds": 0.662,
+      "output_sha256": "cfb9e6314f888ca7a92acd5934d862861f3a92ef7b79cdf21ad7f1958cc76f22"
+    },
+    {
+      "arguments": [
+        "-m",
+        "research.transfer",
+        "summary",
+        "../result",
+        "--costs"
+      ],
+      "seconds": 0.136,
+      "output_sha256": "4dc555b4cb71056ade287b3c452b7a085d18534493c78cc279a1c65f5a11e1e2"
+    },
+    {
+      "arguments": [
+        "-m",
+        "research.transfer",
+        "verify",
+        "../result"
+      ],
+      "seconds": 23.081,
+      "output_sha256": "ae7311c61134f11029c526273039e5c99952e92ebcf985b5b13ca394e3cdf139"
+    },
+    {
+      "arguments": [
+        "tools/check.py"
+      ],
+      "seconds": 1.744,
+      "output_sha256": "f3158ad81f77dbd4c9e7c6017012fe665740cfa8343eed93fa9ab9a903b83e12"
+    }
+  ],
+  "check": "0.17 s manifest OK\n12.11 s isolated readback OK\n22.98 s audit OK c2402b975b0fce97034772105d44ea5b302d74d64db1e7fd8edf9decb2eabef5\n",
+  "threshold_without_cutoff": {
+    "test": null
+  },
+  "reserve": "B/B093@2026-12-26T02:10:43Z",
+  "runs_identical": true,
+  "summary_identical": true,
+  "standard_checks": "OK: graph, index, pilot joins, docs, pilot and historical tests, dependencies"
+}

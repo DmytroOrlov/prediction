@@ -1,0 +1,1 @@
+{"denial":true,"elements":97910,"flags":["-I","-S","-B"],"full_keys":32227,"later_read":["coverage.jsonl.gz","exceptions.jsonl.gz","graph-counts.json","ids.jsonl.gz","matches.jsonl.gz"],"read_before_ledger":["G.json.gz","scenarios.json"]}

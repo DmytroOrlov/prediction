@@ -1,0 +1,292 @@
+{
+  "base": "41677f818079ea85bde93cdf0ab1d7d26730dacb",
+  "branch": "research/full-transfer",
+  "canonical_graph": "c2402b975b0fce97034772105d44ea5b302d74d64db1e7fd8edf9decb2eabef5",
+  "code_revision": "e342199965e55c66e894b030de873d1321033d3a",
+  "commits": 18,
+  "copies_byte_equal_including_manifest": {
+    "calibration-fix": true,
+    "final-39": true,
+    "final-out": true
+  },
+  "exports": {
+    "G.json.gz": "7370dee040f6a4662c6052a0ee415c9eb695eda5ce1fbb07222e8bf465d3abbb",
+    "calculator.csv": "9134254c2a1a34339fa9e92885f14a7bb2771527c27f1bf69e04a789f995efef",
+    "checks.json": "65c744db384a503cf331128e57f212620f22059971d4bc6de629233a9261e322",
+    "comparisons.json": "3aa0187c20f471357aa583986286465d9912dd598456eaad7ddb5d36e983790c",
+    "costs.md": "4dc555b4cb71056ade287b3c452b7a085d18534493c78cc279a1c65f5a11e1e2",
+    "coverage.jsonl.gz": "ee120f218309f022347d6639ecc371a91beb850c857bcb412ccbf60d1779ea0b",
+    "dictionary.jsonl.gz": "d67f18dda2a30923fe530a8044726f1a18c58c548bcae791fc7bf87d5396ac5b",
+    "domains.json": "7ca08b415aa4f7047a97a19c9bb58c3e333929b80804c63955fd530cbef6099b",
+    "exceptions.jsonl.gz": "0bffa87b0693293e29f13da6022b4cbb8aaa34a2ef163113abcc6ec8f7639be4",
+    "fields.csv": "4dd785f7bc4af70ad8ffdd843cb8894ec02f163e075084191721c942cde656a9",
+    "graph-counts.json": "76722fa3ef6de14e20d0fda15457bb2e22cbe4679685c901154ef654418003d4",
+    "holdout.csv": "67e741f4b6be685fc303b26df4311c57370dd9e19892a39789ff43be250d6e2c",
+    "ids.jsonl.gz": "319113c4bb3788afd135f147575f29360a2ebd2f24285d89de77df7b55792fdb",
+    "isolation.json": "f1af0cda09e58d9064e2dfa25c54280b0afd53104e9d13167501e3dd410347c5",
+    "layers.csv": "bf16b1be0106fcd431c5f02d0c4da0898f8a29c071f2138b771679722fffdb0b",
+    "manifest.json": "d9610b80f21ba16dcac31af6e8c42cee58b9ac45d62f584383ed79f6805d7fe1",
+    "matches.jsonl.gz": "4641aa131e1a15f54de6e29fedf288a4785ca639983c656baaeee38cdbd2070d",
+    "questions.json": "f10c2816d7b4dc63ed54d6eec3b5e1d175588dd2d001b18c54c6ca685298839b",
+    "register.json": "2b7c15608e670e37ff4ecad204384b1cb124e7490291c8f76b13aa285293b875",
+    "rules.csv": "ed533421fa1746d547178a0e770add946259c544801fd51c2e3004958e1c2802",
+    "runs.json": "bfd3de67bd33c06b71b715dd83e0613bac4747e754ca205c07244a06b1baf1bc",
+    "scenarios.json": "fd4ed40ede3b64a10b8aca6e768a4841f6f8a6c12b3f6f70766b0e98e95cd8ba",
+    "summary.json": "9ac5ad80fee848f6a425c69a6253471513863115371c964150007155f90c0d34",
+    "tables.md": "cfb9e6314f888ca7a92acd5934d862861f3a92ef7b79cdf21ad7f1958cc76f22",
+    "transitions.jsonl.gz": "f2a001d6290431864dbe4bfe1d420e8d19f15d42c48d0c9974fd41736a3079d2",
+    "vectors.csv": "5cec8a4b65941fd91542746e1c405cf70a0746d5f24b907ced0672540934f72e",
+    "witnesses.jsonl.gz": "0324ed153d33ab39d75d210c0d303f5ec80871182c04205d5c955d2ffaad7847"
+  },
+  "files": 27,
+  "gates": {
+    "automatic": 0
+  },
+  "head": "f77f1f274e07bddbfd85222f14dd89fa988fd1f7",
+  "logs": "temporary paths shortened",
+  "output_bytes": 14260121,
+  "patch_and_bundle_same_tree": true,
+  "rss_unit": "bytes on Darwin",
+  "test_status": "return codes are recorded. Patch run uses base HEAD and verified patched index.",
+  "timings": {
+    "checked-build": {
+      "command": [
+        "python",
+        "-m",
+        "research.transfer",
+        "build",
+        "../result"
+      ],
+      "elapsed_s": 39.08,
+      "interpreter": "Python 3.15.3",
+      "returncode": 0,
+      "revision": "e342199965e55c66e894b030de873d1321033d3a",
+      "ru_maxrss": 2002272256
+    },
+    "checked-compare": {
+      "command": [
+        "python",
+        "-m",
+        "research.transfer",
+        "compare",
+        "../calibration-fix",
+        "../result"
+      ],
+      "elapsed_s": 0.446,
+      "interpreter": "Python 3.15.3",
+      "returncode": 0,
+      "revision": "e342199965e55c66e894b030de873d1321033d3a",
+      "ru_maxrss": 723681280
+    },
+    "checked-controls": {
+      "command": [
+        "python",
+        "-m",
+        "research.graph_unification"
+      ],
+      "elapsed_s": 14.931,
+      "interpreter": "Python 3.15.3",
+      "returncode": 0,
+      "revision": "e342199965e55c66e894b030de873d1321033d3a",
+      "ru_maxrss": 1195048960
+    },
+    "checked-standard": {
+      "command": [
+        "python",
+        "tools/check.py"
+      ],
+      "elapsed_s": 1.75,
+      "interpreter": "Python 3.15.3",
+      "returncode": 0,
+      "revision": "e342199965e55c66e894b030de873d1321033d3a",
+      "ru_maxrss": 177717248
+    },
+    "checked-tests": {
+      "command": [
+        "python",
+        "-m",
+        "unittest",
+        "-v",
+        "research.transfer.test_transfer"
+      ],
+      "elapsed_s": 76.532,
+      "interpreter": "Python 3.15.3",
+      "returncode": 0,
+      "revision": "e342199965e55c66e894b030de873d1321033d3a",
+      "ru_maxrss": 2089353216
+    },
+    "checked-verify": {
+      "command": [
+        "python",
+        "-m",
+        "research.transfer",
+        "verify",
+        "../result"
+      ],
+      "elapsed_s": 23.352,
+      "interpreter": "Python 3.15.3",
+      "returncode": 0,
+      "revision": "e342199965e55c66e894b030de873d1321033d3a",
+      "ru_maxrss": 2025078784
+    },
+    "final-39-build": {
+      "command": [
+        "/usr/bin/python3",
+        "-m",
+        "research.transfer",
+        "build",
+        "../final-39"
+      ],
+      "elapsed_s": 55.81,
+      "interpreter": "Python 3.9.6",
+      "returncode": 0,
+      "revision": "41677f818079ea85bde93cdf0ab1d7d26730dacb",
+      "ru_maxrss": 2594734080
+    },
+    "final-39-catalog": {
+      "command": [
+        "/usr/bin/python3",
+        "tools/catalog.py",
+        "--write"
+      ],
+      "elapsed_s": 0.05,
+      "interpreter": "Python 3.9.6",
+      "returncode": 0,
+      "revision": "41677f818079ea85bde93cdf0ab1d7d26730dacb",
+      "ru_maxrss": 12206080
+    },
+    "final-39-check": {
+      "command": [
+        "/usr/bin/python3",
+        "tools/check.py"
+      ],
+      "elapsed_s": 1.931,
+      "interpreter": "Python 3.9.6",
+      "returncode": 0,
+      "revision": "41677f818079ea85bde93cdf0ab1d7d26730dacb",
+      "ru_maxrss": 408961024
+    },
+    "final-39-compare": {
+      "command": [
+        "/usr/bin/python3",
+        "-m",
+        "research.transfer",
+        "compare",
+        "../result",
+        "../final-39"
+      ],
+      "elapsed_s": 0.686,
+      "interpreter": "Python 3.9.6",
+      "returncode": 0,
+      "revision": "41677f818079ea85bde93cdf0ab1d7d26730dacb",
+      "ru_maxrss": 636026880
+    },
+    "final-39-verify": {
+      "command": [
+        "/usr/bin/python3",
+        "-m",
+        "research.transfer",
+        "verify",
+        "../final-39"
+      ],
+      "elapsed_s": 32.668,
+      "interpreter": "Python 3.9.6",
+      "returncode": 0,
+      "revision": "41677f818079ea85bde93cdf0ab1d7d26730dacb",
+      "ru_maxrss": 1984741376
+    },
+    "final-build": {
+      "command": [
+        "python",
+        "-m",
+        "research.transfer",
+        "build",
+        "../final-out"
+      ],
+      "elapsed_s": 41.126,
+      "interpreter": "Python 3.15.3",
+      "returncode": 0,
+      "revision": "f77f1f274e07bddbfd85222f14dd89fa988fd1f7",
+      "ru_maxrss": 2003517440
+    },
+    "final-catalog": {
+      "command": [
+        "python",
+        "tools/catalog.py",
+        "--write"
+      ],
+      "elapsed_s": 0.036,
+      "interpreter": "Python 3.15.3",
+      "returncode": 0,
+      "revision": "f77f1f274e07bddbfd85222f14dd89fa988fd1f7",
+      "ru_maxrss": 18792448
+    },
+    "final-compare": {
+      "command": [
+        "python",
+        "-m",
+        "research.transfer",
+        "compare",
+        "../result",
+        "../final-out"
+      ],
+      "elapsed_s": 0.469,
+      "interpreter": "Python 3.15.3",
+      "returncode": 0,
+      "revision": "f77f1f274e07bddbfd85222f14dd89fa988fd1f7",
+      "ru_maxrss": 726253568
+    },
+    "final-control": {
+      "command": [
+        "python",
+        "-m",
+        "research.graph_unification"
+      ],
+      "elapsed_s": 16.285,
+      "interpreter": "Python 3.15.3",
+      "returncode": 0,
+      "revision": "f77f1f274e07bddbfd85222f14dd89fa988fd1f7",
+      "ru_maxrss": 1196212224
+    },
+    "final-standard": {
+      "command": [
+        "python",
+        "tools/check.py"
+      ],
+      "elapsed_s": 1.908,
+      "interpreter": "Python 3.15.3",
+      "returncode": 0,
+      "revision": "f77f1f274e07bddbfd85222f14dd89fa988fd1f7",
+      "ru_maxrss": 178782208
+    },
+    "final-tests": {
+      "command": [
+        "python",
+        "-m",
+        "unittest",
+        "-v",
+        "research.transfer.test_transfer"
+      ],
+      "elapsed_s": 81.493,
+      "interpreter": "Python 3.15.3",
+      "returncode": 0,
+      "revision": "f77f1f274e07bddbfd85222f14dd89fa988fd1f7",
+      "ru_maxrss": 2129084416
+    },
+    "final-verify": {
+      "command": [
+        "python",
+        "-m",
+        "research.transfer",
+        "verify",
+        "../final-out"
+      ],
+      "elapsed_s": 24.564,
+      "interpreter": "Python 3.15.3",
+      "returncode": 0,
+      "revision": "f77f1f274e07bddbfd85222f14dd89fa988fd1f7",
+      "ru_maxrss": 2024587264
+    }
+  },
+  "tree": "fddeb9400637dce26d833e327461d9122279dd50"
+}
