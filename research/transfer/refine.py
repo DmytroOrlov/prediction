@@ -1,5 +1,6 @@
 """Cumulative, separately replayable comparisons after the first full import."""
 from .definitions import program
+from .algebra import check
 from .inventory import norm
 from .components import components
 from .conditions import enrich_link, dependency_tests
@@ -30,6 +31,27 @@ def detector(f, r, d):
     score = ["difference", "base", "now"] if sign == "DOWN" else ["difference", "now", "base"]
     temporal = ["before", "baseline_known", "release"]
     basis = q["basis"]
+    text = norm(d["Detection_rule_candidate"])
+    # This project uses the same Threshold_status for two different instructions.
+    # The actual vintage rule specifies only a calibrated cutoff, no chosen percentile.
+    if basis == "same_period_vintages":
+        check("одного периода по двум винтажам" in text and "калибруемого порога" in text
+              and "процентил" not in text, "revision detection contract")
+        inp = {"now": unit, "base": unit, "threshold": unit, "period": "key", "previous_period": "key",
+               "correct_vintages": "bool", "baseline_known": "instant", "release": "instant"}
+        same_period = ["same", "period", "previous_period"]
+        baseline = ["and", temporal, same_period, "correct_vintages"]
+        exceeds = ["above", score, "threshold"]
+        tests["anomaly"] = program("vintage_deviation", inp,
+            {"eligible_base": baseline, "signed_magnitude": score, "above_threshold": exceeds,
+             "candidate": ["and", baseline, exceeds]}, nonnegative=["threshold"],
+            parts={"now": "measure", "base": "measure"}, origin="interpretation_of_draft")
+        f["rule"] = "anomaly/3"
+        f["meaning"].update(calibrated=False, convention="first and next vintage, strict cutoff",
+                            historical_direction=sign)
+        f["loss"] = "aggregation" if "composite" in f["flags"] else ""
+        return
+    check("95-го процентиля" in text, "unjustified percentile")
     inp = {"now": unit, "base": unit, "p95_magnitude": unit, "minimum": unit,
            "baseline_known": "instant", "release": "instant", "new_episode": "bool",
            "window_valid": "bool"}
@@ -37,14 +59,13 @@ def detector(f, r, d):
         inp.update(forecast_available="bool", uses_forecast="bool", uses_past_norm="bool")
         baseline = ["and", temporal, ["same", "forecast_available", "uses_forecast"],
                     ["same", ["not", "uses_forecast"], "uses_past_norm"]]
-    elif basis in ("same_period_vintages", "previous_vintage_fixed_horizon"):
-        tag = "period" if basis.startswith("same") else "horizon"
-        inp.update({tag: "key", "previous_" + tag: "key", "correct_vintages": "bool"})
-        baseline = ["and", temporal, ["same", tag, "previous_" + tag], "correct_vintages"]
+    elif basis == "previous_vintage_fixed_horizon":
+        inp.update(horizon="key", previous_horizon="key", correct_vintages="bool")
+        baseline = ["and", temporal, ["same", "horizon", "previous_horizon"], "correct_vintages"]
     else:
         raise ValueError("unknown anomaly baseline")
     cross = ["above", score, "p95_magnitude"]
-    if "пересечение" in norm(d["Detection_rule_candidate"]):
+    if "пересечение" in text:
         inp["previous_directed_deviation"] = unit
         cross = ["and", cross, ["not", ["above", "previous_directed_deviation", "p95_magnitude"]]]
     else:

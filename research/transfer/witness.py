@@ -44,7 +44,7 @@ def fixture(p, r, yes):
     raw = r["raw"]
     sign = raw.get("Direction")
     unit_cases = {}
-    if tag in ("change", "deviation", "relative", "percentage_points", "directional_tail"):
+    if tag in ("change", "deviation", "relative", "percentage_points", "directional_tail", "vintage_deviation"):
         down = sign == "DOWN"
         downwards = sign == "CONDITIONAL" and yes
         now = (90 if down or downwards else 110) if yes else 100
@@ -113,7 +113,7 @@ def expected_numeric(p, vals):
     tag = p["rule"].split("/")[0]
     if tag in ("deviation", "change"):
         return {"delta": vals["now"] - vals["base"]}
-    if tag == "directional_tail":
+    if tag in ("directional_tail", "vintage_deviation"):
         return {"signed_magnitude": abs(vals["now"] - 100)}
     if tag == "percentage_points":
         return {"points": vals["now"] - 100}
@@ -190,9 +190,19 @@ def exercise(g, emit):
             checks["contrasts"] += 1
         emit(dict(address=k, source=one(r, "subject"), rule=p["rule"], status="учебное",
                   unbound=missing, substitutions=probes))
-        if tag in ("relative", "directional_tail", "change", "deviation", "percentage_points", "high"):
+        if tag in ("relative", "directional_tail", "change", "deviation", "percentage_points", "high",
+                   "vintage_deviation"):
             trial = fixture(p, origin, True)
-            if tag == "directional_tail":
+            if tag == "vintage_deviation":
+                for change, expected in [({"threshold": 10}, False), ({"previous_period": "other"}, False),
+                                         ({"correct_vintages": False}, False), ({"baseline_known": T2}, False),
+                                         ({"baseline_known": T1}, False)]:
+                    check(g.test(k, wire(p, dict(trial, **change)))["candidate"] is expected, (k, change))
+                del trial["threshold"]
+                check(g.test(k, wire(p, trial))["candidate"] is None, ("unknown cutoff", k))
+                checks["anomaly_boundaries"] += 1
+                checks["vintage_only"] += 1
+            elif tag == "directional_tail":
                 trial["p95_magnitude"] = 10
                 check(g.test(k, wire(p, trial))["candidate"] is False, ("on tail", k))
                 trial.update(p95_magnitude=5, minimum=11)
@@ -202,8 +212,6 @@ def exercise(g, emit):
                 trial = fixture(p, origin, True)
                 if "uses_forecast" in trial:
                     trial.update(uses_forecast=False, uses_past_norm=True)
-                elif "previous_period" in trial:
-                    trial["previous_period"] = "other"
                 else:
                     trial["previous_horizon"] = "other"
                 check(g.test(k, wire(p, trial))["eligible_base"] is False, ("basis", k))

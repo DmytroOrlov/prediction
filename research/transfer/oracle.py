@@ -97,6 +97,82 @@ def event(graph, uid, row, anchor, detection):
             check(x["p"]["unit_hint"] == detection["Единица / критерий"], (key, "unit"))
 
 
+def catalogue_answers(graph, events, detection):
+    """Reference verdicts from the release wording, not from expression tags or conversion rules."""
+    counts = Counter()
+    for uid, row in events.items():
+        key = "E/" + uid
+        kind, direction = row["Node_Kind"], row["Direction"]
+        if kind == "STATE":
+            check(direction == "HIGH_STATE", key)
+            # Strict "high" is the stated interpretation, not a historical threshold.
+            for addr in graph.guards[key]:
+                if not addr.rsplit("/", 1)[1].startswith(("level", "component")):
+                    continue
+                for level in (3, 4, 5):
+                    values = {"threshold": {"unit": "test", "n": 4}, "level": {"unit": "test", "n": level}}
+                    check(graph.test(addr, values)["test"] is (level > 4), ("high", key))
+                counts["level_comparisons"] += 1
+            counts["states"] += 1
+            continue
+        if kind != "METRIC_CHANGE":
+            continue
+        change = "test/" + key + "/change"
+        unit = graph.rows[change]["p"]["in"]["now"]
+        if unit.startswith("?"):
+            unit = "test"
+        def value(x):
+            return {"unit": unit, "n": x}
+        # This additional comparison uses a base other than 100 to catch silent
+        # replacement of relative change by absolute differences.
+        rule = detection.get(uid)
+        if rule:
+            hint = rule["Единица / критерий"]
+            if "п.п." in hint or "б.п." in hint:
+                check(unit == ("pp" if "п.п." in hint else "bp"), ("points", key))
+            elif hint.startswith("%"):
+                check(unit == "%", ("percentage", key))
+        relative = "test/" + key + "/relative"
+        check((relative in graph.rows) == (unit not in ("pp", "bp")), ("relative", key))
+        for x in (38, 42):
+            aligned = (x > 40 if direction == "UP" else x < 40 if direction == "DOWN" else True)
+            vals = {"now": value(x), "base": value(40)}
+            answer = graph.test(change, dict(vals, threshold=value(1)))
+            check(answer == {"direction": aligned, "delta": x-40, "test": aligned}, ("direction", key))
+            if relative in graph.rows:
+                pct = graph.test(relative, dict(vals, cutoff_pct={"unit": "%", "n": 3}))
+                check(pct == {"percent_change": 5 if x > 40 else -5, "test": aligned},
+                      ("percent", key))
+        counts["metric_changes"] += 1
+        anomaly = "test/" + key + "/anomaly"
+        check((anomaly in graph.rows) == bool(rule), ("detectable", key))
+        if not rule:
+            continue
+        wording = rule["Detection_rule_candidate"]
+        check(rule["Direction"] == direction and wording.endswith(direction), ("source direction", key))
+        mean = graph.rows[key]["p"]["meaning"]
+        ports = graph.rows[anomaly]["p"]["in"]
+        if "95-го процентиля" in wording:
+            check(mean["percentile"] == 95 and "p95_magnitude" in ports and
+                  ("previous_directed_deviation" in ports) == ("пересечение" in wording) and
+                  ("horizon" in ports) == ("горизонте" in rule["Baseline"]), ("tail", key))
+            counts["source_p95"] += 1
+        else:
+            check("двум винтажам" in wording and "процентил" not in wording and
+                  "percentile" not in mean and not {"p95_magnitude", "minimum", "reentry_valid"} & ports.keys(),
+                  ("not a percentile rule", key))
+            at = {"period": "year-Q1", "previous_period": "year-Q1", "correct_vintages": True,
+                  "baseline_known": "2020-04-30T00:00:00Z", "release": "2020-05-30T00:00:00Z",
+                  "now": value(42 if direction == "UP" else 38), "base": value(40), "threshold": value(1)}
+            for delta, verdict in [({}, True), ({"threshold": None}, None), ({"threshold": value(2)}, False),
+                                   ({"period": "year-Q2"}, False), ({"correct_vintages": False}, False)]:
+                check(graph.test(anomaly, dict(at, **delta))["candidate"] is verdict, ("vintage cutoff", key))
+            counts["source_revision"] += 1
+    check(counts["states"] + counts["metric_changes"] ==
+          sum(r["Node_Kind"] in ("STATE", "METRIC_CHANGE") for r in events.values()), "metric coverage")
+    return counts
+
+
 def edge(graph, uid, r, context, route):
     k = "L/" + uid
     item, result = graph.rows[k], graph.relation(k)
@@ -289,6 +365,7 @@ def audit(g, folder):
             return unique((r[field], r) for r in rows(z, manifest.get(name, name)))
         anchors = by_id("geography_node_bindings", "Event_ID")
         detection = by_id("detection_all_expansion.csv", "Event_ID")
+        result["educational_predicates"] = catalogue_answers(g, core["E"], detection)
         integration = by_id("current_integration", "Event_ID")
         contexts = by_id("geography_edge_context", "Link_ID")
         routes = by_id("edge_routes", "Link_ID")

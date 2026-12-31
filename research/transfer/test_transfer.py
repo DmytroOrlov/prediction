@@ -41,6 +41,9 @@ class FullTransfer(unittest.TestCase):
         self.assertEqual(checks["versions"]["automatic"], 0)
         self.assertEqual(checks["versions"]["calendar"]["grid"], 3640)
         self.assertEqual(checks["calculator"]["vectors"], 406)
+        self.assertEqual(checks["versions"]["educational_predicates"], {
+            "states": 1050, "level_comparisons": 1075, "metric_changes": 12742,
+            "source_p95": 6760, "source_revision": 14})
         self.assertEqual(checks["holdout"]["held_ids"], 71)
         self.assertEqual(checks["transitions"]["lost"], 0)
 
@@ -64,6 +67,16 @@ class FullTransfer(unittest.TestCase):
         link, = self.query("L07208", "--brief")
         self.assertEqual(link["relation"]["target"], ["L/L01302"])
         self.assertEqual(link["assessment"]["permission"], "blocked")
+
+    def test_same_period_revision(self):
+        vals = {"now": {"n": "2.1", "unit": "pp"}, "base": {"n": "1.8", "unit": "pp"},
+                "period": "Q1", "previous_period": "Q1", "correct_vintages": True,
+                "baseline_known": "2020-04-30T00:00:00Z", "release": "2020-05-30T00:00:00Z",
+                "threshold": {"n": "0.2", "unit": "pp"}}
+        result = self.query("E12364", "--test", "anomaly", "--values", json.dumps(vals))
+        self.assertIs(result["answer"]["candidate"], True)
+        self.assertEqual(result["answer"]["signed_magnitude"], "3/10")
+        self.assertNotIn("tail", result["answer"])
 
     def test_history(self):
         doc, = self.query("B123", "--known", "2026-12-26T02:24:49Z", "--on", "2022-02-23")
