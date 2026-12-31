@@ -1,10 +1,10 @@
 """Explicit educational substitutions. No ID tables, inference of demand or source-path constants."""
 from collections import defaultdict
-from copy import copy, deepcopy
+from copy import deepcopy
 from fractions import Fraction
 from .algebra import check, number, canonical_number, address
 from .arithmetic import arithmetic
-from .reader import one
+from .reader import Graph, one
 from .storage import stamp
 
 
@@ -130,12 +130,15 @@ def trial(g, scenario, on, uid, change):
     key = view.active[uid]
     record = deepcopy(g.rows[key])
     change(record)
-    record["p"].update(origin="учебное", replaces=key, evidence={}, status="counterfactual")
+    record["p"].update(origin="учебное", replaces=key, evidence={}, status="counterfactual",
+                       meaning_origin="scenario", meaning_rule=scenario["version"])
+    for field in ("limit", "use", "check", "stage"):
+        record["p"].pop(field, None)
     record["roles"].pop("evidence")
     record.pop("raw")
-    branch = copy(g)
-    branch.rows = {**g.rows, key: record}
-    # All paths in this branch are recomputed by Slice directly from roles.
+    # Rebuild even reverse incidence from this one edited record. References
+    # outside the historical domain must be declared by the training input.
+    branch = Graph(dict(g.data, facts={**g.rows, key: record}))
     return branch.slice(scenario["known"], on)
 
 
@@ -242,7 +245,8 @@ def shipments(g, scenario, *, stopped, switch=False, larger=False, share=False):
     pools, rights = {}, {}
     for pool in d["pools"] + ([d["local_right"]] if share else []):
         at = pool["at"]
-        check((at.startswith("training/") or view.visible(at)) and pool["unit"] == d["unit"],
+        check((at.startswith("training/") or (at.startswith("object/") and view.visible(at))) and
+              pool["unit"] == d["unit"],
               ("unknown pool or unit", at))
         check(at not in pools and at not in rights and pool["kind"] in ("physical", "share"),
               "ambiguous or duplicate quota")
@@ -314,7 +318,9 @@ def passage(g, scenario, limit=None):
     key = candidates[0]
     if limit is not None:
         def change(r):
-            r["p"]["meaning"]["schedule"]["value"] = natural(limit)
+            original = r["p"]["meaning"]["schedule"]
+            r["p"]["meaning"] = {"schedule": dict(value=natural(limit), unit=original["unit"],
+                                                    category=original["category"], pool=original["pool"])}
         s = trial(g, scenario, p["on"], key.split("@")[0], change)
     schedule = s.rows[key]["p"]["meaning"]["schedule"]
     actual = qty(schedule["value"], schedule["unit"])

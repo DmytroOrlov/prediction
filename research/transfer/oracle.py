@@ -1,15 +1,47 @@
 """Full read-back checks. Independent register, joins and answers, no converter imports."""
 from collections import Counter, defaultdict
 from copy import deepcopy
-from datetime import date
-from itertools import product
 from zipfile import ZipFile
 import json
 from .inventory import ARCHIVE, MANIFEST, LAYERS, STAMP, collect, rows, unique, norm, census
 from .algebra import check
 from .reader import space, one, stable, CORE
 from .ledger import rows as ledger_rows
-from .storage import load
+
+
+def source_register(g):
+    """A second path to every primary key. No inventory.collect or X-007 converter."""
+    from dependencies import core as m1
+    import csv
+    import io
+    source = m1.load()
+    expected = set()
+    def take(key, raw):
+        check(key not in expected and key in g.rows and g.rows[key]["raw"] == raw,
+              ("primary record", key))
+        expected.add(key)
+    with ZipFile(ARCHIVE) as archive:
+        index = json.loads(archive.read("manifest.json"))
+        for ns, name, field in (("E", "nodes", "Event_ID"), ("L", "edges", "Link_ID"),
+                                ("place", "geography_entities", "Geo_ID"),
+                                ("geo", "geography_relations", None), ("ref", "sources.csv", "Source_ID"),
+                                ("georef", "geography_sources", "Source_ID")):
+            with archive.open(index.get(name, name)) as stream:
+                seq = csv.reader(io.TextIOWrapper(stream, encoding="utf-8-sig", newline=""))
+                fields = next(seq)
+                check(len(fields) == len(set(fields)), name)
+                for n, cells in enumerate(seq, 1):
+                    check(len(cells) == len(fields), (name, n))
+                    identity = cells[fields.index(field)] if field else str(n)
+                    take(ns + "/" + identity, dict(zip(fields, cells)))
+    for uid, raw in source.refs.items():
+        take("doc/" + uid, raw)
+    for uid, raw in source.objects.items():
+        take("object/" + uid, raw)
+    for (uid, registered), raw in source.versions.items():
+        take("B/" + uid + "@" + registered, raw)
+    check(expected == set(g.core), "source namespace mismatch")
+    return source
 
 
 def keys(core, graph):
@@ -45,6 +77,7 @@ def event(graph, uid, row, anchor, detection):
     if row["Scenario_ID"]:
         check(one(item, "scenario").split("/")[1] == row["Scenario_ID"], key)
     if detection:
+        check(roles["family"] == ["family/" + detection["Family_ID"]], ("family", key))
         check(p["detection"] == detection["Detection_rule_candidate"] and
               p["family"] == detection["Family_ID"] and p["unit_hint"] == detection["Единица / критерий"]
               and p["baseline"] == detection["Baseline"], key)
@@ -74,6 +107,13 @@ def edge(graph, uid, r, context, route):
     check({"modify": "EDGE_MODIFIER", "conflict": "CONSISTENCY_CONSTRAINT", "signal": "PREDICTOR",
            "cause": "CAUSAL_CANDIDATE", "feedback": "FEEDBACK_CANDIDATE"}[result["op"]] ==
           r["Relation_Class"], ("class", k))
+    check(("no_guard" not in p["flags"]) == bool(result["guard"]), ("guard coverage", k))
+    check(roles.get("root", []) == (["E/" + r["Root_Event_ID"]] if r["Root_Event_ID"] else []),
+          ("root", k))
+    check(roles.get("family", []) == (["review/" + route["Family_ID"]] if route["Family_ID"] else []) and
+          roles.get("pair", []) == (["pair/" + route["Pair_ID"]] if route["Pair_ID"] else []), ("group", k))
+    for field in ("Mirror_Link_ID", "Conditional_upstream_Link_ID"):
+        check(roles.get(field, []) == ["L/" + x for x in p["review"][field].split("|") if x], (field, k))
     if r["Orientation"] == "UNDIRECTED":
         check(p["meaning"]["symmetric"] and set(roles["left"] + roles["right"]) == {source, destination}, k)
     check(p["lag"] == [r[k] for k in ("Lag_Encoding", "Lag_min", "Lag_max", "Lag_unit")] and
@@ -141,7 +181,7 @@ def reachable(adj, node):
         reached = expanded
 
 
-def calendar(core, g):
+def calendar(core, g, registry):
     versions = core["B"]
     days = {"0001-01-01"} | {r[x] for r in versions.values() for x in ("since", "until")}
     moments = {STAMP, "2000-01-01T00:00:00Z"} | {k.split("@")[1] for k in versions}
@@ -168,6 +208,8 @@ def calendar(core, g):
                       versions[uid]["status"] == "confirmed" and
                       versions[uid]["since"] <= day < versions[uid]["until"]}
             view = g.slice(moment, day)
+            check(registry.snapshot(day, moment).facts == {k: versions[v] for k, v in wanted.items()},
+                  ("source snapshot", day, moment))
             check(view.active == {"B/" + k: "B/" + v for k, v in wanted.items()}, ("active", day, moment))
             expected = set()
             direct, reverse = defaultdict(set), defaultdict(set)
@@ -237,7 +279,9 @@ def mutate(g, core, anchors, detection, contexts, routes):
 def audit(g, folder):
     core, meta, _ = collect()
     check(g.data["source"] == meta, "provenance")
-    result = {"key_totals": keys(core, g), "census": census(core), "calendar": calendar(core, g)}
+    registry = source_register(g)
+    result = {"key_totals": keys(core, g), "census": census(core), "calendar": calendar(core, g, registry),
+              "second_pass": "archive/csv.reader + dependencies.core snapshots"}
     manifest = json.loads(MANIFEST.read_bytes())
     groups, overlays = defaultdict(list), defaultdict(list)
     with ZipFile(ARCHIVE) as z:
@@ -307,9 +351,7 @@ def audit(g, folder):
 
 def correspondence(g, folder):
     """Cross-check both directions. An applicable question never asserts that two subjects coincide."""
-    from .reader import space
     from .ledger import alignment
-    from .inventory import norm
     view = g.slice()
     seen = set()
     supported, candidates = set(), set()

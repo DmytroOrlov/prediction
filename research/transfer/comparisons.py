@@ -4,8 +4,8 @@ from itertools import combinations
 from pathlib import Path
 import re
 from .algebra import check, OPS
-from .reader import CORE, space, one, signature_counts
-from .storage import encode, stamp, write, load
+from .reader import CORE, space, signature_counts
+from .storage import stamp, write
 from .grades import grade, category
 from .ledger import stream
 from .inventory import norm

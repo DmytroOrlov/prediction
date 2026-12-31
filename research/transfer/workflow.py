@@ -8,9 +8,9 @@ import shutil
 import time
 from .algebra import check
 from .inventory import ROOT
-from .reader import Graph, space
+from .reader import Graph
 from .storage import digest, load, write, index, encode
-from . import comparisons, held, isolate, layers, ledger, oracle, probes
+from . import comparisons, costs, held, isolate, layers, ledger, oracle, probes
 
 HERE = Path(__file__).resolve().parent
 GRAPH = "G.json.gz"
@@ -59,19 +59,22 @@ def diagnostics(folder, out):
     report["calculator"] = layers.calculator(graph, out)
     report["dictionary"] = comparisons.dictionary(graph, out)
     report["transitions"] = compare_ledger(graph, folder)
+    report["complexity"] = costs.measure(graph, out)
     report["holdout"] = held.verify(graph, out)
-    with ledger.stream(out / "witnesses.jsonl.gz") as emit:
-        report["domains"] = probes.exercise(graph, emit)
+    report["domains"] = load(folder / "domains.json")
+    check(report["domains"]["programs"] == validate["operators"]["bind"], "unexercised programs")
     report["concepts"] = probes.catalogue(graph)
     report["periods"] = probes.periods(graph)
     report["examples"] = probes.runs(graph, load(folder / "runs.json"), load(folder / "scenarios.json"))
     check(report["versions"]["coverage"] == report["transitions"]["versions"], "unhandled key")
     write(out / "checks.json", report)
+    (out / "costs.md").write_text(costs.render(load(folder / "comparisons.json"), report), encoding="utf-8")
     return graph.data["base"]
 
 
 def summaries(folder):
     out = ledger.aggregate(folder)
+    check(costs.recalculate(folder) == (folder / "costs.md").read_text(encoding="utf-8"), "costs")
     check(encode(out) == encode(load(folder / "summary.json")), "ledger summary")
     check(ledger.render(out) == (folder / "tables.md").read_text(encoding="utf-8"), "rendered summary")
     return out

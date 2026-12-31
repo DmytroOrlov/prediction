@@ -2,13 +2,13 @@
 import csv
 import io
 import json
-from collections import defaultdict, Counter
+from collections import defaultdict
 from zipfile import ZipFile
 
 from research.graph_unification.sources import read_material
 from research.graph_unification.importer import materialize
 from research.graph_unification.incidence import Compact
-from .inventory import (ARCHIVE, STAMP, VERSION, MANIFEST, LAYERS, collect, families,
+from .inventory import (ARCHIVE, STAMP, MANIFEST, LAYERS, collect, families,
                         census, select, require)
 from .definitions import definition
 from .relations import dependency, link

@@ -6,7 +6,7 @@ from .inventory import ROOT
 from .ledger import csv_file
 from .reader import stable
 from .storage import load
-from .probes import T0, T1, T2
+from .witness import T0, T1, T2
 
 EXPECTED = ROOT / "docs/simulation/transfer/EXPECTATIONS.md"
 

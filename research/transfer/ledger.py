@@ -1,11 +1,10 @@
 """Answers and coverage derived from the read-back graph, with no access to source tables."""
 import csv
 import gzip
-import io
 import json
 from collections import Counter, defaultdict
 from contextlib import contextmanager
-from .reader import CORE, LINKS, space, one, stable, address_key, signature_counts
+from .reader import space, stable, address_key, signature_counts
 from .grades import REASONS, grade, category
 from .storage import encode, load, write
 from .algebra import check

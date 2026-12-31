@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 import sys
 from .algebra import check
-from .reader import Graph, space, stable
+from .reader import Graph, stable
 from .storage import load
 
 
@@ -32,6 +32,9 @@ def query(args):
                 answers = g.slice(known, args.on).query(k)
                 for a in answers:
                     a.update(as_known=known, latest_at_cutoff=view.latest.get(uid) == k)
+                    if view.known >= g.snapshot:
+                        a["retrospective"] = dict(assessment=entry(g, k),
+                            tests={t: g.rows[t] for t in g.guards[k]}, latest_at_cutoff=k == view.latest.get(uid))
                 docs.extend(answers)
         return docs
     docs = view.query(key)
@@ -94,6 +97,7 @@ def main():
                                     help="1–4 только промежуточный граф")
     commands["compare"].add_argument("second", type=Path)
     commands["run"].add_argument("--inputs", type=Path)
+    commands["summary"].add_argument("--costs", action="store_true")
     q = commands["query"]
     q.add_argument("id")
     q.add_argument("--known", help="время знания YYYY-MM-DDTHH:MM:SSZ")
@@ -113,7 +117,11 @@ def main():
         display(replay(graph_at(args.folder), load(args.inputs or path / "scenarios.json")))
     elif args.command == "summary":
         from .ledger import aggregate, render
-        print(render(aggregate(args.folder)), end="")
+        if args.costs:
+            from .costs import recalculate
+            print(recalculate(args.folder), end="")
+        else:
+            print(render(aggregate(args.folder)), end="")
     else:
         from . import workflow
         if args.command == "build":

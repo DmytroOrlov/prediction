@@ -1,5 +1,4 @@
 """Cumulative, separately replayable comparisons after the first full import."""
-import re
 from .definitions import program
 from .inventory import norm
 from .components import components

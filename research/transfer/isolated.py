@@ -6,12 +6,13 @@ import _strptime  # preload before the guard
 from .algebra import check, utc
 from .dynamics import replay
 from .reader import Graph
-from .ledger import produce, render
+from .ledger import produce, render, stream
+from .witness import exercise
 from .storage import load, write
 
 OUTPUTS = ("coverage.jsonl.gz", "exceptions.jsonl.gz", "ids.jsonl.gz", "matches.jsonl.gz",
            "graph-counts.json", "questions.json", "summary.json", "tables.md", "runs.json",
-           "isolation.json")
+           "isolation.json", "witnesses.jsonl.gz", "domains.json")
 
 
 def main():
@@ -46,6 +47,8 @@ def main():
     scenario = load(root / "scenarios.json")
     check(opened == {"G.json.gz", "scenarios.json"}, opened)
     answer = replay(g, scenario)
+    with stream(root / "witnesses.jsonl.gz") as emit:
+        write(root / "domains.json", exercise(g, emit))
     check(opened == {"G.json.gz", "scenarios.json"}, opened)
     write(root / "runs.json", answer)
     summary = produce(g, root)

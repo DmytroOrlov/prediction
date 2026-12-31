@@ -7,7 +7,7 @@ import sys
 from .algebra import check
 from .isolated import OUTPUTS
 
-RUNTIME = ("__init__", "reader", "algebra", "arithmetic", "storage", "dynamics", "ledger", "grades", "isolated")
+RUNTIME = ("__init__", "reader", "algebra", "arithmetic", "storage", "dynamics", "ledger", "grades", "witness", "isolated")
 
 
 def execute(folder, verify=False):

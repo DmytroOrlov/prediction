@@ -66,9 +66,10 @@ def downstream(facts):
         p["meaning"].update(review_required=["sign", "causal_identification", "regime"],
                             proof="unique(root,intermediate) + included condition")
         p["flags"].append("downstream_review")
+        if p["has_test"]:
+            p["flags"].remove("no_guard")
         if not prior["loss"] and p["loss"] != "direction":
             p["loss"] = ""
-            p["flags"].remove("no_guard")
         elif p["loss"] == "condition":
             p["loss"] = prior["loss"] or "condition"
 
