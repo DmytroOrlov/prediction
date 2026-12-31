@@ -13,6 +13,7 @@
 | Что проверено на одном графе? | [Выводы R-007](research/R-007.md), [опыт X-007](experiments/X-007.md), [сравнение шести вариантов](simulation/unification/TRIALS.md), [журнал и воспроизведение](simulation/unification/PROGRESS.md) |
 | Насколько надёжно предложение D? | [Ревью R-008 с примером](research/R-008.md), [публикация, контрольные суммы и код повторных опытов](simulation/unification/REVIEW_CHECKS.md) |
 | Что удалось извлечь из полного G? | [Результаты X-008](experiments/X-008.md), [границы ответов R-009](research/R-009.md), [повтор и запрос по ID](simulation/transfer/READBACK.md) |
+| Что показала независимая проверка X-008? | [R-010](research/R-010.md), [контрпримеры и очередь предметной проверки](simulation/transfer/review/) |
 | Что требуется перенести? | [Каталог 4.4.1](../graph/README.md), [зависимости M1](dependencies/README.md) и [примеры соответствий и пробелов](dependencies/MAPPING.md) |
 | Что проверено в M2? | [Выбор модели](research/R-005.md), [применимость старых правил](research/R-006.md), [эксперимент и приёмка](experiments/X-006.md) |
 

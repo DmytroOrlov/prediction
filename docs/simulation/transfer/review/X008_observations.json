@@ -1,0 +1,425 @@
+{
+  "sha256": "c2402b975b0fce97034772105d44ea5b302d74d64db1e7fd8edf9decb2eabef5",
+  "original_x008": true,
+  "manifest_files": 26,
+  "facts": 97910,
+  "operations": {
+    "needs": 99,
+    "open": 73,
+    "ref": 19429,
+    "cause": 6324,
+    "signal": 1704,
+    "modify": 4000,
+    "conflict": 3309,
+    "feedback": 100,
+    "template": 11788,
+    "geo": 478,
+    "match": 338,
+    "bind": 50268
+  },
+  "roles": 302233,
+  "coverage": {
+    "ids": 32214,
+    "versions": 32227,
+    "grades": {
+      "partial": 3853,
+      "stored": 421,
+      "full": 27953
+    },
+    "by_class": {
+      "confirmed": {
+        "partial": 99
+      },
+      "candidate": {
+        "partial": 63
+      },
+      "narrowed": {
+        "partial": 10
+      },
+      "PRIMARY_EVENT": {
+        "partial": 834,
+        "stored": 385,
+        "full": 60
+      },
+      "RARE_SCENARIO": {
+        "stored": 36,
+        "partial": 29
+      },
+      "METRIC_CHANGE": {
+        "full": 11932,
+        "partial": 810
+      },
+      "STATE": {
+        "full": 871,
+        "partial": 179
+      },
+      "CAUSAL_CANDIDATE": {
+        "full": 4747,
+        "partial": 1577
+      },
+      "PREDICTOR": {
+        "full": 1452,
+        "partial": 252
+      },
+      "EDGE_MODIFIER": {
+        "full": 4000
+      },
+      "CONSISTENCY_CONSTRAINT": {
+        "full": 3309
+      },
+      "FEEDBACK_CANDIDATE": {
+        "full": 100
+      },
+      "doc": {
+        "full": 272
+      },
+      "geo": {
+        "full": 478
+      },
+      "georef": {
+        "full": 9
+      },
+      "process": {
+        "full": 100
+      },
+      "resource": {
+        "full": 56
+      },
+      "place": {
+        "full": 454
+      },
+      "ref": {
+        "full": 113
+      }
+    },
+    "primary_full_families": [
+      "E0051",
+      "E0061",
+      "E0071",
+      "E0091",
+      "E0351",
+      "E0371"
+    ],
+    "reasons": {
+      "knowledge": 962,
+      "identity": 73,
+      "source": 2466,
+      "code": 773
+    },
+    "main": {
+      "unique": 17091,
+      "formula": 14437,
+      "bounds": 278,
+      "unimplemented": 421
+    },
+    "all_questions_including_na": {
+      "missing": 27182,
+      "unique": 17091,
+      "formula": 28078,
+      "na": 5086,
+      "bounds": 278,
+      "unimplemented": 1194
+    }
+  },
+  "bridges": {
+    "note": "Structural only. No validity date, guards, material effects or predictions.",
+    "primary": 1279,
+    "outgoing_cause": 950,
+    "matches": {
+      "candidate": 312,
+      "applies": 23,
+      "context": 3
+    },
+    "all_applies": {
+      "targets": [
+        "E/E0527",
+        "E/E0655",
+        "E/E0761",
+        "E/E0763",
+        "E/E0937",
+        "E/E10443",
+        "E/E10444",
+        "E/E1779",
+        "E/E1781"
+      ],
+      "primary_min_hops": {
+        "E/E0403": 1,
+        "E/E0404": 1,
+        "E/E0527": 0,
+        "E/E0655": 0,
+        "E/E0761": 0,
+        "E/E0763": 0,
+        "E/E0937": 0
+      },
+      "primary_full": []
+    },
+    "latest_needs_only": {
+      "targets": [
+        "E/E0527",
+        "E/E0655",
+        "E/E0761",
+        "E/E0763",
+        "E/E10443",
+        "E/E10444",
+        "E/E1779",
+        "E/E1781"
+      ],
+      "primary_min_hops": {
+        "E/E0403": 1,
+        "E/E0404": 1,
+        "E/E0527": 0,
+        "E/E0655": 0,
+        "E/E0761": 0,
+        "E/E0763": 0
+      },
+      "primary_full": []
+    }
+  },
+  "unresolved_among_full": {
+    "E": 4887,
+    "L": 6923
+  },
+  "probes": {
+    "low_state": {
+      "review_candidates": [
+        "E/E4473",
+        "E/E4483",
+        "E/E4493",
+        "E/E4503",
+        "E/E4513",
+        "E/E5223",
+        "E/E5233",
+        "E/E5243",
+        "E/E5253",
+        "E/E5263"
+      ],
+      "grade": "full",
+      "label": "Высокий уровень / превышение порога — Низкое отношение мировых запасов к потреблению (дефицит): Пшеница Причерноморья",
+      "ratio": {
+        "percentage": 5,
+        "ratio": "1/20"
+      },
+      "threshold_pct": 10,
+      "raw_ratio_pct": {
+        "5": {
+          "test": false
+        },
+        "10": {
+          "test": false
+        },
+        "20": {
+          "test": true
+        }
+      },
+      "requirement": "Resolve HIGH_STATE vs low raw ratio explicitly or mark ambiguous."
+    },
+    "debt_reserves": {
+      "same_rule": [
+        "E/E10197",
+        "E/E10198",
+        "E/E10199",
+        "E/E10200",
+        "E/E10201",
+        "E/E10202",
+        "E/E10203",
+        "E/E10204",
+        "E/E10205",
+        "E/E10206",
+        "E/E10207",
+        "E/E10208",
+        "E/E10209",
+        "E/E10210",
+        "E/E10211",
+        "E/E10212",
+        "E/E10213",
+        "E/E10214",
+        "E/E10215",
+        "E/E10216",
+        "E/E10217",
+        "E/E10218",
+        "E/E10219",
+        "E/E10220",
+        "E/E10221",
+        "E/E10222",
+        "E/E10223",
+        "E/E10224",
+        "E/E10225",
+        "E/E10226",
+        "E/E10227",
+        "E/E10228",
+        "E/E10229",
+        "E/E10230"
+      ],
+      "grade": "full",
+      "expected_ratio": "6/5",
+      "observed": {
+        "percentage": null,
+        "within": false
+      }
+    },
+    "share_to_change": {
+      "same_interface": 1420,
+      "full": 1402,
+      "levels": [
+        {
+          "percentage": 10,
+          "within": true
+        },
+        {
+          "percentage": 15,
+          "within": true
+        }
+      ],
+      "grade": "full",
+      "expected_delta_pp": 5,
+      "relative_change_pct": 50,
+      "observed": {
+        "error": "('unit', 'base', 'pp', '%')"
+      }
+    },
+    "S3_loss_1/5": {
+      "first": 11,
+      "total": 1320,
+      "deadline_at_start": {
+        "4": 7,
+        "6": 5
+      },
+      "output_by_reserve_start": {
+        "1": 1400,
+        "2": 1400,
+        "3": 1400,
+        "4": 1400,
+        "5": 1400,
+        "6": 1400,
+        "7": 1400,
+        "8": 1400,
+        "9": 1400,
+        "10": 1400,
+        "11": 1400,
+        "12": 1380,
+        "13": 1360,
+        "14": 1340
+      },
+      "last_receipt_start_for_full_plan": 11,
+      "viable_decisions_for_4day_prep_from_day_1": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "S3_loss_3/10": {
+      "first": 7,
+      "total": 1180,
+      "deadline_at_start": {
+        "4": 3,
+        "6": 1
+      },
+      "output_by_reserve_start": {
+        "1": 1400,
+        "2": 1400,
+        "3": 1400,
+        "4": 1400,
+        "5": 1380,
+        "6": 1360,
+        "7": 1340,
+        "8": 1320,
+        "9": 1300,
+        "10": 1280,
+        "11": 1260,
+        "12": 1240,
+        "13": 1220,
+        "14": 1200
+      },
+      "last_receipt_start_for_full_plan": 4,
+      "viable_decisions_for_4day_prep_from_day_1": []
+    },
+    "S3_interval": {
+      "requested": [
+        "1/5",
+        "3/10"
+      ],
+      "result": {
+        "extremes": [
+          7,
+          11
+        ],
+        "loss_threshold_exclusive": "1/7",
+        "samples": [
+          {
+            "loss": "1/5",
+            "first": 11,
+            "total": 1320
+          },
+          {
+            "loss": "6/35",
+            "first": 12,
+            "total": 1360
+          },
+          {
+            "loss": "1/7",
+            "first": null,
+            "total": 1400
+          },
+          {
+            "loss": "31/140",
+            "first": 10,
+            "total": 1290
+          },
+          {
+            "loss": "3/10",
+            "first": 7,
+            "total": 1180
+          }
+        ],
+        "probability": null
+      },
+      "out_of_range": [
+        "6/35",
+        "1/7"
+      ]
+    },
+    "B007": {
+      "key": "test/B/B007@2026-12-26T01:31:54Z/slot",
+      "limit": 6,
+      "unserved": 1,
+      "supplied_free": 7,
+      "requested": 7,
+      "individual": {
+        "eligible": true
+      }
+    },
+    "S5": {
+      "before": {
+        "A": 8,
+        "B": 18,
+        "C": null,
+        "D": 18
+      },
+      "new_order": {
+        "to": "A",
+        "rank": 100,
+        "max": 10,
+        "start": 4,
+        "pool": null,
+        "delay": 0
+      },
+      "after": {
+        "A": null,
+        "B": null,
+        "C": null,
+        "D": 18
+      }
+    },
+    "S4": {
+      "normal": 70,
+      "stopped": 42,
+      "independent": 60,
+      "stock": 52
+    }
+  },
+  "S3_reference_checks": 203
+}
