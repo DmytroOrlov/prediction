@@ -12,7 +12,7 @@ EXPECTED = ROOT / "docs/simulation/transfer/EXPECTATIONS.md"
 
 
 def verify(g, folder):
-    selected = load(folder / "register.json")["selection"]
+    selected = load(ROOT / "research/transfer/register.json")["selection"]
     held = selected["held"]
     pairs = [row.split("|")[1:3] for row in EXPECTED.read_text(encoding="utf-8").splitlines()
              if row.startswith("| ") and row[2] in "ELBN"]
