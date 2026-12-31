@@ -273,12 +273,15 @@ class Slice:
         docs = []
         for key in self.lookup(identity):
             r = self.rows[key]
-            answer = dict(key=key, fact=r, origins=self.graph.origins(key),
+            public = r
+            if self.known < self.graph.snapshot:
+                public = {**r, "p": {k: v for k, v in r["p"].items() if k != "cluster"}}
+            answer = dict(key=key, fact=public, origins=self.graph.origins(key),
                           properties=self.graph.property_row(key), matches=self.joins(key))
             if space(key) in CORE:
                 answer["tests"] = {q: self.rows[q] for q in self.graph.guards[key]}
                 answer["addresses"] = [x for x in self.graph.addresses(key) if self.visible(x)]
-                answer["references"] = {e: self.rows[e]["p"] for e in r["roles"].get("evidence", [])
+                answer["references"] = {e: {k: v for k, v in self.rows[e]["p"].items() if k != "cluster"} for e in r["roles"].get("evidence", [])
                                         if self.visible(e)}
             if r["op"] in LINKS:
                 answer["relation"] = self.graph.relation(key)

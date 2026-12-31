@@ -113,6 +113,12 @@ def change(r, d):
 
 
 ACTIONS = [
+    ("acceleration", r"\bускор"),
+    ("comparison_to_expectation", r"(выше|ниже) (?:сезонных )?(?:ожиданий|консенсуса|прогноза)"),
+    ("termination", r"^(?:отзыв|отмена|снятие|срыв|разрыв|утрата)"),
+    ("easing", r"^(?:неожиданное )?смягчение"),
+    ("tightening", r"^ужесточение"),
+    ("spread", r"\bраспространени"),
     ("forecast", r"^прогноз |прогноза |оценк[аи] |оценк[аи]$"),
     ("announcement", r"объявлен|признание|сообщени"),
     ("effective", r"вступление в силу"),
@@ -123,7 +129,7 @@ ACTIONS = [
     ("introduction", r"ввод |введени|активаци|переход"),
     ("termination", r"отмен|отзыв|сняти|утрат|расторж|разрыв|распад"),
     ("shock", r"катастроф|буря|землетрясен|циклон|эпидеми|эпидемическ|засух|пандем|ущерб"),
-    ("increase", r"рост|повыш|усил|расшир|увелич|накоп|приток|ускор|скачок|наращива"),
+    ("increase", r"\bрост|повыш|усил|расшир|увелич|накоп|приток|скачок|наращива"),
     ("decrease", r"падени|снижен|сокращ|уменьш|понижен|ослаб|сужен|отток"),
     ("decision", r"решени|вынесени|отклонени|договор|закон|судом"),
     ("distress", r"паник|неплатёж|дефолт|кризис|дефицит"),
@@ -147,6 +153,8 @@ def event(r, d):
     actors = [k for k, pattern in ACTORS if re.search(pattern, s)]
     meta = dict(action=action, participants=actors or ["?participant"], subject=m,
                 mode="scenario" if rare else "pattern", episode=False)
+    if action == "acceleration":
+        meta["underlying_process"] = re.split(r"\bускор\w*\s*", s, maxsplit=1)[1] or "?process"
     if "неожиданное" in s and "ключевой ставки" in s:
         cmp = "positive" if "повышение" in s else "negative"
         delta = ["difference", "after", "before"]
