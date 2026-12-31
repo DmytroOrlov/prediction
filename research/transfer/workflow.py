@@ -60,7 +60,8 @@ def diagnostics(folder, out):
     report["dictionary"] = comparisons.dictionary(graph, out)
     report["transitions"] = compare_ledger(graph, folder)
     report["holdout"] = held.verify(graph, out)
-    report["domains"] = probes.exercise(graph)
+    with ledger.stream(out / "witnesses.jsonl.gz") as emit:
+        report["domains"] = probes.exercise(graph, emit)
     report["concepts"] = probes.catalogue(graph)
     report["periods"] = probes.periods(graph)
     report["examples"] = probes.runs(graph, load(folder / "runs.json"), load(folder / "scenarios.json"))

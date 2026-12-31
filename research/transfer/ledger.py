@@ -26,6 +26,20 @@ QUESTIONS = {
     "match": "Есть ли основание отождествить объект или ограничение с записью каталога?",
 }
 
+# These are the specific information requirements for additional questions.
+REQUIRED = {
+    "observation": "Датированный эпизод или измерение и время доступности, объект и источник",
+    "match": "Однозначное указание обеих сторон на один объект, версию, стадию и область",
+    "proof": "Документальное подтверждение условий use, limit и контрольного вопроса check",
+    "volume": "Доступ, право, уже занятые доли, запас, поток и предел в общих единицах на дату",
+    "guard": "Значения именованных условий или критерий активации, временные метки и режим",
+    "value": "Измеренные входы, оценка эффекта и допуск после предметной проверки",
+    "event": "Участники, наступление каждого компонента, критерий и временные метки",
+    "scenario": "Составные эпизоды, порядок, совместность и применимость к одной области",
+    "change": "Ряд и владелец, единица, база, окно, время известности и порог",
+    "state": "Измерение на заданный момент и срок его действия, владелец, единица и порог",
+}
+
 
 @contextmanager
 def stream(path):
@@ -132,9 +146,13 @@ def entry(g, k):
     if ns in ("object", "B"):
         questions["match"] = outcome("missing", dict(identity="not established", association=alignment(g, k)))
     source = "M1" if ns in ("B", "doc", "object") else "4.4.1"
+    for name, q in questions.items():
+        if q["status"] not in ("unique", "na"):
+            q["requires"] = REQUIRED[name]
     return dict(source=source, key=k, **address_key(k, item), category=c, family=p["cluster"],
                 addresses=g.addresses(k), layers=g.properties.get(k, []), rule=p["rule"], provenance=evidence(g, k, ns, item),
-                form=form, main=main, question=QUESTIONS[main], answer=questions[main],
+                form=form, computation=any(u != "bool" for t in tests for u in g.rows[t]["p"]["types"].values()),
+                main=main, question=QUESTIONS[main], answer=questions[main],
                 questions=questions, free=free, permission=permit, origin_status=p.get("status"),
                 automatic=False, complete=status, cause=loss, reason=reason[0], blocks=reason[1],
                 lost=reason[2], retest=reason[3], flags=flags,
@@ -177,7 +195,7 @@ def aggregate(folder):
     examples, families, ids = defaultdict(list), defaultdict(set), defaultdict(set)
     problems, reason_counts, flags = Counter(), Counter(), Counter()
     forms, qs, primary = Counter(), defaultdict(Counter), defaultdict(Counter)
-    count_per_id, blocked = {}, Counter()
+    count_per_id, blocked, numeric, blocked_ids = {}, Counter(), Counter(), defaultdict(set)
     eligibility = defaultdict(Counter)
     for r in rows(folder / "coverage.jsonl.gz"):
         k, c, complete = r["key"], r["category"], r["complete"]
@@ -188,10 +206,14 @@ def aggregate(folder):
             eligibility[label][r["permission"]] += 1
             families[label].add(r["family"])
             ids[label].add(stable(k))
+        if r["computation"]:
+            for label in ("ALL", r["source"], c):
+                numeric[label] += 1
         for name, q in r["questions"].items():
             qs[name][q["status"]] += 1
             if q["status"] not in ("unique", "na"):
                 blocked[name] += 1
+                blocked_ids[name].add(stable(k))
         primary[r["main"]][r["answer"]["status"]] += 1
         flags.update(r["flags"])
         forms[r["form"]] += 1
@@ -204,11 +226,17 @@ def aggregate(folder):
     exceptions = [r["key"] for r in rows(folder / "exceptions.jsonl.gz")]
     check(len(exceptions) == len(set(exceptions)) and set(exceptions) == remaining, "residue")
     aggregate_ids = Counter()
-    latest, ever, by_class = Counter(), Counter(), defaultdict(Counter)
+    latest, ever, by_class, multi = Counter(), Counter(), defaultdict(Counter), Counter()
     for r in rows(folder / "ids.jsonl.gz"):
         aggregate_ids["total"] += 1
         aggregate_ids["ever"] += r["ever"]
         aggregate_ids["last"] += r["last"]["complete"] != "full"
+        if len(r["versions"]) > 1:
+            multi["ids"] += 1
+            multi["versions"] += len(r["versions"])
+            multi["ever"] += r["ever"]
+            multi["last"] += r["last"]["complete"] != "full"
+            multi["status_changed"] += len({q["category"] for q in r["versions"]}) > 1
         if space(r["id"]) == "B":
             c = r["last"]["category"]
             latest[c] += 1
@@ -216,9 +244,11 @@ def aggregate(folder):
             by_class[c][r["last"]["complete"]] += 1
     check(len(ids["ALL"]) == aggregate_ids["total"], "ID count")
     match = defaultdict(Counter)
+    kinds = defaultdict(Counter)
     for r in rows(folder / "matches.jsonl.gz"):
         if r["last"]:
             match[space(r["key"])][r["association"]] += 1
+            kinds[space(r["key"])].update(set(x["p"]["status"] for x in r["links"]))
     stats = {}
     for name, bucket in groups.items():
         total = sum(bucket.values())
@@ -231,7 +261,9 @@ def aggregate(folder):
         all_questions = sum(data.values(), Counter())
         return {kind: {k: counts[k] for k in OUTCOMES} for kind, counts in
                 sorted(dict(data, ALL=all_questions).items())}
-    out = dict(classes=stats, forms=forms, ids=aggregate_ids, latest=latest, ever=ever,
+    out = dict(classes=stats, forms=forms, computations=numeric, ids=aggregate_ids, multi=multi,
+               latest=latest, ever=ever, map_kinds=kinds,
+               blocked_ids={k:len(v) for k,v in blocked_ids.items()},
                latest_coverage=by_class, questions=matrix(qs), primary=matrix(primary),
                no_unique=blocked, no_unique_total=sum(blocked.values()), flags=flags, causes=problems,
                reasons={k: reason_counts[k] for k in ("source", "knowledge", "conflict", "identity",
@@ -244,22 +276,59 @@ def aggregate(folder):
 
 def render(summary):
     lines = ["# Пересчёт по ведомостям", "",
-        "| Класс | ID | Версии | Семейства | Полностью | Частично | Сохранение | Запрет | Учебно | Справочно |",
-        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
+        "По ключу и версии. Доли внутри строки. ID с несколькими редакциями могут входить в разные классы. "
+        "Для справочников единица группировки — исходный ID. Численный выход теста может соседствовать с предикатом.",
+        "", "| Класс | ID | Версии | Семейства | Полностью | Частично | Сохранение | Запрет | Учебно | Справочно | Есть численный выход |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
     for name, r in sorted(summary["classes"].items()):
         def display(x):
             return str(x["n"]) + " (" + str(round(x["pct"], 2)) + "%)"
         vals = [display(r["completeness"][k]) for k in FULLNESS]
         vals += [display(r["permission"][k]) for k in PERMISSION]
-        lines.append("| " + " | ".join(map(str, [name, r["ids"], r["versions"], r["groups"], *vals])) + " |")
+        lines.append("| " + " | ".join(map(str, [name, r["ids"], r["versions"], r["groups"], *vals, summary["computations"].get(name, 0)])) + " |")
+    lines.extend(["", "## Идентификаторы и версии", "",
+                  "| Ограничения M1 | Последние ID | Есть проблема в последней | Хотя бы в одной |",
+                  "|---|---:|---:|---:|"])
+    for k, v in sorted(summary["latest"].items()):
+        latest = v-summary["latest_coverage"][k].get("full", 0)
+        lines.append(f"| {k} | {v} | {latest} | {summary['ever'][k]} |")
+    multi, ids = summary["multi"], summary["ids"]
+    lines.extend(["", f"Во всём корпусе {ids['total']} ID. Остаток по последним версиям {ids['last']}, "
+                  f"по любой версии {ids['ever']}. Многоверсионных ID {multi['ids']}, у них {multi['versions']} "
+                  f"редакций. Сменили статус {multi['status_changed']}.",
+                  "", "## Связь с 4.4.1 по последней версии", "",
+                  "| M1 | Применимость или контекст | Только кандидаты | Нет основания |",
+                  "|---|---:|---:|---:|"])
+    for name, stats in sorted(summary["association"].items()):
+        lines.append("| " + " | ".join([name] + [display(stats[k]) for k in ("supported", "candidate", "none")]) + " |")
+    lines.extend(["", "## Форма представления", "",
+                  "| Главная форма | Версии |", "|---|---:|"])
+    for name, count in sorted(summary["forms"].items()):
+        lines.append(f"| {name} | {count} |")
+    lines.extend(["", "## Состав G", "", "| Сорт | Элементы |", "|---|---:|"])
+    for key, value in sorted(summary["graph"]["sorts"].items()):
+        lines.append(f"| {key} | {value} |")
+    lines.extend(["", f"Всего {summary['graph']['total']} элементов и {summary['graph']['roles']} вхождений в роли.",
+                  "", "В матрицах вопросов последняя колонка исключает неприменимые запросы. "
+                  "Формула со свободными параметрами не задаёт единственного фактического значения."])
     for layer, title in (("primary", "Основной вопрос"), ("questions", "Все вопросы")):
-        lines.extend(["", "## " + title, "", "| Тип | Один | Формула | Варианты | Нет данных | Конфликт | Нет кода | Неприменимо |",
-                      "|---|---:|---:|---:|---:|---:|---:|---:|"])
+        lines.extend(["", "## " + title, "", "| Тип | Один | Формула | Варианты | Нет данных | Конфликт | Нет кода | Неприменимо | Без одного ответа |",
+                      "|---|---:|---:|---:|---:|---:|---:|---:|---:|"])
         for name, row in sorted(summary[layer].items()):
-            lines.append("| " + " | ".join([QUESTIONS.get(name, name)] + [str(row[k]) for k in OUTCOMES]) + " |")
+            n = sum(row.values()) - row["na"]
+            value = display(percentages({"n": n - row["unique"]}, n)["n"])
+            lines.append("| " + " | ".join([QUESTIONS.get(name, name), *[str(row[k]) for k in OUTCOMES], value]) + " |")
     lines.extend(["", "## Остаток по основной причине", "",
                   "| Причина | Версий | Примеры | Блокирует | Потеря | Проверка |", "|---|---:|---|---|---|---|"])
     for name, count in sorted(summary["causes"].items(), key=lambda p: (-p[1], p[0])):
         lines.append("| " + " | ".join([name, str(count), ", ".join(summary["examples"][name]),
                                         *REASONS[name][1:]]) + " |")
+    lines.extend(["", "## Группы причин", "", "| Группа | Версий |", "|---|---:|"])
+    for name, n in sorted(summary["reasons"].items()):
+        lines.append(f"| {name} | {n} |")
+    lines.extend(["", "## Дополнительные признаки", "",
+                  "Признаки могут пересекаться, их частоты не складываются.", "",
+                  "| Признак | Версий |", "|---|---:|"])
+    for name, n in sorted(summary["flags"].items()):
+        lines.append(f"| {name} | {n} |")
     return "\n".join(lines) + "\n"

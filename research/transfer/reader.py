@@ -136,6 +136,11 @@ class Graph:
                       (name in MULTIPLE or len(targets) == 1), ("role", key, name))
             if ns in ("E", "L", "place", "geo", "B"):
                 check("evidence" in roles, ("missing evidence", key))
+            if ns in ("E", "L", "B"):
+                check(p["meaning_origin"] == "interpretation" and p["meaning_rule"] == p["rule"] and
+                      p["has_test"] == bool(self.guards.get(key)), ("derived record", key))
+                if ns != "B" and not p["loss"]:
+                    check(bool(self.guards[key]), ("missing required program", key))
             if ns == "E":
                 check(p["status"] == "HYPOTHESIS_ONLY" and "scope" in roles, key)
             if ns == "spec":
@@ -157,7 +162,10 @@ class Graph:
                     check(name in p["in"] and space(quantity) == "X" and
                           one(self.rows[sub], "quantity." + part) == quantity, ("input", key, name))
                     u = self.rows[quantity]["p"]["unit"]
-                    check(u == p["in"][name] or u.startswith("?"), ("incompatible X", key, name))
+                    port = p["in"][name]
+                    check(port not in ("bool", "key", "instant") and (u == port or
+                          (u.startswith("?") and u.partition("/")[2] == port.partition("/")[2])),
+                          ("incompatible X", key, name))
             elif op == "template":
                 check(p["owner"] == "?owner" and p["unit"] and p["measure"], key)
                 if self.data["variant"] >= 3:
@@ -335,7 +343,7 @@ class Slice:
             public = r
             if self.known < self.graph.snapshot:
                 public = {**r, "p": {k: v for k, v in r["p"].items() if
-                          k not in ("cluster", "meaning", "rule", "loss", "flags", "has_test")}}
+                          k not in ("cluster", "meaning", "rule", "loss", "flags", "has_test", "meaning_origin", "meaning_rule")}}
             answer = dict(key=key, fact=public, origins=self.graph.origins(key),
                           properties=self.graph.property_row(key), matches=self.joins(key))
             if space(key) in CORE:

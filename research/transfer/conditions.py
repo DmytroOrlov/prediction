@@ -61,7 +61,8 @@ def downstream(facts):
         prior = facts[source]["p"]
         check(prior["condition"] in p["condition"], ("missing inherited condition", key))
         item["roles"]["via"] = [source]
-        p["rule"] = "inherited/1"
+        p["rule"] = p["meaning_rule"] = "inherited/1"
+        p["has_test"] = prior["has_test"]
         p["meaning"].update(review_required=["sign", "causal_identification", "regime"],
                             proof="unique(root,intermediate) + included condition")
         p["flags"].append("downstream_review")

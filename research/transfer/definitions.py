@@ -177,12 +177,20 @@ def event(r, d):
     expected = re.search(r"(выше|ниже) (?:сезонных )?(?:ожиданий|консенсуса|прогноза)", s)
     if expected:
         name = s[:expected.start()].strip()
+        suffix = s[expected.end():].strip()
+        basis = ("consensus" if "консенсус" in expected[0] else
+                 "seasonal_expectation" if "сезонных" in expected[0] else
+                 "availability_forecast" if suffix == "доступности" else "expectation")
+        if suffix == "в реальном выражении":
+            name += " " + suffix
+        meta.update(benchmark=basis, measure_qualifier=suffix or None,
+                    comparison="above" if expected[1] == "выше" else "below")
         delta = ["difference", "actual", "expected"]
         p = program("surprise", {"actual": "?u", "expected": "?u"},
                     {"surprise": delta, "test": ["positive" if expected[1] == "выше" else "negative", delta]},
                     parts={"actual": "actual", "expected": "forecast"})
         return form("expectation", {"actual": quantity(name), "forecast": quantity("ожидание " + name,
-                    basis="before_release")}, {"surprise": p}, "slash" if "/" in name else "",
+                    basis="before_release", benchmark=basis)}, {"surprise": p}, "slash" if "/" in name else "",
                     "market_expectation", **meta)
     if s.startswith("одновремен"):
         components = next((p for k, p in [

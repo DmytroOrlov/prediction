@@ -105,7 +105,8 @@ def first_miss_study(g, known_design, observation):
     check(type(day) is int and 1 < day <= known_design["line"]["days"] and 0 < d <= 1, "not identifiable")
     low, high = (day - 1) * d, day * d
     witnesses = [run_line(g, known_design, x, d) for x in (low - d / 2, low, (low + high) / 2, high)]
-    check([r["first"] for r in witnesses] == [day-1, day, day, day+1], "interval boundaries")
+    after = day+1 if day < known_design["line"]["days"] else None
+    check([r["first"] for r in witnesses] == [day-1, day, day, after], "interval boundaries")
     check(witnesses[1]["total"] != witnesses[2]["total"], "non-identifiability witness")
     other_loss = d / 2
     other = run_line(g, known_design, (day - 1) * other_loss, other_loss)

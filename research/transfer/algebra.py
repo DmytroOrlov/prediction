@@ -67,7 +67,10 @@ def validate(program):
     for name, tree in program["out"].items():
         check(infer(tree, program["in"]) == program["types"][name], ("output", name))
     check(program["types"].keys() == program["out"].keys(), "output names")
-    check(set(program.get("nonnegative", ())) <= program["in"].keys(), "domains")
+    for group in ("nonnegative", "maximum", "constants", "parts"):
+        check(set(program.get(group, ())) <= program["in"].keys(), ("unknown port", group))
+    check(bool(program["out"]) and all(isinstance(unit, str) and unit.strip() for unit in program["in"].values()),
+          "empty output or untyped parameter")
 
 
 def utc(t):
@@ -98,7 +101,8 @@ def evaluate(program, values):
         else:
             check(isinstance(v, dict) and set(v) == {"unit", "n"}, ("quantity", name))
             actual = v["unit"]
-            check(isinstance(actual, str) and actual and actual not in ("bool", "instant", "key"), name)
+            check(isinstance(actual, str) and actual.strip() and not actual.startswith("?") and
+                  actual not in ("bool", "instant", "key"), name)
             if unit.startswith("?"):
                 variable, _, suffix = unit.partition("/")
                 suffix = "/" + suffix if suffix else ""
@@ -158,4 +162,6 @@ def address(template, binding):
     for field in ("measure", "scope", "unit", "window"):
         if not template[field].startswith("?"):
             check(binding[field] == template[field], ("wrong binding", field))
-    return tuple(binding[k] for k in sorted(required)) + (template["vintage"], template["basis"])
+    # The framed identity includes the benchmark kind and source units as well.
+    frame = tuple(sorted((k, v) for k, v in template.items() if k != "rule"))
+    return tuple(binding[k] for k in sorted(required)) + (frame,)

@@ -149,7 +149,7 @@ def expected_numeric(p, vals):
     return {}
 
 
-def exercise(g):
+def exercise(g, emit):
     """Test every output for true/false/unknown or a numerical value/boundary and missing input."""
     checks, per_rule = Counter(), Counter()
     for k, r in g.rows.items():
@@ -163,9 +163,12 @@ def exercise(g):
         per_rule[p["rule"]] += 1
         checks["outputs"] += len(missing)
         checks["unknown"] += len(missing)
+        probes = []
         for yes in (True, False):
             trial = fixture(p, origin, yes)
-            output = g.test(k, wire(p, trial))
+            sample = wire(p, trial)
+            output = g.test(k, sample)
+            probes.append(dict(values=sample, answer=output))
             expected = expected_numeric(p, trial)
             for name, unit in p["types"].items():
                 if unit == "bool":
@@ -175,6 +178,28 @@ def exercise(g):
                 else:
                     check(name in expected and expected[name] == output[name], (k, name, expected, output))
                     checks["numeric_or_boundary"] += 1
+        contrast = {}
+        if tag == "readings":
+            contrast = dict(left=True, right=False)
+        elif tag == "capacity_shortage":
+            contrast = dict(previous=100, capacity=90, demand=80, supply=90)
+        elif tag == "transit":
+            contrast = dict(congestion=False, previous=7, limit=6)
+        elif tag == "critical_drop":
+            contrast = dict(now=5, critical=3, previous=6)
+        elif tag == "change" and origin["raw"].get("Direction") == "CONDITIONAL":
+            contrast = dict(now=110, base=100, threshold=5)
+        if contrast:
+            sample = wire(p, contrast)
+            response = g.test(k, sample)
+            if tag != "change":
+                check({False, True} <= set(response.values()), ("contrast", k))
+            else:
+                check(response["delta"] > 0 and probes[0]["answer"]["delta"] < 0, ("sign", k))
+            probes.append(dict(values=sample, answer=response))
+            checks["contrasts"] += 1
+        emit(dict(address=k, source=one(r, "subject"), rule=p["rule"], status="учебное",
+                  unbound=missing, substitutions=probes))
         if tag in ("relative", "directional_tail", "change", "deviation", "percentage_points", "high"):
             trial = fixture(p, origin, True)
             if tag == "directional_tail":
@@ -261,11 +286,19 @@ def catalogue(g):
             ("bare_value", lambda: test("E2270/change", now=2)),
             ("unit_for_bp", lambda: test("E0001/rate", before=qty(2, "pp"))),
             ("flag_for_count", lambda: test("E2270/change", now=qty(True, "day"))),
+            ("unit_parameter_not_bound", lambda: test("E2270/change", now=qty(1, "?u"))),
             ("no_quantity", lambda: test("E2270/change", now=qty(1, "bool")))):
         errors[key] = invalid(fn, key)
     bad = deepcopy(g.rows["test/E/E6224/level"]["p"])
     bad["in"]["threshold"] = "day"
     errors["bad_program"] = invalid(lambda: validate(bad), "mistyped predicate")
+    for uid, basis in (("E0091", "expectation"), ("E0351", "seasonal_expectation"),
+                       ("E0371", "availability_forecast"), ("E0051", "consensus")):
+        row = g.rows["E/" + uid]
+        forecast = g.rows[one(row, "quantity.forecast")]["p"]
+        check(row["p"]["meaning"]["benchmark"] == forecast["benchmark"] == basis, uid)
+    check("в реальном выражении" in g.rows[one(g.rows["E/E0091"], "quantity.actual")]["p"]["measure"],
+          "real versus nominal")
     check(test("E0001/rate", before=qty(500, "bp"), after=qty(525, "bp")) ==
           dict(actual=25, surprise=None, test=None), "missing expectation")
     check(test("E0001/rate", before=qty(500, "bp"), after=qty(500, "bp"),
