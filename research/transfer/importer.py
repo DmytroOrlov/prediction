@@ -13,6 +13,7 @@ from .inventory import (ARCHIVE, STAMP, VERSION, MANIFEST, LAYERS, collect, fami
 from .definitions import definition
 from .relations import dependency, link
 from .matching import align
+from .refine import improve
 from .storage import digest, stamp, write, load
 
 EXTRA = ("families_all_expansion", "detection_all_expansion", "data_dictionary",
@@ -153,6 +154,7 @@ def convert(source, variant, tables):
                 f = link(raw)
             else:
                 f = dependency(raw)
+            improve(f, space, raw, detection.get(uid), variant)
             programs.append((key, f.pop("tests"), f.pop("quantities")))
             p.update(f)
         else:
@@ -163,9 +165,14 @@ def convert(source, variant, tables):
         xs = {}
         for role, q in qs.items():
             framed = dict(q, scope=p["scope"], vintage=p["version"])
-            x = "X/" + stamp([target, role, framed])[:24]
-            require(x not in facts, x)
-            put(x, fact("template", {"definition": target}, dict(framed, rule="formal/1")))
+            x = "X/" + stamp(framed if variant >= 3 else [target, role, framed])[:24]
+            definition_props = dict(framed, rule="formal/1")
+            if x in facts:
+                require(variant >= 3 and facts[x]["p"] == definition_props, ("different X", x))
+                require(target not in facts[x]["roles"]["definition"], ("duplicate X", target))
+                facts[x]["roles"]["definition"].append(target)
+            else:
+                put(x, fact("template", {"definition": target}, definition_props))
             xs[role] = x
         for name, prog in tests.items():
             args = {"subject": target, **{port: xs[role] for port, role in prog["parts"].items()}}
