@@ -121,6 +121,8 @@ def checked(row, raw):
     p = row["p"]
     value = scalar(raw, p["unit"])
     check(value is None or p["domain"] == "signed" or value >= 0, ("negative", p["measure"]))
+    if value is not None and p["domain"] == "count":
+        check(type(value) is not bool and value.denominator == 1, ("indivisible count", p["unit"]))
     return value
 
 

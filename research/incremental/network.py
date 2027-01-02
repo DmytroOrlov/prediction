@@ -73,7 +73,7 @@ class Network(Knowledge):
         for case in sorted(self.questions):
             for key in self.values[case].values():
                 x = self.rows[key]
-                check(x["p"]["domain"] in ("signed", "nonnegative"), ("domain", key))
+                check(x["p"]["domain"] in ("signed", "nonnegative", "count"), ("domain", key))
                 sig = identity(self.rows, x, "day")
                 check(addresses.setdefault(sig, key) == key, ("duplicate series", key, addresses[sig]))
             for key in self.steps[case].values():

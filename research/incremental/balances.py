@@ -40,6 +40,13 @@ def balances(traces):
                 peru(v)
             elif case == "canal" and v["client"] is not None:
                 check(v["client"] + v["rivals"] <= v["available"] <= v["limit"], "window")
+            elif case == "rhine" and v["delivered"] is not None:
+                check(v["delivered"] == v["river"] + v["train"] <= v["orders"], "delivered mass")
+                check(v["opening"] + v["delivered"] == v["used"] + v["closing"], "site balance")
+                check(v["cost"] == v["river"] * (v["riverFee"] + v["price"]) +
+                      v["train"] * (v["railFee"] + v["price"]), "transport costs")
+                check(v["unitCost"] is None if not v["delivered"] else
+                      v["unitCost"] * v["delivered"] == v["cost"], "zero denominator")
             else:
                 continue
             checks[case] += 1

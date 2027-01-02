@@ -20,7 +20,7 @@
     "point":["t/trip","Учебное приближение в опубликованной точке",{"owner":"special"}],
     "specialLoad":["t/trip","Допустимо из предложенного",{"owner":"special"}],
     "load":["t/trip","Груз на выполненный рейс",{"owner":"object/KAUB-TANK"}],
-    "trips":["trip","Число рейсов за сутки",{"owner":"object/KAUB-TANK"}],
+    "trips":["trip","Число рейсов за сутки",{"owner":"object/KAUB-TANK","domain":"count"}],
     "capacity":["t","допустимый тоннаж водного транспорта или выпуска",{"owner":"object/KAUB-TANK","bind":["E/E6771","measure"]}],
     "normalCapacity":["t","допустимый тоннаж водного транспорта или выпуска",{"owner":"object/KAUB-TANK","bind":["E/E6771","measure"],"version":"normal"}],
     "loss":["bool","Падение допустимого тоннажа"],"rail":["t","Доступный железнодорожный резерв"],
