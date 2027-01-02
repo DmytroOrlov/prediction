@@ -52,6 +52,12 @@ def substitute(net, step, args, on, known):
     return {port: raw[port] for port in step["p"]["outputs"]}
 
 
+def extract(quote, before, after):
+    pattern = re.escape(before) + r"(\d+)" + re.escape(after)
+    hits = re.findall(pattern, quote)
+    return int(hits[0]) if len(hits) == 1 else None
+
+
 def evaluate(net, step, args, on, known, tick):
     op, params = step["p"]["operator"], step["p"]["params"]
     proof, missing = {}, []
@@ -77,12 +83,28 @@ def evaluate(net, step, args, on, known, tick):
         if op == "documented":
             doc = one(step, "document")
             quote = net.rows[key]["raw"]["evidence"][doc.split("/", 1)[1]]
-            pattern = re.escape(params["before"]) + r"(\d+)" + re.escape(params["after"])
-            hits = re.findall(pattern, quote)
+            value = extract(quote, params["before"], params["after"])
             proof.update(document=doc, quote=quote)
-            if len(hits) != 1:
+            if value is None:
                 return {"result": None}, proof, ["missing or ambiguous document quantity"]
-            return {"result": int(hits[0])}, proof, missing
+            return {"result": value}, proof, missing
+        if op == "point":
+            doc = one(step, "document")
+            publication = net.rows[doc]["p"]["published"]
+            quote = net.rows[key]["raw"][params["field"]]
+            point = extract(quote, *params["x"][:2])
+            value = extract(quote, *params["y"][:2])
+            proof.update(document=doc, published=publication, quote=quote, at=point,
+                         precision=params["precision"], date_rule=params["available"])
+            if not publication or len(publication) != 10 or point is None or value is None:
+                return {"result": None}, proof, ["missing date or calibration point"]
+            future = day(on) < day(publication)
+            if future and args["counterfactual"] is not True:
+                return {"result": None}, proof, ["asset outside attested period"]
+            if args["at"] != point:
+                return {"result": None}, proof, ["no matching calibration point"]
+            proof["counterfactual"] = future
+            return {"result": value}, proof, missing
     if op == "started":
         t = args["start"]
         check(t is None or (t >= 1 and t.denominator == 1), "positive start day required")
@@ -157,7 +179,10 @@ def trajectory(net, request, detail=True):
                 current[x] = checked(net.rows[x], result[port])
                 sources[x] = mechanism
                 if current[x] is None:
-                    causes = sorted({why for k in ins.values() for why in reasons.get(k, [])})
+                    used = list(ins.values())
+                    if step["p"]["operator"] == "choose" and current[used[0]] is not None:
+                        used = [used[1] if current[used[0]] else used[2]]
+                    causes = sorted({why for k in used for why in reasons.get(k, [])})
                     reasons[x] = missing or causes or ["undefined at " + mechanism]
             if detail:
                 steps.append(dict(key=mechanism, operator=step["p"]["operator"], inputs=ins, outputs=outs,

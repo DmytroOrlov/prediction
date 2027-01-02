@@ -138,6 +138,16 @@ class Network(Knowledge):
                   one(r, "document") in need["roles"]["evidence"] and
                   set(params) == {"before", "after", "unit"} and outputs == {"result": params["unit"]}
                   and params["before"] and params["after"], ("quoted parameter", key))
+        elif op == "point":
+            required.add("document")
+            check("need" in roles and one(r, "document") in need["roles"]["evidence"]
+                  and set(params) == {"field", "x", "y", "available", "precision"}
+                  and params["field"] in ("limit", "use")
+                  and params["available"] == "publication_lower_bound"
+                  and params["precision"] in ("nominal", "approximate")
+                  and all(len(params[k]) == 3 and all(params[k]) for k in ("x", "y"))
+                  and inputs == {"at": params["x"][2], "counterfactual": "bool"}
+                  and outputs == {"result": params["y"][2]}, ("conditional point", key))
         elif op == "started":
             check(not params and inputs == {"start": "day"} and outputs == {"result": "bool"},
                   ("start day", key))
