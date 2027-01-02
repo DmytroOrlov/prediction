@@ -6,17 +6,21 @@ import shutil
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
+import unittest
 
 from research.transfer.algebra import check
-from research.transfer.storage import index, load, stamp, write
+from research.transfer.storage import load, stamp, write
 from .audit import audit
 from .balances import balances, terminal_grid, reactions
 from .compile import BASE, CASES, HERE, upgrade
 from .comparison import compare_sources
 from .network import Network
 from .play import play
+from .renaming import check_renaming
+from .reporting import paths, tables
 from .review import audit_measurements
 from .runtime import numbers, scenario
+from .sources import sources
 from .transmission import inspect_transmission
 
 
@@ -118,6 +122,15 @@ def run(folder, base=None):
         digest = write(folder / "G.json.gz", graph)
         del graph
         gc.collect()
+    check_graph(folder, digest)
+
+
+def check_graph(folder, digest):
+    from . import test_contracts
+    from .verification import manifest
+    tests = unittest.defaultTestLoader.loadTestsFromModule(test_contracts)
+    unit = unittest.TextTestRunner().run(tests)
+    check(unit.wasSuccessful() and not unit.skipped and unit.testsRun > 0, "contract tests")
     requests, expected, mutations = experiments()
     write(folder / "requests.json", requests)
     traces = isolated(folder)
@@ -125,9 +138,14 @@ def run(folder, base=None):
     baseline = original(net.data)
     results, copies = verify(net, requests, traces, expected, mutations)
     write(folder / "mutations.json.gz", copies)
-    write(folder / "transmission.json", inspect_transmission(net, traces, copies))
+    evidence = inspect_transmission(net, traces, copies)
+    write(folder / "transmission.json", evidence)
     write(folder / "comparison.json", compare_sources(net, baseline))
+    source_index = sources(net, traces)
+    write(folder / "sources.json", source_index)
     report = audit(net, requests, modified)
+    report["contract_tests"] = unit.testsRun
+    report["renaming"] = check_renaming(net, traces)
     summary, transitions = audit_measurements(net)
     report.update(summary)
     write(folder / "revisions.json", transitions)
@@ -136,7 +154,11 @@ def run(folder, base=None):
     write(folder / "audit.json", report)
     write(folder / "traces.json.gz", traces)
     write(folder / "results.json", results)
+    paths(folder, net, traces, evidence)
+    tables(folder, results, source_index)
     for case, result in results.items():
         print(case, len(result["runs"]), "runs,", len(result["mutations"]), "mutations OK")
-    write(folder / "manifest.json", dict(schema="X009/1", baseline=BASE, graph=digest, files=index(folder)))
+    registered = manifest(folder)
+    check(registered["graph"] == digest, "graph changed after saving")
+    write(folder / "manifest.json", registered)
     print("Isolated replay OK, G", digest)

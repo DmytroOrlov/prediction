@@ -135,6 +135,13 @@ def contrast(net, runs, copies, case, spec):
     change = not isinstance(label, str)
     base = copies[case][label["mutation"]] if change else runs[case, label]
     req, ref = trial["request"], base["request"]
+    choice = response["request"]
+    offered, taken = req["assumptions"], choice["assumptions"]
+    check(offered.keys() == taken.keys() and all(choice[k] == req[k] for k in req if k not in ("assumptions", "run")),
+          ("action changed context", case))
+    differences_in_action = [k for k in offered if offered[k] != taken[k]]
+    check(len(differences_in_action) == 1, ("action must change one input", case))
+    lever, = differences_in_action
     driver, start, low, high = spec["driver"]
     effect, end, expected, affected, compensated = spec["outcome"]
     for field in ("on", "known", "days", "updates", "case"):
@@ -165,7 +172,8 @@ def contrast(net, runs, copies, case, spec):
         check(item["address"] == before[loc]["address"], ("incomparable address", key))
         proof.append(dict(value=key, day=tick, on=trial["days"][tick-1]["on"], unit=item["unit"],
                           control=before[loc]["n"], run=item["n"], **via))
-    return dict(control=label, run=name, action=action, effect=effect, day=end, unit=after[target]["unit"],
+    return dict(control=label, run=name, action=action, lever=lever, change=[offered[lever], taken[lever]],
+                effect=effect, day=end, unit=after[target]["unit"],
                 control_value=expected, run_value=affected, action_value=compensated, records=values[-1],
                 known=req["known"], hops=len(proof)-1, path=proof)
 

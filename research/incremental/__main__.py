@@ -14,6 +14,11 @@ def main():
     build = sub.add_parser("check", help="build one G and verify in a fresh directory")
     build.add_argument("folder", type=Path)
     build.add_argument("--base", type=Path, help="use a previously built X-008 after checking its canonical hash")
+    verify = sub.add_parser("verify", help="verify the manifest and replay the saved graph without rebuilding it")
+    verify.add_argument("folder", type=Path)
+    compare = sub.add_parser("compare", help="verify and compare two independent builds")
+    compare.add_argument("first", type=Path)
+    compare.add_argument("second", type=Path)
     measurement = sub.add_parser("measure", help="explicit substitution for a reviewed definition")
     measurement.add_argument("graph", type=Path)
     measurement.add_argument("subject")
@@ -31,6 +36,14 @@ def main():
         from .checks import run
         run(args.folder, args.base)
         return
+    if args.command == "verify":
+        from .verification import verify_saved
+        verify_saved(args.folder)
+        return
+    if args.command == "compare":
+        from .verification import identical
+        identical(args.first, args.second)
+        return
     data = load(args.graph)
     if args.command == "measure":
         from .measurement import measure
@@ -47,5 +60,5 @@ def main():
 if __name__ == "__main__":
     try:
         main()
-    except (ValueError, FileExistsError, KeyError) as exc:
+    except (ValueError, OSError, KeyError, EOFError) as exc:
         raise SystemExit("X009: " + str(exc))

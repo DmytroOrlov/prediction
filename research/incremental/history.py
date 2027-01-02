@@ -1,0 +1,117 @@
+"""Optional offline Git replay of first attempts and the entire acceptance matrix."""
+import argparse
+from io import BytesIO
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+from zipfile import ZipFile
+
+from research.transfer.algebra import check
+from research.transfer.storage import digest, load, stamp, write
+from .compile import BASE, HERE
+
+
+FIRST = ("e720317", "ce27919", "a29b741", "d801933", "1d8e42c")
+
+
+def checkout(commit, destination):
+    """Read a committed subtree. Do not change HEAD, working files, index or refs."""
+    archive = subprocess.check_output(["git", "archive", "--format=zip", commit, "research"], cwd=HERE.parents[1])
+    with ZipFile(BytesIO(archive)) as bundle:
+        bundle.extractall(destination)
+    return destination / "research/incremental"
+
+
+def run(root, *args):
+    return subprocess.check_output([sys.executable, "-E", "-s", "-B", "-m", *args], cwd=root.parents[1])
+
+
+def engine(root):
+    return {p.name: digest(p.read_bytes()) for p in root.glob("*.py") if p.name != "__init__.py"}
+
+
+def first(root, version, case, previous):
+    here = root / "probes"
+    prefix = f"{version:02d}"
+    graph = previous / "G.json.gz"
+    if version in (3, 4):
+        # This observer reads inputs and outputs. It adds no operations to the archived interpreter.
+        shutil.copyfile(HERE / "probes/inherited.py", here / "inherited.py")
+        result = json.loads(run(root, "research.incremental.probes.inherited", graph, prefix + "-" + case))
+        bad = result["mismatches"]
+        if version == 3:
+            check(len(bad) == 1 and bad["unknownPriority"] == load(here / "03-before.json"), "V2 transfer")
+        else:
+            check(bad["futureFleet"] == load(here / "04-fleet.json") and
+                  result["details"] == (here / "04-before.txt").read_text(encoding="utf-8"), "V3 transfer")
+        return result
+    module = "banks" if version == 5 else case
+    answer = json.loads(run(root, "research.incremental.probes." + module, previous if version == 1 else graph))
+    check(answer == load(here / (prefix + "-before.json")), ("first response", case))
+    return answer
+
+
+def daily(folder):
+    """Exclude trace formatting. Compare every number, boolean, unit, date and plan."""
+    out = {}
+    for trace in load(folder / "traces.json.gz"):
+        req = trace["request"]
+        key = req["case"] + "/" + req["run"]
+        if "error" in trace:
+            out[key] = {"error": trace["error"]}
+        else:
+            ticks = {d["on"]: {k: [v["n"], v["unit"]] for k, v in d["values"].items()} for d in trace["days"]}
+            out[key] = dict(ticks=ticks, plan=trace.get("plan"))
+    return out
+
+
+def history(folder, baseline, final):
+    folder.mkdir(parents=True, exist_ok=False)
+    if baseline is None:
+        from research.transfer import workflow
+        baseline = folder / "v0"
+        workflow.build(baseline)
+    check(stamp(load(baseline / "G.json.gz")) == BASE, "historical X-008 required")
+    versions = load(HERE / "checkpoints.json")
+    accepted, prior, matrix, earlier, engine_before = {}, baseline, {}, {}, {}
+    for n, ((case, (commit, graph)), probe) in enumerate(zip(versions.items(), FIRST), 1):
+        print("Replaying", probe, "then", commit, flush=True)
+        with TemporaryDirectory() as tmp:
+            root = checkout(probe, Path(tmp))
+            check(engine(root) == engine_before, ("prior code changed before probe", case))
+            result = first(root, n, case, prior)
+            write(folder / (case + "-before.json"), result)
+        with TemporaryDirectory() as tmp:
+            root = checkout(commit, Path(tmp))
+            engine_before = engine(root)
+            out = folder / f"v{n}"
+            run(root, "unittest", "research.incremental.test_contracts")
+            run(root, "research.incremental", "check", out, "--base", baseline)
+            check(load(out / "manifest.json")["graph"] == graph, ("historical graph", case))
+        results = load(out / "results.json")
+        check(set(results) == set(accepted) | {case}, ("missing case", case))
+        check(all(results[k] == v for k, v in accepted.items()), ("answers changed", case))
+        values = daily(out)
+        check(all(values[k] == v for k, v in earlier.items()), ("daily values changed", case))
+        matrix[case] = dict(first=probe, commit=commit, graph=graph, daily=stamp(values),
+                            runs={k: len(v["runs"]) for k, v in results.items()},
+                            mutations=sum(len(v["mutations"]) for v in results.values()))
+        prior, accepted, earlier = out, results, values
+        print(case, len(values), "answers including all daily values OK", flush=True)
+    check(len(matrix) == len(FIRST) == len(versions), "historical stages")
+    if final is not None:
+        check(accepted == load(final / "results.json") and earlier == daily(final), "final version differs")
+        matrix["final"] = dict(graph=load(final / "manifest.json")["graph"], daily=stamp(earlier))
+    write(folder / "history.json", matrix)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("folder", type=Path)
+    parser.add_argument("--base", type=Path)
+    parser.add_argument("--final", type=Path)
+    args = parser.parse_args()
+    history(args.folder.resolve(), args.base.resolve() if args.base else None, args.final)

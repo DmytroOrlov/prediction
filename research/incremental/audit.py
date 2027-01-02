@@ -58,12 +58,18 @@ def audit(net, requests, modified):
     link = net.rows["L/L01053"]
     check(link["p"]["policy"] == "BLOCK_PENDING_TEST" and link["p"]["status"] == "HYPOTHESIS_ONLY",
           "lost prohibitions")
+    guard = "test/L/L01053/guard"
+    refuses(lambda: net.apply(guard, {}, base["on"], base["known"]), "blocked")
+    blocked = dict(key="step/canal/cut", path=["roles", "program", 0],
+                   **{"from": "test/E/E0527/contrast", "to": guard})
+    refuses(lambda: modified(net, blocked), "blocked source")
     map_change = dict(key="map/" + version + "/0", path=["p", "status"])
     downgraded = modified(net, {**map_change, "from": "applies", "to": "candidate"})
     check(numbers(execute(net, base)) == numbers(execute(downgraded, base)), "match activated")
     return dict(**check_line(net, requests, modified), R010_7=check_customers(net),
                 R010_6=rejection, address_fields=8, distinct_booking=True,
-                blocked_wrong_resource=True, input_injection_rejected=True, match_inert=True, future_evidence_hidden=True)
+                blocked_wrong_resource=True, input_injection_rejected=True, match_inert=True,
+                future_evidence_hidden=True, blocked_guard=True)
 
 
 def check_line(net, requests, modified):
