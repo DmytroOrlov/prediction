@@ -1,0 +1,20 @@
+records ok
+onlyGauge ok
+normal ok
+low ok
+noRail ok
+justEnough ok
+fullReserve ok
+moreTrips ok
+stock ok
+secondDay ok
+cooling ok
+coolControl ok
+noCurve ok
+zeroTrips ok
+futureFleet {'load': (None, 800), 'delivered': (None, 1800), 'cost': (None, 222000)}
+explicitAlternative ok
+noExtrapolation {'load': (None, 800), 'capacity': (None, 1600)}
+wrongMeasure ok
+periodEnded ok
+unseen ok

@@ -1,0 +1,34 @@
+{
+  "case":"rhine","on":"2018-09-10","days":1,"known":"2026-12-26T23:59:59Z",
+  "assume":{
+    "gauge":[30,"cm_Kaub"],"previous":[100,"cm_Kaub"],"critical":[50,"cm_Kaub"],
+    "datum":[1.5,"m_draft"],"conversion":["1/100","m_draft/cm_Kaub"],
+    "light":[1.1,"m_draft"],"slope":[1000,"t/trip/m_draft"],"rated":[1200,"t/trip"],
+    "newShip":[false,"bool"],"allowFuture":[false,"bool"],"newOffer":[800,"t/trip"],
+    "trips":[2,"trip"],"normalCapacity":[2400,"t"],"rail":[200,"t"],"orders":[2000,"t"],
+    "stock":[200,"t"],"site":[2200,"t"],
+    "riverFee":[20,"EUR/t"],"railFee":[50,"EUR/t"],"price":[100,"EUR/t"],"normalCost":[120,"EUR/t"]
+  },
+  "runs":{
+    "records":{"only":[]},
+    "onlyGauge":{"only":["gauge","previous","critical","trips","newShip","rail","orders"]},
+    "normal":{"set":{"gauge":[100,"cm_Kaub"]}},
+    "low":{},
+    "noRail":{"set":{"rail":[0,"t"]}},
+    "justEnough":{"set":{"rail":[400,"t"]}},
+    "fullReserve":{"set":{"rail":[600,"t"]}},
+    "moreTrips":{"set":{"trips":[3,"trip"]}},
+    "stock":{"set":{"stock":[600,"t"],"rail":[0,"t"]}},
+    "secondDay":{"days":2,"set":{"stock":[600,"t"],"rail":[0,"t"]}},
+    "cooling":{"set":{"site":[1100,"t"],"rail":[600,"t"]}},
+    "coolControl":{"set":{"site":[1100,"t"],"gauge":[100,"cm_Kaub"]}},
+    "noCurve":{"omit":["slope"]},
+    "zeroTrips":{"set":{"trips":[0,"trip"],"rail":[0,"t"]}},
+    "futureFleet":{"set":{"newShip":[true,"bool"]}},
+    "explicitAlternative":{"set":{"newShip":[true,"bool"],"allowFuture":[true,"bool"]}},
+    "noExtrapolation":{"set":{"newShip":[true,"bool"],"allowFuture":[true,"bool"],"gauge":[31,"cm_Kaub"]}},
+    "wrongMeasure":{"set":{"gauge":[30,"m_draft"]}},
+    "periodEnded":{"on":"2019-01-01"},
+    "unseen":{"known":"2026-12-26T02:05:09Z"}
+  }
+}

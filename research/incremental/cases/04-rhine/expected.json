@@ -1,0 +1,22 @@
+{
+  "records":{"gauge":null,"load":null,"capacity":null,"delivered":null,"cost":null},
+  "onlyGauge":{"low":true,"draft":null,"load":null,"delivered":null},
+  "normal":{"low":false,"draft":"5/2","load":1200,"capacity":2400,"delivered":2000,"train":0,"gap":0,"cost":240000,"unitCost":120,"expensive":false},
+  "low":{"low":true,"draft":"9/5","load":700,"capacity":1400,"loss":true,"train":200,"delivered":1600,"used":1800,"gap":200,"closing":0,"cost":198000,"unitCost":"495/4","expensive":true},
+  "noRail":{"delivered":1400,"gap":400,"cost":168000,"binding":true},
+  "justEnough":{"delivered":1800,"used":2000,"closing":0,"gap":0,"cost":228000},
+  "fullReserve":{"delivered":2000,"closing":200,"gap":0,"cost":258000,"unitCost":129},
+  "moreTrips":{"delivered":2000,"train":0,"gap":0,"cost":240000},
+  "stock":{"used":2000,"gap":0,"closing":0},
+  "secondDay":{"used":1400,"gap":600,"closing":0},
+  "cooling":{"delivered":2000,"used":1100,"gap":900,"closing":1100,"binding":false},
+  "coolControl":{"used":1100,"gap":900,"binding":false},
+  "noCurve":{"load":null,"delivered":null,"gap":null},
+  "zeroTrips":{"delivered":0,"unitCost":null,"cost":0,"used":200},
+  "futureFleet":{"load":null,"delivered":null,"cost":null},
+  "explicitAlternative":{"load":800,"delivered":1800,"gap":0,"cost":222000},
+  "noExtrapolation":{"load":null,"capacity":null},
+  "wrongMeasure":{"error":"('unit', [30, 'm_draft'], 'cm_Kaub')"},
+  "periodEnded":{"capacity":null,"delivered":null},
+  "unseen":{"capacity":null,"delivered":null}
+}

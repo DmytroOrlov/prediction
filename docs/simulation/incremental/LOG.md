@@ -77,3 +77,7 @@ python tools/check.py
 ### V3 · после a29b741
 
 Повтор на G версии V2 через try восстановил 70 общего вывоза, 30 остатка и две неизвестные доли. Соединены прежние sum, minimum, difference и lag. `git diff --exit-code a37fab2 -- research/incremental/{network,runtime,compile,operations,contracts,planning}.py` пуст. Сравнены 98 072 старые строки без изменений, добавлено 105. [Перу](03-peru.md). Приёмка командами V1 с каталогом v3. G `480ef1c3a6672ad7b95a6c25bb84ed0e941f4f1dd6e253ddb3367c609113f32f`, сценарии 14 + 26 + 24, три мутации, 216 вариантов независимой сверки порта. В сохранённых траекториях проверены 7 + 280 + 20 определённых суточных балансов. Прошли 6 модульных, 75 X-007, 9 X-008, 78 общих. Следующий вход — Кауб и загрузка судна.
+
+## Первая проба 4 · V3, a281d70
+
+`python -m research.incremental try "$work/v3/G.json.gz" research/incremental/cases/04-rhine/scenarios.json futureFleet --model research/incremental/cases/04-rhine/model.json`. [Рейн](04-rhine.md). Совпало 18/20. Возвращены 800 т нового судна в историческом составе и 800 т вне единственной точки. Следующий шаг — проверка условия измерения и времени доступности самого участника.
