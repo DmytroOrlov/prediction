@@ -1,0 +1,90 @@
+{
+  "day1": {
+    "closing": 0,
+    "daily": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "hbm": null,
+    "initial": 0,
+    "output": null,
+    "produced": 80,
+    "receipt": 80,
+    "sent": 80
+  },
+  "hbm": {
+    "closing": null,
+    "daily": [
+      null
+    ],
+    "hbm": 10,
+    "initial": null,
+    "output": null,
+    "produced": null,
+    "receipt": null,
+    "sent": null
+  },
+  "s3": {
+    "closing": 180,
+    "daily": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "hbm": null,
+    "initial": 200,
+    "output": 100,
+    "produced": 80,
+    "receipt": 80,
+    "sent": 80
+  },
+  "same_tick": "nodes are in a cycle",
+  "twoCauses": {
+    "closing": 160,
+    "daily": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "hbm": null,
+    "initial": 200,
+    "output": 100,
+    "produced": 80,
+    "receipt": 60,
+    "sent": 60
+  }
+}

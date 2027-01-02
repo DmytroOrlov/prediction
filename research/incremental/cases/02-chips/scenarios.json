@@ -1,0 +1,39 @@
+{
+  "case":"chips", "on":"2023-06-01", "days":14, "known":"2026-12-26T23:59:59Z",
+  "assume":{
+    "previous":[1200,"ccd"], "capacity":[960,"ccd"], "yield":["1/12","part/ccd"],
+    "order":[100,"part"], "competing":[0,"part"], "first":[false,"bool"], "dispatchCap":[100,"part"],
+    "qualified":[true,"bool"], "target":[100,"product"], "norm":[1,"part/product"], "line":[100,"product"],
+    "initial":[200,"part"], "pipeline":[0,"part"], "dayRate":[1,"1/day"],
+    "reserve":[20,"part"], "same":[false,"bool"], "approved":[true,"bool"],
+    "start":[15,"day"], "prep":[4,"day"]
+  },
+  "runs":{
+    "records":{"only":[]},
+    "s3":{},
+    "baseline":{"set":{"capacity":[1200,"ccd"]}},
+    "normalized":{"set":{"previous":[12,"ccd"],"capacity":["48/5","ccd"],"order":[1,"part"],"target":[1,"product"],"initial":[2,"part"],"line":[1,"product"],"reserve":["1/5","part"]}},
+    "day1":{"set":{"initial":[0,"part"]}},
+    "line":{"set":{"line":[70,"product"]}},
+    "lineControl":{"set":{"line":[70,"product"],"capacity":[1200,"ccd"]}},
+    "partial":{"set":{"reserve":[10,"part"],"start":[8,"day"]}},
+    "early":{"set":{"start":[8,"day"]}},
+    "late":{"set":{"start":[13,"day"]}},
+    "moreStock":{"set":{"initial":[280,"part"]}},
+    "shared":{"set":{"start":[8,"day"],"same":[true,"bool"]}},
+    "wrongPart":{"set":{"start":[8,"day"],"approved":[false,"bool"]}},
+    "twoCauses":{"set":{"dispatchCap":[60,"part"]}},
+    "competition":{"set":{"competing":[20,"part"]}},
+    "unknownOrder":{"omit":["first"],"set":{"competing":[20,"part"]}},
+    "missingQualification":{"omit":["qualified"]},
+    "heavy":{"set":{"capacity":[840,"ccd"]}},
+    "readyAtMiss":{"set":{"capacity":[840,"ccd"],"start":[7,"day"]}},
+    "firstFeasible":{"set":{"capacity":[840,"ccd"],"start":[5,"day"]}},
+    "preordered":{"set":{"capacity":[840,"ccd"],"start":[4,"day"]}},
+    "noReserve":{"set":{"reserve":[0,"part"]}},
+    "longPrep":{"set":{"prep":[6,"day"]}},
+    "hbm":{"on":"2024-06-01","days":1,"only":[],"set":{"available8H":[10,"stack"],"released8H":[true,"bool"]}},
+    "unapproved":{"on":"2024-06-01","days":1,"only":[],"set":{"available8H":[10,"stack"],"released8H":[false,"bool"]}},
+    "wrongTime":{"on":"2023-12-31","days":1}
+  }
+}

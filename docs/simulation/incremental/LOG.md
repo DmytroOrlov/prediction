@@ -53,3 +53,7 @@ python tools/check.py
 ```
 
 Успешно. Один G `043d5e4f1057433b6d1e2df63216c36fbb5ae9f3709314ed1964a17c9486935a`, 14 сценариев и 1 мутация. Чтение в изоляции с одним G и входами совпало с повтором. 4 модульных теста X-009, включая 576 комбинаций бюджета и двух запросов, 75 X-007, 9 X-008, 78 общих. Следующий вход — квалифицированная деталь и ежедневный приход.
+
+## Первая проба 2 · V1, 1d0ce10
+
+`python -m research.incremental.probes.chips "$work/v1/G.json.gz"` и `python -m research.incremental try "$work/v1/G.json.gz" research/incremental/cases/02-chips/scenarios.json s3 --model research/incremental/probes/02-static.json --trace`. [Разбор и ожидания](02-chips.md). Получено 80 деталей, но время не связывает остатки. Сумма 1 400 вместо 1 320. Следующий шаг — задержка между тактами, затем ограниченный резерв и перебор дат.
