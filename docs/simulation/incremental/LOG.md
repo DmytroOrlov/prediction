@@ -73,3 +73,7 @@ python tools/check.py
 ## Первая проба 3 · V2, a37fab2
 
 `python -m research.incremental try "$work/v2/G.json.gz" research/incremental/cases/03-peru/scenarios.json unknownPriority --model research/incremental/cases/03-peru/model.json`. [Ответ](../../../research/incremental/probes/03-before.json). В первом варианте графа получены 21/22. При квоте 70 и неустановленном приоритете неизвестность частей стёрла известную сумму. Следующий шаг — проверить композицию уже имеющихся операций на тех же данных.
+
+### V3 · после a29b741
+
+Повтор на G версии V2 через try восстановил 70 общего вывоза, 30 остатка и две неизвестные доли. Соединены прежние sum, minimum, difference и lag. `git diff --exit-code a37fab2 -- research/incremental/{network,runtime,compile,operations,contracts,planning}.py` пуст. Сравнены 98 072 старые строки без изменений, добавлено 105. [Перу](03-peru.md). Приёмка командами V1 с каталогом v3. G `480ef1c3a6672ad7b95a6c25bb84ed0e941f4f1dd6e253ddb3367c609113f32f`, сценарии 14 + 26 + 24, три мутации, 216 вариантов независимой сверки порта. В сохранённых траекториях проверены 7 + 280 + 20 определённых суточных балансов. Прошли 6 модульных, 75 X-007, 9 X-008, 78 общих. Следующий вход — Кауб и загрузка судна.

@@ -8,6 +8,8 @@
   "terminal":{"cvFall":false,"exports":70,"portEnd":30,"gap":30,"cvShip":60,"lbShip":10},
   "reverse":{"exports":70,"portEnd":30,"cvShip":30,"lbShip":40},
   "unknownPriority":{"exports":70,"gap":30,"cvShip":null,"lbShip":null,"portEnd":30},
+  "unknownSplit":{"exports":70,"portEnd":80,"cvShip":null,"lbShip":null,"lbEnd":40},
+  "unknownIntake":{"exports":70,"accepted":70,"cvAccepted":null,"lbAccepted":null,"portEnd":0},
   "moreOre":{"exports":70,"portEnd":60,"gap":30},
   "extraWindow":{"exports":100,"gap":0,"portEnd":0},
   "unknownQuota":{"exports":null,"cvShip":null,"lbShip":null,"gap":null},

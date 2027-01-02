@@ -19,6 +19,8 @@
     "terminal":{"set":{"window":[70,"TMH"]}},
     "reverse":{"set":{"window":[70,"TMH"],"cvFirst":[false,"bool"]}},
     "unknownPriority":{"set":{"window":[70,"TMH"]},"omit":["cvFirst"]},
+    "unknownSplit":{"days":4,"set":{"window":[70,"TMH"],"store":[150,"TMH"]},"omit":["cvFirst"]},
+    "unknownIntake":{"set":{"acceptance":[70,"TMH"]},"omit":["intakeFirst"]},
     "moreOre":{"set":{"window":[70,"TMH"],"lbOre":[700,"ore_t"]}},
     "extraWindow":{"set":{"window":[70,"TMH"],"extra":[30,"TMH"]}},
     "unknownQuota":{"omit":["window"]},
