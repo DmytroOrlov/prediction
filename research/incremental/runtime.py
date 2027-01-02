@@ -11,14 +11,35 @@ from .operations import operate
 
 def scenario(book, name):
     variant = book["runs"][name]
-    check(variant.keys() <= {"only", "omit", "set", "on", "known", "days"}, ("scenario", name))
+    check(variant.keys() <= {"only", "omit", "set", "on", "known", "days", "updates"}, ("scenario", name))
     given = book["assume"]
     selected = {k: given[k] for k in variant.get("only", given)}
     for k in variant.get("omit", []):
         del selected[k]
     selected.update(variant.get("set", {}))
-    return dict(case=book["case"], run=name, assumptions=selected,
+    return dict(case=book["case"], run=name, assumptions=selected, updates=variant.get("updates", []),
                 **{k: variant.get(k, book[k]) for k in ("known", "on", "days")})
+
+
+def current_inputs(net, keys, request, on):
+    """Scenario revisions are causal. A later report cannot rewrite an earlier tick."""
+    given, selected = dict(request["assumptions"]), {}
+    cutoff = min(request["known"], on + "T23:59:59Z")
+    for update in request.get("updates", []):
+        check(set(update) == {"port", "since", "until", "known", "value"}, "update contract")
+        check(day(update["since"]) < day(update["until"]), "empty interval")
+        utc(update["known"])
+        if not (update["since"] <= on < update["until"] and update["known"] <= cutoff):
+            continue
+        name = update["port"]
+        check(name in keys and keys[name] not in net.producer, ("update port", name))
+        previous = selected.get(name)
+        if previous and previous["known"] == update["known"]:
+            check(previous == update, ("conflicting reports", name))
+        if previous is None or previous["known"] < update["known"]:
+            selected[name] = update
+            given[name] = update["value"]
+    return given, selected
 
 
 def substitute(net, step, args, on, known):
@@ -110,14 +131,17 @@ def trajectory(net, request, detail=True):
     trace, history = [], []
     for offset in range(request["days"]):
         on = (start + timedelta(days=offset)).isoformat()
+        given, revisions = current_inputs(net, keys, request, on)
         current, sources, reasons, steps = {}, {}, {}, []
         for name, key in sorted(keys.items()):
             if key in net.producer:
                 continue
             row = net.rows[key]
-            value = quantity(assumed[name], row["p"]["unit"]) if name in assumed else None
+            value = quantity(given[name], row["p"]["unit"]) if name in given else None
             current[key] = checked(row, value)
             sources[key] = "scenario" if value is not None else "unknown"
+            if name in revisions:
+                sources[key] = revisions[name]
             if value is None:
                 reasons[key] = [key]
         for mechanism in net.order[case]:

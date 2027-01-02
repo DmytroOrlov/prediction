@@ -57,3 +57,16 @@ def search(obj, request, history, simulate):
         best = min([off["loss"], *feasible])
         result.update(possible=best == 0, bestLoss=canonical_number(best))
     return result
+
+
+def sample_losses(lower, upper, threshold):
+    """Interior witnesses and exact end points, including a boundary only if it belongs."""
+    check(0 <= lower <= upper <= 1, "loss interval")
+    anchors = sorted({lower, upper, min(upper, max(lower, threshold))})
+    return sorted({*anchors, *((a + b) / 2 for a, b in zip(anchors, anchors[1:]))})
+
+
+def dispatchable(config, day):
+    """No advance reservation. Filter by dispatch BEFORE resolving access or competitors."""
+    check(1 <= day <= config["days"], "outside order horizon")
+    return dict(config, days=day, orders=[order for order in config["orders"] if order["start"] <= day])

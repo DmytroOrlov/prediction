@@ -56,5 +56,90 @@ def audit(net, requests, modified):
     map_change = dict(key="map/" + version + "/0", path=["p", "status"])
     downgraded = modified(net, {**map_change, "from": "applies", "to": "candidate"})
     check(numbers(execute(net, base)) == numbers(execute(downgraded, base)), "match activated")
-    return dict(R010_6=rejection, address_fields=8, distinct_booking=True,
+    return dict(**check_line(net, requests, modified), R010_7=check_customers(net),
+                R010_6=rejection, address_fields=8, distinct_booking=True,
                 blocked_wrong_resource=True, input_injection_rejected=True, match_inert=True)
+
+
+def check_line(net, requests, modified):
+    from fractions import Fraction as Q
+    from .runtime import trajectory
+    from .planning import sample_losses
+    base = next(r for r in requests if r["case"] == "chips" and r["run"] == "s3")
+
+    def replay(stock, loss):
+        inputs = dict(base["assumptions"], initial=[str(stock * 100), "part"],
+                      capacity=[str((1 - loss) * 1200), "ccd"])
+        _, history = trajectory(net, dict(base, assumptions=inputs), detail=False)
+        output = [step["value/chips/output"] for step in history]
+        first = next((i for i, v in enumerate(output, 1) if v < 100), None)
+        theoretical = int(stock // loss) + 1 if loss else None
+        check(first == (theoretical if theoretical and theoretical <= 14 else None)
+              and sum(output) == min(1400, 100 * (stock + 14 * (1 - loss))),
+              ("analytical stock check", stock, loss, first, sum(output)))
+        return first, sum(output)
+
+    checks = 0
+    for opening in map(Q, ("0", "1", "2", "21/10", "11/5", "3", "14")):
+        for j in range(29):
+            replay(opening, Q(j, 28))
+            checks += 1
+    intervals = []
+    pivot = Q(1, 7)
+    for lo, hi in [("1/5", "3/10"), ("0", "1/10"), ("1/10", "3/10"),
+                   ("1/7", "1/5"), ("1/10", "1/7"), ("1/7", "1/7"), ("1/5", "1/5")]:
+        lower, upper = Q(lo), Q(hi)
+        samples = sample_losses(lower, upper, pivot)
+        check(samples[0] == lower and samples[-1] == upper and
+              (pivot in samples) == (lower <= pivot <= upper), "interval boundary")
+        results = []
+        for point in samples:
+            first, total = replay(Q(2), point)
+            check(lower <= point <= upper and (first is None) == (point <= pivot), "range")
+            results.append(dict(loss=str(point), first=first, total=str(total)))
+        intervals.append(dict(bounds=[lo, hi], samples=results))
+
+    # An unapproved/missing alternative starting after the horizon cannot taint today's receipts.
+    options = dict(base["assumptions"])
+    del options["approved"]
+    known = execute(net, dict(base, assumptions=options))
+    check(numbers(known)["total"] == 1320, "future unknown reserve")
+    options["start"] = [4, "day"]
+    inside = execute(net, dict(base, assumptions=options))
+    check([numbers(inside, i)["output"] for i in range(4)] == [100, 100, 100, None], "activation")
+    lag = modified(net, dict(key="step/chips/receipt", path=["p", "params", "days"],
+                             **{"from": 0, "to": 1}))
+    delayed = execute(lag, base)
+    out = [numbers(delayed, i) for i in range(14)]
+    check(out[0]["sent"] == 80 and out[0]["receipt"] == 0 and out[1]["receipt"] == 80 and
+          sum(t["sent"] for t in out) - sum(t["receipt"] for t in out) == 80, "arrival timing")
+    order = dict(port="competing", since="2023-06-04", until="2023-06-05",
+                 known="2023-06-03T23:59:59Z", value=[20, "part"])
+    changed = execute(lag, dict(base, updates=[order]))
+    check(delayed["days"][:3] == changed["days"][:3] and
+          (numbers(changed, 3)["sent"], numbers(changed, 3)["receipt"],
+           numbers(changed, 4)["receipt"]) == (60, 80, 60), "dispatch and receipt are distinct")
+    late = dict(order, known="2023-06-05T01:00:00Z")
+    check(delayed["days"] == execute(lag, dict(base, updates=[late]))["days"], "future information")
+    original = numbers(execute(net, base))
+    check(len(original["alternatives"]) == 14 and
+          [v["total"] for v in original["alternatives"].values()] == [1400]*11 + [1380, 1360, 1340],
+          "schedule options")
+    return dict(analytical=checks, R010_4=original, R010_5=intervals, delayed_in_transit=80)
+
+
+def check_customers(net):
+    """R-010, S5 historical interface. Reuse only its supplied query and original job semantics."""
+    from pathlib import Path
+    from research.transfer.dynamics import customers
+    from research.transfer.storage import load
+    from .planning import dispatchable
+    query = load(Path(__file__).parents[1] / "transfer/scenarios.json")
+    c = query["clients"]
+    order = dict(to="A", rank=100, max=10, start=c["days"] + 1, pool=None, delay=0)
+    changed = dict(c, orders=c["orders"] + [order])
+    before = customers(net, query, c)["totals"]
+    after = customers(net, query, dispatchable(changed, c["days"]))["totals"]
+    check(before == after == {"A": 8, "B": 18, "C": None, "D": 18}, "future order")
+    check(order in dispatchable(dict(changed, days=4), 4)["orders"], "order disappeared")
+    return dict(before=before, after=after, future=order)
