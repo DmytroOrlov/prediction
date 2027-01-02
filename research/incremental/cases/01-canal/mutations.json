@@ -1,0 +1,4 @@
+[
+  {"run":"cut","key":"B/B007@2026-12-26T01:31:54Z","path":["p","meaning","schedule","value"],"from":6,"to":8,
+   "expect":{"limit":8,"cut":false,"short":0,"client":1,"rivals":6,"bypass":false,"days":20,"saving":0}}
+]

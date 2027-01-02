@@ -1,0 +1,122 @@
+"""Read G and derive a typed execution order. No access to import files or case definitions."""
+from collections import defaultdict
+from graphlib import TopologicalSorter
+
+from research.transfer.algebra import check, validate
+from research.transfer.reader import one
+from .contracts import Knowledge, identity
+from .operations import check_units
+
+
+def ports(row, side):
+    return {name: one(row, side + "." + name) for name in row["p"][side + "puts"]}
+
+
+def validate_application(rows, step, inputs, outputs):
+    program = rows[one(step, "program")]
+    check(program["op"] == "bind" and one(program, "subject").startswith(("E/", "B/")), "blocked source")
+    spec = program["p"]
+    validate(spec)
+    check(inputs.keys() <= spec["in"].keys() and outputs.keys() <= spec["types"].keys(), "program port")
+    variables = {}
+    bound = {}
+    for name, key in ports(step, "in").items():
+        x = rows[key]
+        unit = spec["in"][name]
+        variable, sep, suffix = unit.partition("/")
+        if variable.startswith("?"):
+            actual = inputs[name]
+            if sep:
+                check(actual.endswith("/" + suffix), ("unit suffix", name))
+                actual = actual[:-(len(suffix) + 1)]
+            unit = variables.setdefault(variable, actual) + sep + suffix
+        check(unit == inputs[name], ("unit", name, inputs[name], unit))
+        if name in spec["parts"]:
+            template = one(program, name)
+            check(x["roles"].get("template") == [template], ("unbound X", name))
+            domain = (one(x, "owner"), x["p"]["place"], x["p"]["window"], x["p"]["base"])
+            check(bound.setdefault(template, domain) == domain, ("incomparable series", name))
+    for name, unit in outputs.items():
+        check(spec["types"][name] == unit, ("program output", name, unit))
+
+
+class Network(Knowledge):
+    def __init__(self, data):
+        check(data["schema"] == "X009/1", "X009 graph required")
+        super().__init__(data["facts"], data["snapshot"])
+        self.data = data
+        self.values, self.steps, self.order = defaultdict(dict), defaultdict(dict), {}
+        self.producer, self.consumers, self.questions = {}, defaultdict(list), {}
+        for key, row in self.rows.items():
+            if row["p"].get("origin") != "X009":
+                continue
+            kind, case, *name = key.split("/")
+            check(kind in ("question", "actor", "value", "step") and
+                  row["op"] == (kind if kind in ("value", "step") else "ref"), ("type", key))
+            for role, targets in row["roles"].items():
+                check(isinstance(targets, list) and targets and len(set(targets)) == len(targets)
+                      and (role == "context" or len(targets) == 1)
+                      and all(t in self.rows for t in targets), ("reference", key, role))
+            if kind == "question":
+                check(not name and set(row["roles"]) == {"context"}, key)
+                self.questions[case] = key
+                continue
+            check(len(name) == 1 and one(row, "question") == "question/" + case, ("group", key))
+            if kind == "value":
+                self.values[case][name[0]] = key
+            if kind == "step":
+                self.steps[case][name[0]] = key
+        addresses = {}
+        for case in sorted(self.questions):
+            for key in self.values[case].values():
+                x = self.rows[key]
+                check(x["p"]["domain"] in ("signed", "nonnegative"), ("domain", key))
+                sig = identity(self.rows, x, "day")
+                check(addresses.setdefault(sig, key) == key, ("duplicate series", key, addresses[sig]))
+            for key in self.steps[case].values():
+                self.validate_step(key, case)
+            dependencies = {}
+            for k in sorted(self.steps[case].values()):
+                dependencies[k] = sorted({self.producer[x] for x in ports(self.rows[k], "in").values()
+                                          if x in self.producer})
+            self.order[case] = tuple(TopologicalSorter(dependencies).static_order())
+
+    def validate_step(self, key, case):
+        r = self.rows[key]
+        roles, p = r["roles"], r["p"]
+        op, params = p["operator"], p["params"]
+        required = {"question"}
+        ins, outs = ports(r, "in"), ports(r, "out")
+        check(outs and len(ins) == len(p["inputs"]) and len(outs) == len(p["outputs"]), ("arity", key))
+        for side, refs in (("in", ins), ("out", outs)):
+            for name, x in refs.items():
+                required.add(side + "." + name)
+                check(x in self.values[case].values(), ("value", key, x))
+                if side == "out":
+                    check(x not in self.producer, ("multiple writers", x))
+                    self.producer[x] = key
+                else:
+                    self.consumers[x].append(key)
+        if "need" in roles:
+            required.update(("user", "need", "resource"))
+            need = self.rows[one(r, "need")]
+            check(need["op"] == "needs" and need["p"]["status"] == "confirmed" and
+                  one(r, "user") in need["roles"]["user"] and one(r, "resource") == one(need, "input"),
+                  ("unconfirmed participant", key))
+        inputs = {a: self.rows[x]["p"]["unit"] for a, x in ins.items()}
+        outputs = {a: self.rows[x]["p"]["unit"] for a, x in outs.items()}
+        if op == "notice":
+            required.add("document")
+            check(not inputs and "need" in roles and p["mode"] == "record" and
+                  one(r, "document") in need["roles"]["evidence"], ("schedule evidence", key))
+            schedule = need["p"]["meaning"]["schedule"]
+            check(outputs == {"public": "bool", "value": schedule["unit"]} and
+                  one(self.rows[outs["value"]], "owner") == one(r, "resource") and
+                  params == {k: schedule[k] for k in ("pool", "category")}, ("schedule scope", key))
+        elif op == "apply":
+            required.add("program")
+            check(not params, ("program parameters", key))
+            validate_application(self.rows, r, inputs, outputs)
+        else:
+            check_units(op, inputs, outputs, params)
+        check(set(roles) == required and (op == "notice" or p["mode"] == "scenario"), ("roles", key))

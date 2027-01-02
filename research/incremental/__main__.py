@@ -1,0 +1,42 @@
+"""X-009. Reproduce, inspect or try new data on the last accepted language."""
+import argparse
+import json
+from pathlib import Path
+
+from research.transfer.storage import load
+from .network import Network
+from .runtime import execute, numbers, scenario
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    sub = parser.add_subparsers(dest="command", required=True)
+    build = sub.add_parser("check", help="build one G and verify in a fresh directory")
+    build.add_argument("folder", type=Path)
+    build.add_argument("--base", type=Path, help="use a previously built X-008 after checking its canonical hash")
+    for name in ("run", "try"):
+        cmd = sub.add_parser(name)
+        cmd.add_argument("graph", type=Path)
+        cmd.add_argument("book", type=Path)
+        cmd.add_argument("run")
+        cmd.add_argument("--trace", action="store_true")
+        if name == "try":
+            cmd.add_argument("--model", type=Path, required=True)
+    args = parser.parse_args()
+    if args.command == "check":
+        from .checks import run
+        run(args.folder, args.base)
+        return
+    data = load(args.graph)
+    if args.command == "try":
+        from .compile import extend
+        extend(data["facts"], load(args.model))
+    trace = execute(Network(data), scenario(load(args.book), args.run))
+    print(json.dumps(trace if args.trace else numbers(trace), indent=2, ensure_ascii=False, sort_keys=True))
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (ValueError, FileExistsError, KeyError) as exc:
+        raise SystemExit("X009: " + str(exc))

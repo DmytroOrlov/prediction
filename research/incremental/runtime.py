@@ -1,0 +1,115 @@
+"""Execute typed mechanisms on the persisted rows alone. Keep a value-level audit trail."""
+from datetime import timedelta
+
+from research.transfer.algebra import canonical_number, check, utc
+from research.transfer.reader import one
+from .contracts import day, identity, quantity, scalar
+from .network import ports
+from .operations import operate
+
+
+def scenario(book, name):
+    variant = book["runs"][name]
+    check(variant.keys() <= {"only", "omit", "set", "on", "known", "days"}, ("scenario", name))
+    given = book["assume"]
+    selected = {k: given[k] for k in variant.get("only", given)}
+    for k in variant.get("omit", []):
+        del selected[k]
+    selected.update(variant.get("set", {}))
+    return dict(case=book["case"], run=name, assumptions=selected,
+                **{k: variant.get(k, book[k]) for k in ("known", "on", "days")})
+
+
+def substitute(net, step, args, on, known):
+    values = {}
+    for port, x in ports(step, "in").items():
+        unit = net.rows[x]["p"]["unit"]
+        v = args[port]
+        values[port] = v if v is None or unit == "bool" else dict(n=canonical_number(v), unit=unit)
+    raw = net.apply(one(step, "program"), values, on, known)
+    return {port: raw[port] for port in step["p"]["outputs"]}
+
+
+def evaluate(net, step, args, on, known):
+    op, params = step["p"]["operator"], step["p"]["params"]
+    proof, missing = {}, []
+    if "need" in step["roles"]:
+        key = one(step, "need")
+        if net.latest(key, known) != key:
+            return dict.fromkeys(step["p"]["outputs"]), proof, ["need not known or superseded"]
+        proof["need"] = net.witness(key, on, known)
+        if op == "notice":
+            doc = one(step, "document")
+            publication = net.rows[doc]["p"]["published"]
+            proof["notice"] = dict(document=doc, published=publication, known=net.rows[doc]["p"]["known"])
+            reported = publication <= on
+            proof["upstream"] = net.path(one(step, "user"), on, known)
+            value = None
+            if reported and proof["need"]["active"]:
+                value = net.rows[key]["p"]["meaning"]["schedule"]["value"]
+            if value is None:
+                missing.append("schedule outside effective period")
+            return {"public": reported, "value": value}, proof, missing
+        if not proof["need"]["active"]:
+            return dict.fromkeys(step["p"]["outputs"]), proof, ["inactive need"]
+    if op == "apply":
+        proof["program"] = one(step, "program")
+        if known < net.snapshot:
+            missing.append("definition not yet available")
+        return substitute(net, step, args, on, known), proof, missing
+    return operate(op, args, params), proof, missing
+
+
+def checked(row, raw):
+    p = row["p"]
+    value = scalar(raw, p["unit"])
+    check(value is None or p["domain"] == "signed" or value >= 0, ("negative", p["measure"]))
+    return value
+
+
+def execute(net, request):
+    case, known = request["case"], request["known"]
+    start = day(request["on"])
+    utc(known)
+    check(case in net.questions and type(request["days"]) is int and request["days"] > 0, "case or horizon")
+    keys = net.values[case]
+    assumed = request["assumptions"]
+    check(assumed.keys() <= keys.keys(), ("unknown input", sorted(assumed.keys() - keys.keys())))
+    for name in assumed:
+        check(keys[name] not in net.producer, ("cannot supply intermediate result", name))
+    trace = []
+    for offset in range(request["days"]):
+        on = (start + timedelta(days=offset)).isoformat()
+        current, sources, reasons, steps = {}, {}, {}, []
+        for name, key in sorted(keys.items()):
+            if key in net.producer:
+                continue
+            row = net.rows[key]
+            value = quantity(assumed[name], row["p"]["unit"]) if name in assumed else None
+            current[key] = checked(row, value)
+            sources[key] = "scenario" if value is not None else "unknown"
+            if value is None:
+                reasons[key] = [key]
+        for mechanism in net.order[case]:
+            step = net.rows[mechanism]
+            ins, outs = ports(step, "in"), ports(step, "out")
+            values = {port: current[x] for port, x in ins.items()}
+            result, proof, missing = evaluate(net, step, values, on, known)
+            check(result.keys() == outs.keys(), ("output", mechanism))
+            for port, x in outs.items():
+                current[x] = checked(net.rows[x], result[port])
+                sources[x] = mechanism
+                if current[x] is None:
+                    causes = sorted({why for k in ins.values() for why in reasons.get(k, [])})
+                    reasons[x] = missing or causes or ["undefined at " + mechanism]
+            steps.append(dict(key=mechanism, operator=step["p"]["operator"], inputs=ins, outputs=outs,
+                              mode=step["p"]["mode"], proof=proof))
+        trace.append(dict(on=on, steps=steps, values={
+            name: dict(key=k, address=identity(net.rows, net.rows[k], on), source=sources[k],
+                       unit=net.rows[k]["p"]["unit"], n=canonical_number(current[k]),
+                       missing=reasons.get(k, [])) for name, k in sorted(keys.items())}))
+    return dict(request=request, days=trace, activated_links=[], probability=None)
+
+
+def numbers(trace, tick=-1):
+    return {name: x["n"] for name, x in trace["days"][tick]["values"].items()}

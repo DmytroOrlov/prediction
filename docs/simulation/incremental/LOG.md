@@ -39,3 +39,17 @@ cmp "$work/before.json" docs/simulation/transfer/review/X008_observations.json
 ### 1а · после e720317
 
 Введена проверка одной версии и одного пула в `Knowledge.apply`, без подмены исходной программы X-008. Повтор исходного slot с requested=7, остальными флагами true и free = неизвестно/0/6/7 на 05.12.2023 дал неизвестно/нет/нет/отказ. `python -m unittest research.incremental.test_contracts` — 2/2. Без free или явно заданной недоступной части даже известный предел не даёт свободные окна. Осталось передать один бюджет двум заявкам.
+
+### 1б · V1, от 99cbde4
+
+После проверки free добавлены выходные роли step, общий бюджет, вычисление задержки, капитала и выбора. [Разбор](01-canal.md) и [альтернативы](LANGUAGE.md). Команды приёмки из корня, `base` — проверенная сборка V0. Для каждой версии нужен новый каталог результата.
+
+```sh
+python -m research.incremental check "$work/v1" --base "$work/baseline"
+python -m unittest research.incremental.test_contracts
+python -m unittest discover -s research/graph_unification -t research
+python -m unittest research.transfer.test_transfer
+python tools/check.py
+```
+
+Успешно. Один G `043d5e4f1057433b6d1e2df63216c36fbb5ae9f3709314ed1964a17c9486935a`, 14 сценариев и 1 мутация. Чтение в изоляции с одним G и входами совпало с повтором. 4 модульных теста X-009, включая 576 комбинаций бюджета и двух запросов, 75 X-007, 9 X-008, 78 общих. Следующий вход — квалифицированная деталь и ежедневный приход.
