@@ -14,6 +14,7 @@ from .balances import balances, terminal_grid, reactions
 from .compile import BASE, CASES, HERE, upgrade
 from .network import Network
 from .play import play
+from .review import audit_measurements
 from .runtime import numbers, scenario
 
 
@@ -30,7 +31,7 @@ def isolated(folder):
     with TemporaryDirectory() as tmp:
         root = Path(tmp)
         for module, files in (
-            ("incremental", "contracts operations network runtime planning play"),
+            ("incremental", "contracts operations network runtime planning play measurement"),
             ("transfer", "algebra reader storage"),
         ):
             dest = root / "research" / module
@@ -120,6 +121,9 @@ def run(folder, base=None):
     original(net.data)
     results = verify(net, requests, traces, expected, mutations)
     report = audit(net, requests, modified)
+    summary, transitions = audit_measurements(net)
+    report.update(summary)
+    write(folder / "revisions.json", transitions)
     report.update(balances=balances(traces), terminal_grid=terminal_grid(net, requests),
                   feedback=reactions(traces))
     write(folder / "audit.json", report)

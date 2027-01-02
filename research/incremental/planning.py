@@ -70,3 +70,19 @@ def dispatchable(config, day):
     """No advance reservation. Filter by dispatch BEFORE resolving access or competitors."""
     check(1 <= day <= config["days"], "outside order horizon")
     return dict(config, days=day, orders=[order for order in config["orders"] if order["start"] <= day])
+
+
+def order_prefixes(config, schedule):
+    """Answer each prefix using only orders eligible by then, including in a longer run.
+
+    The historical scheduler resolves unknown competitors for the whole prefix.
+    Only its last tick is valid for this query. Prior ticks were already settled.
+    """
+    daily = {who: [] for who in config["jobs"]}
+    for day in range(1, config["days"] + 1):
+        report = schedule(dispatchable(config, day))
+        for who, rows in report["daily"].items():
+            daily[who].append(rows[-1] if rows else None)
+    totals = {who: None if None in rows else sum(row["output"] for row in rows)
+              for who, rows in daily.items()}
+    return dict(daily=daily, totals=totals)

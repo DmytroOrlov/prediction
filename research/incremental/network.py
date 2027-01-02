@@ -5,6 +5,7 @@ from graphlib import TopologicalSorter
 from research.transfer.algebra import check, validate
 from research.transfer.reader import one
 from .contracts import Knowledge, identity
+from .measurement import index_revision
 from .operations import check_units
 
 
@@ -12,10 +13,12 @@ def ports(row, side):
     return {name: one(row, side + "." + name) for name in row["p"][side + "puts"]}
 
 
-def validate_application(rows, step, inputs, outputs):
+def validate_application(net, step, inputs, outputs):
+    rows = net.rows
+    check(one(step, "program") not in net.revised, "reviewed substitution requires its measurement frame")
     program = rows[one(step, "program")]
     check(program["op"] == "bind" and one(program, "subject").startswith(("E/", "B/")), "blocked source")
-    spec = program["p"]
+    spec = net.specification(one(step, "program"))
     validate(spec)
     check(inputs.keys() <= spec["in"].keys() and outputs.keys() <= spec["types"].keys(), "program port")
     variables = {}
@@ -50,6 +53,9 @@ class Network(Knowledge):
         self.episodes = defaultdict(dict)
         for key, row in self.rows.items():
             if row["p"].get("origin") != "X009":
+                continue
+            if row["op"] == "revision":
+                index_revision(self, key)
                 continue
             kind, case, *name = key.split("/")
             check(kind in ("question", "actor", "value", "step", "objective") and
@@ -168,7 +174,7 @@ class Network(Knowledge):
         elif op == "apply":
             required.add("program")
             check(not params, ("program parameters", key))
-            validate_application(self.rows, r, inputs, outputs)
+            validate_application(self, r, inputs, outputs)
         else:
             check_units(op, inputs, outputs, params)
         check(set(roles) == required and (op in ("notice", "documented") or p["mode"] == "scenario"),

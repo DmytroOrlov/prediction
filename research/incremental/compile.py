@@ -4,6 +4,7 @@ from pathlib import Path
 from research.transfer.algebra import check
 from research.transfer.reader import one
 from research.transfer.storage import load, stamp
+from .revisions import corrections
 
 HERE = Path(__file__).resolve().parent
 CASES = HERE / "cases"
@@ -80,4 +81,7 @@ def upgrade(data, models=None):
     data.update(schema="X009/1", baseline=BASE)
     for path in sorted(CASES.glob("*/model.json")) if models is None else models:
         extend(data["facts"], load(path))
+    for key, row in corrections(data["facts"]):
+        check(key not in data["facts"], ("revision collision", key))
+        data["facts"][key] = row
     return data

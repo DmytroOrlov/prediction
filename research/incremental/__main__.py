@@ -14,6 +14,10 @@ def main():
     build = sub.add_parser("check", help="build one G and verify in a fresh directory")
     build.add_argument("folder", type=Path)
     build.add_argument("--base", type=Path, help="use a previously built X-008 after checking its canonical hash")
+    measurement = sub.add_parser("measure", help="explicit substitution for a reviewed definition")
+    measurement.add_argument("graph", type=Path)
+    measurement.add_argument("subject")
+    measurement.add_argument("query", type=Path)
     for name in ("run", "try"):
         cmd = sub.add_parser(name)
         cmd.add_argument("graph", type=Path)
@@ -28,6 +32,11 @@ def main():
         run(args.folder, args.base)
         return
     data = load(args.graph)
+    if args.command == "measure":
+        from .measurement import measure
+        answer = measure(Network(data), args.subject, load(args.query))
+        print(json.dumps(answer, indent=2, ensure_ascii=False, sort_keys=True))
+        return
     if args.command == "try":
         from .compile import extend
         extend(data["facts"], load(args.model))

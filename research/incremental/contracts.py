@@ -56,6 +56,7 @@ class Knowledge:
     """The same version and [since, until) convention as Graph.slice, at each tick."""
     def __init__(self, rows, snapshot):
         self.rows, self.snapshot = rows, snapshot
+        self.revised = {}
         self.versions = {}
         for key in rows:
             if key.startswith("B/"):
@@ -95,6 +96,12 @@ class Knowledge:
                     queue.append(one(self.rows[key], "input"))
         return steps
 
+    def specification(self, program):
+        if program in self.revised:
+            key, name = self.revised[program]
+            return self.rows[key]["p"]["replace"][name]
+        return self.rows[program]["p"]
+
     def apply(self, program, values, on, known):
         """Explicit substitution only. Never turn a blocked link into an effect."""
         utc(known)
@@ -103,7 +110,7 @@ class Knowledge:
         check(r["op"] == "bind", ("program", program))
         subject = one(r, "subject")
         check(subject.startswith(("B/", "E/")), ("blocked", subject))
-        p = r["p"]
+        p = self.specification(program)
         validate(p)
         if known < self.snapshot or (subject.startswith("B/") and not self.active(subject, on, known)):
             return dict.fromkeys(p["out"])

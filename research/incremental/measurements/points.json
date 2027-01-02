@@ -1,0 +1,7 @@
+{
+  "on":"2026-12-20","known":"2026-12-26T23:59:59Z","reading":"subset",
+  "series":{"owner":"учебная таможня","place":"один пункт пропуска","unit":"orders","period":"одни сутки","basis":"одинаковое множество операций каждого периода","version":"demo-1"},
+  "base":{"part":{"n":10,"unit":"orders"},"total":{"n":100,"unit":"orders"}},
+  "now":{"part":{"n":15,"unit":"orders"},"total":{"n":100,"unit":"orders"}},
+  "change":{"threshold":{"n":2,"unit":"pp"}}
+}
