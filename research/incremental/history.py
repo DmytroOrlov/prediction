@@ -30,7 +30,26 @@ def run(root, *args):
 
 
 def engine(root):
-    return {p.name: digest(p.read_bytes()) for p in root.glob("*.py") if p.name != "__init__.py"}
+    return {p.relative_to(root.parent).as_posix(): digest(p.read_bytes())
+            for directory in (root, root.parent / "transfer") for p in directory.glob("*.py")}
+
+
+def preserved(root, version, case):
+    """Verify original inputs and expectations against the current files, before running any tests."""
+    name = f"{version:02d}-{case}"
+    early, now = (p / "cases" / name for p in (root, HERE))
+    a, b = (load(p / "scenarios.json") for p in (early, now))
+    x, y = (load(p / "expected.json") for p in (early, now))
+    check(x.keys() == a["runs"].keys() and x.keys() <= y.keys(), ("missing expectation", case))
+    for k in x:
+        check(stamp(x[k]) == stamp(y[k]) and stamp(a["runs"][k]) == stamp(b["runs"][k]),
+              ("original run or expectation changed", case, k))
+    for k in a["assume"]:
+        check(stamp(a["assume"][k]) == stamp(b["assume"][k]), ("original assumption changed", case, k))
+    for field in a.keys() - {"runs", "assume"}:
+        check(stamp(a[field]) == stamp(b[field]), ("original inputs changed", case, field))
+    return dict(initial=len(x), added_runs=sorted(y.keys() - x.keys()),
+                added_inputs=sorted(b["assume"].keys() - a["assume"].keys()))
 
 
 def first(root, version, case, previous):
@@ -49,6 +68,13 @@ def first(root, version, case, previous):
                   result["details"] == (here / "04-before.txt").read_text(encoding="utf-8"), "V3 transfer")
         return result
     module = "banks" if version == 5 else case
+    if version == 5:
+        data = root / "cases/05-bank"
+        trial = subprocess.run([sys.executable, "-E", "-s", "-B", "-m", "research.incremental",
+                                "try", graph, data / "scenarios.json", "fade", "--model", data / "model.json"],
+                               cwd=root.parents[1], capture_output=True, text=True)
+        check(trial.returncode == 1 and trial.stderr.strip() == "X009: ('scenario', 'fade')",
+              "new episode field unexpectedly accepted")
     answer = json.loads(run(root, "research.incremental.probes." + module, previous if version == 1 else graph))
     check(answer == load(here / (prefix + "-before.json")), ("first response", case))
     return answer
@@ -76,12 +102,15 @@ def history(folder, baseline, final):
         workflow.build(baseline)
     check(stamp(load(baseline / "G.json.gz")) == BASE, "historical X-008 required")
     versions = load(HERE / "checkpoints.json")
-    accepted, prior, matrix, earlier, engine_before = {}, baseline, {}, {}, {}
+    accepted, prior, matrix, earlier = {}, baseline, {}, {}
+    with TemporaryDirectory() as tmp:
+        engine_before = engine(checkout("9fc0e6a", Path(tmp)))
     for n, ((case, (commit, graph)), probe) in enumerate(zip(versions.items(), FIRST), 1):
         print("Replaying", probe, "then", commit, flush=True)
         with TemporaryDirectory() as tmp:
             root = checkout(probe, Path(tmp))
             check(engine(root) == engine_before, ("prior code changed before probe", case))
+            fields = preserved(root, n, case)
             result = first(root, n, case, prior)
             write(folder / (case + "-before.json"), result)
         with TemporaryDirectory() as tmp:
@@ -96,7 +125,7 @@ def history(folder, baseline, final):
         check(all(results[k] == v for k, v in accepted.items()), ("answers changed", case))
         values = daily(out)
         check(all(values[k] == v for k, v in earlier.items()), ("daily values changed", case))
-        matrix[case] = dict(first=probe, commit=commit, graph=graph, daily=stamp(values),
+        matrix[case] = dict(first=probe, commit=commit, graph=graph, daily=stamp(values), frozen=fields,
                             runs={k: len(v["runs"]) for k, v in results.items()},
                             mutations=sum(len(v["mutations"]) for v in results.values()))
         prior, accepted, earlier = out, results, values

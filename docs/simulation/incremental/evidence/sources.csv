@@ -1,0 +1,86 @@
+Область,Ключ,Роль в X-009,Сигнатура,Статус,Известно с,Начало,Конец без включения,Название или стадия,Участники,Основания
+canal,B/B007@2026-12-26T01:31:54Z,need step/canal/announced · upstream step/canal/announced,needs,confirmed,2026-12-26T01:31:54Z,2023-12-01,2024-01-01,Доступ к окну Neopanamax,user=object/US-LPG input=object/NEO,doc/ACP48 doc/ACP54 doc/BW23 doc/EIA23 doc/EIA24
+canal,B/B008@2026-12-26T01:31:54Z,upstream step/canal/announced,needs,confirmed,2026-12-26T01:31:54Z,2023-11-01,2024-02-01,Обеспечение водой при шлюзовании,user=object/NEO input=object/GATUN,doc/ACP48 doc/ACP54 doc/EIA24 doc/WWA24
+canal,B/B009@2026-12-26T01:31:54Z,upstream step/canal/announced,needs,confirmed,2026-12-26T01:31:54Z,2023-05-01,2024-01-01,Сезонный приток,user=object/GATUN input=object/PCW-RAIN,doc/ACP48 doc/WWA24
+canal,E/E0527,context · definition value/canal/limit · definition value/canal/previous · test/E/E0527/contrast step/canal/cut,ref,HYPOTHESIS_ONLY,2026-12-26T23:59:59Z,,,Значительная перегрузка/ограничение транзита: Панамский канал,,ref/PANAMA
+canal,E/E0528,context,ref,HYPOTHESIS_ONLY,2026-12-26T23:59:59Z,,,Нормализация транзита: Панамский канал,,ref/PANAMA
+canal,E/E11966,context,ref,HYPOTHESIS_ONLY,2026-12-26T23:59:59Z,,,Официальное ограничение максимальной осадки судна на маршруте: Панамский канал,,ref/SHIP
+canal,E/E2027,context,ref,HYPOTHESIS_ONLY,2026-12-26T23:59:59Z,,,Существенный рост — Среднее время оборота контейнера или судна: Панамский канал,,ref/SHIP
+canal,E/E5601,context,ref,HYPOTHESIS_ONLY,2026-12-26T23:59:59Z,,,Существенный рост — Оборотный капитал замороженный в транзите: Панамский канал,,ref/EDGAR2
+canal,L/L01053,context,cause,HYPOTHESIS_ONLY,2026-12-26T23:59:59Z,,,,x=E/E0527 y=E/E2027 root=E/E0527,ref/SHIP
+canal,L/L06210,context,signal,HYPOTHESIS_ONLY,2026-12-26T23:59:59Z,,,,x=E/E5600 y=E/E0527 root=E/E0527,ref/SHIP
+canal,L/L06211,context,cause,HYPOTHESIS_ONLY,2026-12-26T23:59:59Z,,,,x=E/E2027 y=E/E5601 root=E/E0527,ref/EDGAR2
+canal,L/L06213,context,modify,HYPOTHESIS_ONLY,2026-12-26T23:59:59Z,,,,state=E/E5603 target=L/L01053 root=E/E0527,ref/COMP
+canal,L/L06215,context,modify,HYPOTHESIS_ONLY,2026-12-26T23:59:59Z,,,,state=E/E5604 target=L/L01053 root=E/E0527,ref/SHIP
+canal,L/L13368,context,feedback,HYPOTHESIS_ONLY,2026-12-26T23:59:59Z,,,,x=E/E5601 y=E/E0528 root=E/E0527,ref/EDGAR2
+canal,doc/ACP48,document step/canal/announced,ref,,2026-12-26T01:31:54Z,,,Извещение A-48-2023,,
+canal,object/NEO,owner value/canal/announced · owner value/canal/available · owner value/canal/cut · owner value/canal/demand · owner value/canal/free · owner value/canal/held · owner value/canal/limit · owner value/canal/maxDraught · owner value/canal/previous · owner value/canal/short · resource step/canal/announced,ref,,2026-12-26T23:59:59Z,,,Доступное окно для прохода Neopanamax,,
+canal,object/US-LPG,user step/canal/announced,ref,,2026-12-26T23:59:59Z,,,Доставка американского СУГ в Восточную Азию на VLGC через Панаму,,
+chips,B/B001@2026-12-26T01:31:54Z,need step/chips/perPart,needs,confirmed,2026-12-26T01:31:54Z,2023-01-01,2023-12-31,Изготовление 5-нм CCD,user=object/EPYC9654P input=object/TSMC5,doc/AMD23 doc/EPYC22 doc/IBM23
+chips,B/B012@2026-12-26T01:40:56Z,need step/chips/hbm,needs,confirmed,2026-12-26T01:40:56Z,2024-04-01,2025-01-01,Допуск стека HBM3E,user=object/NV-H200 input=object/HBM3E-8H,doc/H200 doc/MIC23 doc/MIC24 doc/MIC8
+chips,E/E0651,context · definition value/chips/capacity · definition value/chips/previous · test/E/E0651/contrast step/chips/cut,ref,HYPOTHESIS_ONLY,2026-12-26T23:59:59Z,,,Существенный дефицит/сокращение доступной мощности: Передовые логические чипы,,ref/SEC
+chips,E/E0655,context,ref,HYPOTHESIS_ONLY,2026-12-26T23:59:59Z,,,Существенный дефицит/сокращение доступной мощности: HBM,,ref/SEC
+chips,E/E13083,context,ref,HYPOTHESIS_ONLY,2026-12-26T23:59:59Z,,,Аномальное снижение — Коэффициент исполнения заказов без просрочки: полупроводники,,ref/ISSUERX
+chips,E/E2271,context · definition value/chips/output · definition value/chips/target · test/E/E2271/change step/chips/miss,ref,HYPOTHESIS_ONLY,2026-12-26T23:59:59Z,,,"Существенное снижение — Объём выпуска конечной электроники, ограниченный чипами: Передовые логические чипы",,ref/EDGAR2
+chips,E/E6224,context · definition value/chips/daily · definition value/chips/opening · test/E/E6224/days step/chips/coverage,ref,HYPOTHESIS_ONLY,2026-12-26T23:59:59Z,,,Высокий уровень / превышение порога — Запас взаимозаменяемых чипов у покупателей: Передовые логические чипы,,ref/COMP
+chips,L/L01302,context,cause,HYPOTHESIS_ONLY,2026-12-26T23:59:59Z,,,,x=E/E0651 y=E/E2271 root=E/E0651,ref/EDGAR2
+chips,L/L07202,context,signal,HYPOTHESIS_ONLY,2026-12-26T23:59:59Z,,,,x=E/E6220 y=E/E0651 root=E/E0651,ref/COMP
+chips,L/L07208,context,modify,HYPOTHESIS_ONLY,2026-12-26T23:59:59Z,,,,state=E/E6224 target=L/L01302 root=E/E0651,ref/COMP
+chips,L/L13375,context,feedback,HYPOTHESIS_ONLY,2026-12-26T23:59:59Z,,,,x=E/E6221 y=E/E0652 root=E/E0651,ref/EDGAR2
+chips,L/L15214,context,cause,HYPOTHESIS_ONLY,2026-12-26T23:59:59Z,,,,x=E/E2270 y=E/E13083,ref/ISSUERX
+chips,L/L15216,context,cause,HYPOTHESIS_ONLY,2026-12-26T23:59:59Z,,,,x=E/E2278 y=E/E13083,ref/ISSUERX
+chips,doc/IBM23,document step/chips/perPart,ref,,2026-12-26T01:31:54Z,,,"GI Winter School, Chiplets",,
+chips,object/EPYC9654P,owner value/chips/conversion · owner value/chips/perPart · owner value/chips/produced · owner value/chips/upper · owner value/chips/yield · user step/chips/perPart,ref,,2026-12-26T23:59:59Z,,,Новый AMD EPYC 9654P,,
+chips,object/HBM3E-8H,owner value/chips/available8H · resource step/chips/hbm,ref,,2026-12-26T23:59:59Z,,,Квалифицированные стеки HBM3E 8H в конфигурации Micron,,
+chips,object/NV-H200,owner value/chips/hbm · owner value/chips/released8H · user step/chips/hbm,ref,,2026-12-26T23:59:59Z,,,Производство NVIDIA H200,,
+chips,object/TSMC5,owner value/chips/capacity · owner value/chips/previous · resource step/chips/perPart,ref,,2026-12-26T23:59:59Z,,,Выпуск 5-нм кристаллов TSMC,,
+peru,B/B057@2026-12-26T01:59:44Z,need step/peru/cvRequest · need step/peru/lbRequest,needs,confirmed,2026-12-26T01:59:44Z,2023-01-01,2024-01-01,Специализированная морская перевалка,user=object/CV-EXPORT user=object/LB-EXPORT input=object/MATARANI,doc/CV24 doc/MAT23 doc/MMLB
+peru,B/B058@2026-12-26T01:59:44Z,need step/peru/lbArrive,needs,confirmed,2026-12-26T01:59:44Z,2023-01-01,2024-01-01,Окно грузового поезда,user=object/LB-EXPORT input=object/LB-RAIL,doc/MMGR doc/MMLB doc/PE23
+peru,B/B059@2026-12-26T01:59:44Z,need step/peru/loaded,needs,confirmed,2026-12-26T01:59:44Z,2023-01-01,2024-01-01,Стыковка автодоставки с платформами,user=object/LB-RAIL input=object/PILLONES,doc/CEP19 doc/MMGR doc/PE23 doc/PRC
+peru,B/B060@2026-12-26T01:59:44Z,need step/peru/trucked,needs,confirmed,2026-12-26T01:59:44Z,2023-01-01,2023-03-11,Доступ грузовиков к дороге,user=object/PILLONES input=object/PERU-SOUTH,doc/CEP19 doc/INE23 doc/MM23 doc/MMQ1 doc/MMQ4
+peru,E/E0403,context,ref,HYPOTHESIS_ONLY,2026-12-26T23:59:59Z,,,Существенное сокращение добычи: Медные рудники Перу,,ref/MINING
+peru,E/E0404,context,ref,HYPOTHESIS_ONLY,2026-12-26T23:59:59Z,,,Существенное увеличение добычи: Медные рудники Перу,,ref/MINING
+peru,E/E1779,context · definition value/peru/exports · definition value/peru/target · test/E/E1779/change step/peru/down,ref,HYPOTHESIS_ONLY,2026-12-26T23:59:59Z,,,Существенное снижение — Поставка рудного концентрата или сырья: Медные рудники Перу,,ref/MINING
+peru,E/E1781,context · test/E/E1781/change step/peru/up,ref,HYPOTHESIS_ONLY,2026-12-26T23:59:59Z,,,Существенный рост — Поставка рудного концентрата или сырья: Медные рудники Перу,,ref/MINING
+peru,E/E4984,context · definition value/peru/cvStart · definition value/peru/lbStart,ref,HYPOTHESIS_ONLY,2026-12-26T23:59:59Z,,,Высокий уровень / превышение порога — Доступные складские остатки сырья: Медные рудники Перу,,ref/METALS
+peru,L/L00805,context,cause,HYPOTHESIS_ONLY,2026-12-26T23:59:59Z,,,,x=E/E0403 y=E/E1779 root=E/E0403,ref/MINING
+peru,L/L00807,context,cause,HYPOTHESIS_ONLY,2026-12-26T23:59:59Z,,,,x=E/E0404 y=E/E1781 root=E/E0404,ref/MINING
+peru,L/L05218,context,signal,HYPOTHESIS_ONLY,2026-12-26T23:59:59Z,,,,x=E/E4980 y=E/E0403 root=E/E0403,ref/COMP
+peru,L/L05223,context,modify,HYPOTHESIS_ONLY,2026-12-26T23:59:59Z,,,,state=E/E4984 target=L/L00805 root=E/E0403,ref/METALS
+peru,L/L13356,context,feedback,HYPOTHESIS_ONLY,2026-12-26T23:59:59Z,,,,x=E/E4981 y=E/E0404 root=E/E0403,ref/METALS
+peru,L/L14493,context,cause,HYPOTHESIS_ONLY,2026-12-26T23:59:59Z,,,,x=E/E9590 y=E/E1779,ref/MINING
+peru,L/L14501,context,cause,HYPOTHESIS_ONLY,2026-12-26T23:59:59Z,,,,x=E/E9616 y=E/E1779,ref/MINING
+peru,object/CV-EXPORT,owner value/peru/cvAccepted · owner value/peru/cvArrive · owner value/peru/cvBase · owner value/peru/cvClose · owner value/peru/cvEnd · owner value/peru/cvGate · owner value/peru/cvInitial · owner value/peru/cvMade · owner value/peru/cvOpening · owner value/peru/cvOre · owner value/peru/cvPort · owner value/peru/cvRate · owner value/peru/cvReady · owner value/peru/cvRequest · owner value/peru/cvShip · owner value/peru/cvStart · owner value/peru/cvSupply · owner value/peru/cvTruck · user step/peru/cvRequest,ref,,2026-12-26T23:59:59Z,,,Отправки медного концентрата Cerro Verde,,
+peru,object/LB-EXPORT,owner value/peru/lbAccepted · owner value/peru/lbArrive · owner value/peru/lbBase · owner value/peru/lbClose · owner value/peru/lbEnd · owner value/peru/lbGate · owner value/peru/lbInitial · owner value/peru/lbMade · owner value/peru/lbOpening · owner value/peru/lbOre · owner value/peru/lbPort · owner value/peru/lbRate · owner value/peru/lbReady · owner value/peru/lbRequest · owner value/peru/lbShip · owner value/peru/lbStart · owner value/peru/lbSupply · user step/peru/lbArrive · user step/peru/lbRequest,ref,,2026-12-26T23:59:59Z,,,Отправки концентрата Las Bambas по штатной схеме,,
+peru,object/LB-RAIL,owner value/peru/loaded · owner value/peru/train · resource step/peru/lbArrive · user step/peru/loaded,ref,,2026-12-26T23:59:59Z,,,Железнодорожный вывоз из Пильонес,,
+peru,object/MATARANI,owner value/peru/acceptance · owner value/peru/accepted · owner value/peru/access · owner value/peru/admit · owner value/peru/atOpen · owner value/peru/cvFall · owner value/peru/cvFirst · owner value/peru/down · owner value/peru/extra · owner value/peru/gap · owner value/peru/handling · owner value/peru/initialPort · owner value/peru/intakeFirst · owner value/peru/lbRise · owner value/peru/portEnd · owner value/peru/quota · owner value/peru/ready · owner value/peru/requests · owner value/peru/room · owner value/peru/significant · owner value/peru/store · owner value/peru/up · owner value/peru/window · resource step/peru/cvRequest · resource step/peru/lbRequest,ref,,2026-12-26T23:59:59Z,,,Специализированный перевалочный комплекс в Матарани,,
+peru,object/PERU-SOUTH,owner value/peru/road · resource step/peru/trucked,ref,,2026-12-26T23:59:59Z,,,Доступ грузовиков к южному коридору Перу,,
+peru,object/PILLONES,owner value/peru/transfer · owner value/peru/trucked · resource step/peru/loaded · user step/peru/trucked,ref,,2026-12-26T23:59:59Z,,,Перегрузка контейнеров в Пильонес,,
+rhine,B/B076@2026-12-26T02:05:10Z,need step/rhine/capacity · need step/rhine/point,needs,confirmed,2026-12-26T02:05:10Z,2018-07-01,2019-01-01,Перевозка мелкосидящими танкерами,user=object/BASF-LU input=object/KAUB-TANK,doc/BASF18 doc/BASF21 doc/KIEL20 doc/STOLT
+rhine,B/B077@2026-12-26T02:05:10Z,context,open,candidate,2026-12-26T02:05:10Z,2018-07-01,2018-10-01,Доступная мощность охлаждения,,doc/BASF21
+rhine,E/E0761,context · definition value/rhine/gauge · definition value/rhine/previous · test/E/E0761/level step/rhine/low,ref,HYPOTHESIS_ONLY,2026-12-26T23:59:59Z,,,Уровень воды критически снижается: Бассейн Рейна,,ref/WEATHER
+rhine,E/E14683,context,ref,HYPOTHESIS_ONLY,2026-12-26T23:59:59Z,,,Аномальное снижение — Отклонение глубины судового хода реки от необходимой осадки: Рейн,,ref/WEATHER
+rhine,E/E2490,context,ref,HYPOTHESIS_ONLY,2026-12-26T23:59:59Z,,,Существенное снижение — Доступная мощность водозависимого транспорта или производства: Бассейн Рейна,,ref/STAT2
+rhine,E/E6771,context · definition value/rhine/capacity · definition value/rhine/normalCapacity · test/E/E6771/change step/rhine/loss,ref,HYPOTHESIS_ONLY,2026-12-26T23:59:59Z,,,Существенное снижение — Допустимый тоннаж водного транспорта или выпуска: Бассейн Рейна,,ref/SHIP
+rhine,E/E6772,context · definition value/rhine/normalCost · definition value/rhine/unitCost · test/E/E6772/change step/rhine/expensive,ref,HYPOTHESIS_ONLY,2026-12-26T23:59:59Z,,,Существенный рост — Доставленная стоимость зависимых товаров: Бассейн Рейна,,ref/STAT2
+rhine,L/L01521,context,cause,HYPOTHESIS_ONLY,2026-12-26T23:59:59Z,,,,x=E/E0761 y=E/E2490 root=E/E0761,ref/STAT2
+rhine,L/L08082,context,signal,HYPOTHESIS_ONLY,2026-12-26T23:59:59Z,,,,x=E/E6770 y=E/E0761 root=E/E0761,ref/WEATHER
+rhine,L/L08083,context,cause,HYPOTHESIS_ONLY,2026-12-26T23:59:59Z,,,,x=E/E2490 y=E/E6771 root=E/E0761,ref/SHIP
+rhine,L/L08087,context,modify,HYPOTHESIS_ONLY,2026-12-26T23:59:59Z,,,,state=E/E6774 target=L/L01521 root=E/E0761,ref/SHIP
+rhine,L/L13910,context,cause,HYPOTHESIS_ONLY,2026-12-26T23:59:59Z,,,,x=E/E14683 y=E/E6771,ref/SHIP
+rhine,doc/STOLT,document step/rhine/point,ref,,2026-12-26T02:05:10Z,,,Совместное сообщение о Stolt Ludwigshafen,,
+rhine,object/BASF-LU,owner value/rhine/allowFuture · owner value/rhine/binding · owner value/rhine/closing · owner value/rhine/cost · owner value/rhine/delivered · owner value/rhine/expensive · owner value/rhine/freight · owner value/rhine/gap · owner value/rhine/loss · owner value/rhine/low · owner value/rhine/missing · owner value/rhine/newShip · owner value/rhine/normalCost · owner value/rhine/opening · owner value/rhine/orders · owner value/rhine/plan · owner value/rhine/price · owner value/rhine/purchase · owner value/rhine/rail · owner value/rhine/railCost · owner value/rhine/railFee · owner value/rhine/ready · owner value/rhine/river · owner value/rhine/riverFee · owner value/rhine/site · owner value/rhine/stock · owner value/rhine/train · owner value/rhine/unitCost · owner value/rhine/used · owner value/rhine/waterCost · user step/rhine/capacity · user step/rhine/point,ref,,2026-12-26T23:59:59Z,,,Загрузка химических мощностей в Людвигсхафене,,
+rhine,object/KAUB-TANK,owner value/rhine/capacity · owner value/rhine/load · owner value/rhine/normalCapacity · owner value/rhine/trips · resource step/rhine/capacity · resource step/rhine/point,ref,,2026-12-26T23:59:59Z,,,Провозная способность речных танкеров при низкой воде у Кауба,,
+bank,E/E0181,context · pattern value/bank/external,ref,HYPOTHESIS_ONLY,2026-12-26T23:59:59Z,,,Резкое усиление: Отток депозитов региональных банков,,ref/FDIC
+bank,E/E1343,context · definition value/bank/draw,ref,HYPOTHESIS_ONLY,2026-12-26T23:59:59Z,,,Существенный рост — Объём экстренного фондирования банков: Отток депозитов региональных банков,,ref/CB
+bank,E/E1344,context · definition value/bank/sold,ref,HYPOTHESIS_ONLY,2026-12-26T23:59:59Z,,,Существенный рост — Объём вынужденных продаж банковских активов: Отток депозитов региональных банков,,ref/EDGAR2
+bank,E/E3871,context · definition value/bank/fundingCost · definition value/bank/fundingCostBase · test/E/E3871/change step/bank/moreCost,ref,HYPOTHESIS_ONLY,2026-12-26T23:59:59Z,,,Существенный рост — Расходы банков на фондирование: Отток депозитов региональных банков,,ref/EDGAR2
+bank,E/E3872,context · definition value/bank/realized · definition value/bank/realizedBase · test/E/E3872/change step/bank/moreLoss,ref,HYPOTHESIS_ONLY,2026-12-26T23:59:59Z,,,Существенный рост — Реализованные потери от продажи ценных бумаг: Отток депозитов региональных банков,,ref/EDGAR2
+bank,L/L00361,context,cause,HYPOTHESIS_ONLY,2026-12-26T23:59:59Z,,,,x=E/E0181 y=E/E1343 root=E/E0181,ref/CB
+bank,L/L00362,context,cause,HYPOTHESIS_ONLY,2026-12-26T23:59:59Z,,,,x=E/E0181 y=E/E1344 root=E/E0181,ref/EDGAR2
+bank,L/L03442,context,signal,HYPOTHESIS_ONLY,2026-12-26T23:59:59Z,,,,x=E/E3870 y=E/E0181 root=E/E0181,ref/COMP
+bank,L/L03443,context,cause,HYPOTHESIS_ONLY,2026-12-26T23:59:59Z,,,,x=E/E1343 y=E/E3871 root=E/E0181,ref/EDGAR2
+bank,L/L03444,context,cause,HYPOTHESIS_ONLY,2026-12-26T23:59:59Z,,,,x=E/E1344 y=E/E3872 root=E/E0181,ref/EDGAR2
+bank,L/L03445,context,modify,HYPOTHESIS_ONLY,2026-12-26T23:59:59Z,,,,state=E/E3873 target=L/L00361 root=E/E0181,ref/FDIC
+bank,L/L03447,context,modify,HYPOTHESIS_ONLY,2026-12-26T23:59:59Z,,,,state=E/E3874 target=L/L00361 root=E/E0181,ref/CB
+bank,L/L13330,context,feedback,HYPOTHESIS_ONLY,2026-12-26T23:59:59Z,,,,x=E/E3871 y=E/E0181 root=E/E0181,ref/EDGAR2
