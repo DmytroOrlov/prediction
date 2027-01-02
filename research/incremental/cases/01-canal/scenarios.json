@@ -1,0 +1,27 @@
+{
+  "case": "canal", "on": "2023-12-05", "known": "2026-12-26T23:59:59Z", "days": 1,
+  "assume": {
+    "previous": [8, "slots/day"], "others": [6, "slots/day"], "request": [1, "slots/day"],
+    "held": [0, "slots/day"], "first": [false, "bool"],
+    "draught": [12, "m"], "maxDraught": [13, "m"],
+    "sail": [20, "day"], "wait": [12, "day"], "detour": [8, "day"],
+    "cargo": [1000000, "USD"], "rate": ["1/2000", "1/day"],
+    "idle": [1000, "USD/day"], "premium": [6000, "USD"]
+  },
+  "runs": {
+    "records": {"only": []},
+    "demand": {"only": ["others", "request"]},
+    "noOrder": {"omit": ["first"]},
+    "cut": {},
+    "flat": {"set": {"previous": [6, "slots/day"]}},
+    "noBase": {"omit": ["previous"]},
+    "priority": {"set": {"first": [true, "bool"]}},
+    "enough": {"set": {"others": [5, "slots/day"]}},
+    "costly": {"set": {"premium": [15000, "USD"]}},
+    "tooDeep": {"set": {"draught": [14, "m"], "first": [true, "bool"]}},
+    "announced": {"on": "2023-11-30"},
+    "expired": {"on": "2024-01-01"},
+    "notReceived": {"known": "2023-12-05T23:59:59Z", "only": []},
+    "inconsistent": {"omit": ["held"], "set": {"free": [7, "slots/day"]}}
+  }
+}

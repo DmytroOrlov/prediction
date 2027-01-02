@@ -1,0 +1,16 @@
+{
+  "records": {"limit": 6, "short": null, "cut": null, "client": null, "bypass": null},
+  "demand": {"limit": 6, "short": 1, "cut": null, "client": null, "bypass": null},
+  "noOrder": {"short": 1, "client": null, "bypass": null},
+  "cut": {"cut": true, "short": 1, "client": 0, "rivals": 6, "stayDays": 32, "stayCost": 18000, "altCost": 10000, "bypass": true, "days": 28, "exposure": 28000000, "saving": 8000},
+  "flat": {"cut": false, "short": 1, "days": 28},
+  "noBase": {"cut": null, "short": 1, "days": 28},
+  "priority": {"client": 1, "rivals": 5, "short": 1, "bypass": false, "days": 20, "saving": 0},
+  "enough": {"client": 1, "rivals": 5, "short": 0, "days": 20, "bypass": false},
+  "costly": {"bypass": false, "days": 32, "saving": 0},
+  "tooDeep": {"compatible": false, "client": 0, "rivals": 6, "stayDays": null, "bypass": true, "days": 28, "saving": null},
+  "announced": {"announced": true, "limit": null, "short": null, "days": null},
+  "expired": {"limit": null, "short": null, "days": null},
+  "notReceived": {"announced": null, "limit": null},
+  "inconsistent": {"error": "free exceeds limit"}
+}

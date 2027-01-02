@@ -1,0 +1,52 @@
+{
+  "free7": {
+    "eligible": true
+  },
+  "passage": {
+    "application": "B/B007@2026-12-26T01:31:54Z",
+    "chain": {
+      "object/GATUN": [
+        "B/B007@2026-12-26T01:31:54Z",
+        "B/B008@2026-12-26T01:31:54Z"
+      ],
+      "object/NEO": [
+        "B/B007@2026-12-26T01:31:54Z"
+      ],
+      "object/PCW-RAIN": [
+        "B/B007@2026-12-26T01:31:54Z",
+        "B/B008@2026-12-26T01:31:54Z",
+        "B/B009@2026-12-26T01:31:54Z"
+      ]
+    },
+    "congested": null,
+    "individual_booking": null,
+    "ordinary_limit": 6,
+    "provenance": "M1",
+    "quota_cut": null,
+    "teaching_demand": 7,
+    "unit": "slots/day",
+    "unserved_lower_bound": 1
+  },
+  "ports": [
+    "booking",
+    "compatible",
+    "free",
+    "ordinary",
+    "requested"
+  ],
+  "previous": {
+    "6": {
+      "congested": null,
+      "quota_cut": false
+    },
+    "8": {
+      "congested": null,
+      "quota_cut": true
+    },
+    "None": {
+      "congested": null,
+      "quota_cut": null
+    }
+  },
+  "queue": "('unknown input', ['first'])"
+}

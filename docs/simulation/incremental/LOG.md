@@ -31,3 +31,7 @@ cmp "$work/before.json" docs/simulation/transfer/review/X008_observations.json
 | 7 | S5, заказ после горизонта заменил 8 и 18 на неизвестное |
 
 Первый вход — дата 05.12.2023 и конкуренция за обычные окна. Начать с разрыва №6.
+
+## Первая проба 1 · V0, b56d10c
+
+`python -m research.incremental.probes.canal "$work/baseline"` из корня с [пробой](../../../research/incremental/probes/canal.py). [Ответ](../../../research/incremental/probes/01-before.json) и [вопрос до изменений](01-canal.md). Верно найдены путь, нижняя граница 1 и три исхода contrast. У slot отдельный вход free=7 даёт eligible=true при общем пределе 6, роль first не принимается. Бронь, длительность и выбор маршрута не выводятся. Следующий шаг — соединить расписание с локальной проверкой, сохранив отсутствие брони.
