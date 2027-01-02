@@ -33,10 +33,11 @@ NAMED = {
 
 def check_units(op, inputs, outputs, params):
     check(not params, ("unexpected parameter", op))
-    if op == "product":
-        check(len(inputs) == 2 and list(outputs) == ["result"], ("ports", op))
+    if op in ("product", "divide"):
+        check(list(inputs) == ["0", "1"] and list(outputs) == ["result"], ("ports", op))
         a, b = inputs.values()
-        check(product_units(a, b) == dimension(outputs["result"]), ("units", a, b, outputs))
+        left, right = (a, outputs["result"]) if op == "product" else (outputs["result"], a)
+        check(product_units(left, b) == dimension(right), ("units", a, b, outputs))
         return
     check(op in SIGNATURES, ("unsupported operation", op))
     left, right = (s.split() for s in SIGNATURES[op])
@@ -98,6 +99,7 @@ def operate(op, inputs, params):
         a, b = args
         result = {
             "sum": lambda: a + b, "difference": lambda: a - b, "product": lambda: a * b,
+            "divide": lambda: a / b if b > 0 else None,
             "gap": lambda: max(Fraction(0), a - b), "minimum": lambda: min(a, b),
             "less": lambda: a < b, "enough": lambda: a >= b,
         }[op]()

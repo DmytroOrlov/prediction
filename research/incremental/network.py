@@ -77,8 +77,12 @@ class Network(Knowledge):
                 self.validate_step(key, case)
             dependencies = {}
             for k in sorted(self.steps[case].values()):
-                dependencies[k] = sorted({self.producer[x] for x in ports(self.rows[k], "in").values()
-                                          if x in self.producer})
+                r = self.rows[k]
+                sources = ports(r, "in")
+                # Only a strictly earlier tick cuts an instantaneous cycle.
+                if r["p"]["operator"] == "lag" and r["p"]["params"]["days"] > 0:
+                    del sources["value"]
+                dependencies[k] = sorted({self.producer[x] for x in sources.values() if x in self.producer})
             self.order[case] = tuple(TopologicalSorter(dependencies).static_order())
 
     def validate_step(self, key, case):
@@ -113,6 +117,11 @@ class Network(Knowledge):
             check(outputs == {"public": "bool", "value": schedule["unit"]} and
                   one(self.rows[outs["value"]], "owner") == one(r, "resource") and
                   params == {k: schedule[k] for k in ("pool", "category")}, ("schedule scope", key))
+        elif op == "lag":
+            check(set(inputs) == {"value", "initial"} and set(outputs) == {"result"}
+                  and inputs["value"] == inputs["initial"] == outputs["result"]
+                  and set(params) == {"days"} and type(params["days"]) is int and params["days"] >= 0,
+                  ("lag contract", key))
         elif op == "apply":
             required.add("program")
             check(not params, ("program parameters", key))

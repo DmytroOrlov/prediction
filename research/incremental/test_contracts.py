@@ -37,3 +37,37 @@ class Pool(unittest.TestCase):
         self.assertIsNone(operate("product", {"0": 0, "1": None}, {})["result"])
         with self.assertRaisesRegex(ValueError, "units"):
             check_units("product", {"0": "USD", "1": "day"}, {"result": "USD"}, {})
+
+
+class Delay(unittest.TestCase):
+    @classmethod
+    def make(cls, days=1):
+        from .compile import extend
+        from .network import Network
+        data = {"facts": {}, "schema": "X009/1", "snapshot": "2026-12-26T23:59:59Z"}
+        extend(data["facts"], dict(case="test", actors={"a": "A"}, question="Stock", version="1",
+               context=["actor/test/a"], owner="a", place="assembly", base="plan", values={
+                   k: ["part", k] for k in ("seed", "receipt", "start", "ready", "plan", "used", "end")},
+               rules=[
+                   {"do": "lag", "in": {"value": "end", "initial": "seed"},
+                    "out": "start", "params": {"days": days}},
+                   {"do": "sum", "in": ["start", "receipt"], "out": "ready"},
+                   {"do": "minimum", "in": ["ready", "plan"], "out": "used"},
+                   {"do": "difference", "in": ["ready", "used"], "out": "end"}]))
+        return Network(data)
+
+    def test_carry(self):
+        from .runtime import execute, numbers
+        net = self.make()
+        request = dict(case="test", known=net.snapshot, on="2023-06-01", days=14,
+                       assumptions={"seed": [200, "part"], "plan": [100, "part"], "receipt": [80, "part"]})
+        result = execute(net, request)
+        self.assertEqual([numbers(result, n)["used"] for n in range(14)], [100]*10 + [80]*4)
+        self.assertEqual(numbers(result)["end"], 0)
+        self.assertEqual(execute(net, dict(request, days=10))["days"], result["days"][:10])
+
+    def test_no_instant_feedback(self):
+        with self.assertRaisesRegex(ValueError, "cycle"):
+            self.make(0)
+        with self.assertRaisesRegex(ValueError, "lag contract"):
+            self.make(-1)

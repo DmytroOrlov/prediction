@@ -67,6 +67,22 @@ def checked(row, raw):
     return value
 
 
+def delayed(step, current, history, on, start):
+    days = step["p"]["params"]["days"]
+    since = len(history) - days
+    refs = ports(step, "in")
+    if since < 0:
+        key, at = refs["initial"], start.isoformat()
+        value = history[0][0][key] if history else current[key]
+    else:
+        key, at = refs["value"], (start + timedelta(days=since)).isoformat()
+        value = current[key] if days == 0 else history[since][0][key]
+    missing = []
+    if value is None:
+        missing = [at + " " + key]
+    return {"result": value}, dict(source=key, from_day=at, to_day=on, lag=days), missing
+
+
 def execute(net, request):
     case, known = request["case"], request["known"]
     start = day(request["on"])
@@ -77,7 +93,7 @@ def execute(net, request):
     check(assumed.keys() <= keys.keys(), ("unknown input", sorted(assumed.keys() - keys.keys())))
     for name in assumed:
         check(keys[name] not in net.producer, ("cannot supply intermediate result", name))
-    trace = []
+    trace, history = [], []
     for offset in range(request["days"]):
         on = (start + timedelta(days=offset)).isoformat()
         current, sources, reasons, steps = {}, {}, {}, []
@@ -93,8 +109,11 @@ def execute(net, request):
         for mechanism in net.order[case]:
             step = net.rows[mechanism]
             ins, outs = ports(step, "in"), ports(step, "out")
-            values = {port: current[x] for port, x in ins.items()}
-            result, proof, missing = evaluate(net, step, values, on, known)
+            if step["p"]["operator"] == "lag":
+                result, proof, missing = delayed(step, current, history, on, start)
+            else:
+                values = {port: current[x] for port, x in ins.items()}
+                result, proof, missing = evaluate(net, step, values, on, known)
             check(result.keys() == outs.keys(), ("output", mechanism))
             for port, x in outs.items():
                 current[x] = checked(net.rows[x], result[port])
@@ -104,6 +123,7 @@ def execute(net, request):
                     reasons[x] = missing or causes or ["undefined at " + mechanism]
             steps.append(dict(key=mechanism, operator=step["p"]["operator"], inputs=ins, outputs=outs,
                               mode=step["p"]["mode"], proof=proof))
+        history.append((current, reasons))
         trace.append(dict(on=on, steps=steps, values={
             name: dict(key=k, address=identity(net.rows, net.rows[k], on), source=sources[k],
                        unit=net.rows[k]["p"]["unit"], n=canonical_number(current[k]),

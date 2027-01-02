@@ -57,3 +57,7 @@ python tools/check.py
 ## Первая проба 2 · V1, 1d0ce10
 
 `python -m research.incremental.probes.chips "$work/v1/G.json.gz"` и `python -m research.incremental try "$work/v1/G.json.gz" research/incremental/cases/02-chips/scenarios.json s3 --model research/incremental/probes/02-static.json --trace`. [Разбор и ожидания](02-chips.md). Получено 80 деталей, но время не связывает остатки. Сумма 1 400 вместо 1 320. Следующий шаг — задержка между тактами, затем ограниченный резерв и перебор дат.
+
+### 2а · после ce27919
+
+В статической пробе заменены первая роль ready на opening, opening на lag(closing, initial, 1) и условие полного выпуска на used / norm. На тех же данных s3 дал 1 320 и день 11, day1 — 1 120 и день 1, normalized — 66/5 и день 11, twoCauses — 1 040 и день 6, line — 980. В partial по-прежнему 1 320 вместо 1 390. Следующий разрыв — резерв, его источник и срок. `python -m unittest research.incremental.test_contracts` — 6/6, в том числе запрет мгновенного цикла и неизменность префикса.
