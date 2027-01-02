@@ -1,0 +1,196 @@
+{
+  "buffer": {
+    "totalLoss": 0,
+    "totalPaid": 100,
+    "withdrawals": [
+      100,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "conflict": {
+    "totalLoss": "119/8",
+    "totalPaid": "231/2",
+    "withdrawals": [
+      90,
+      17,
+      "17/2",
+      0,
+      0
+    ]
+  },
+  "earlierKnowledge": {
+    "totalLoss": "77/4",
+    "totalPaid": 133,
+    "withdrawals": [
+      100,
+      22,
+      11,
+      0,
+      0
+    ]
+  },
+  "exhausted": {
+    "totalLoss": 6,
+    "totalPaid": 80,
+    "withdrawals": [
+      80,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "fade": {
+    "totalLoss": "77/4",
+    "totalPaid": 133,
+    "withdrawals": [
+      100,
+      22,
+      11,
+      0,
+      0
+    ]
+  },
+  "increaseLine": {
+    "totalLoss": 3,
+    "totalPaid": 100,
+    "withdrawals": [
+      100,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "insufficient": {
+    "totalLoss": 1,
+    "totalPaid": 60,
+    "withdrawals": [
+      100,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "later": {
+    "totalLoss": "87/4",
+    "totalPaid": 143,
+    "withdrawals": [
+      100,
+      22,
+      11,
+      10,
+      0
+    ]
+  },
+  "noFeedback": {
+    "totalLoss": 11,
+    "totalPaid": 100,
+    "withdrawals": [
+      100,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "noModel": {
+    "totalLoss": null,
+    "totalPaid": null,
+    "withdrawals": [
+      100,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "noPrice": {
+    "totalLoss": null,
+    "totalPaid": null,
+    "withdrawals": [
+      100,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "persistent": {
+    "totalLoss": 55,
+    "totalPaid": 276,
+    "withdrawals": [
+      100,
+      44,
+      44,
+      44,
+      44
+    ]
+  },
+  "quiet": {
+    "totalLoss": 0,
+    "totalPaid": 0,
+    "withdrawals": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "records": {
+    "totalLoss": null,
+    "totalPaid": null,
+    "withdrawals": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "repeat": {
+    "totalLoss": "77/4",
+    "totalPaid": 133,
+    "withdrawals": [
+      100,
+      22,
+      11,
+      0,
+      0
+    ]
+  },
+  "separate": {
+    "totalLoss": "77/4",
+    "totalPaid": 133,
+    "withdrawals": [
+      100,
+      22,
+      11,
+      0,
+      0
+    ]
+  },
+  "shortHorizon": {
+    "totalLoss": 11,
+    "totalPaid": 100,
+    "withdrawals": [
+      100
+    ]
+  },
+  "strong": {
+    "totalLoss": 81,
+    "totalPaid": 380,
+    "withdrawals": [
+      100,
+      132,
+      396,
+      0,
+      0
+    ]
+  }
+}

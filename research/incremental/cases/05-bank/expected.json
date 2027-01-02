@@ -1,0 +1,20 @@
+{
+  "records":{"withdraw":null,"paid":null,"loss":null,"totalLoss":null},
+  "quiet":{"totalPaid":0,"totalLoss":0,"cashEnd":40,"assetsEnd":400},
+  "fade":{"totalPaid":133,"totalLoss":"77/4","totalUnpaid":0,"depositsEnd":867,"assetsEnd":"1235/4","next":0},
+  "repeat":{"totalPaid":133,"totalLoss":"77/4","totalUnpaid":0},
+  "separate":{"totalPaid":335,"totalLoss":"279/4","totalUnpaid":0},
+  "strong":{"totalPaid":380,"totalUnpaid":248,"totalLoss":81,"assetsEnd":0,"next":0},
+  "persistent":{"totalPaid":276,"totalLoss":55,"next":44,"totalUnpaid":0},
+  "buffer":{"totalPaid":100,"totalLoss":0,"lineEnd":20,"cashEnd":20,"assetsEnd":400,"next":0},
+  "increaseLine":{"totalPaid":100,"totalLoss":3,"assetsEnd":400,"next":0},
+  "insufficient":{"totalPaid":60,"totalUnpaid":40,"totalLoss":1,"assetsEnd":0},
+  "noFeedback":{"totalPaid":100,"totalLoss":11,"next":0},
+  "noModel":{"totalPaid":null,"totalLoss":null,"next":null},
+  "noPrice":{"totalLoss":null,"totalPaid":null},
+  "later":{"totalPaid":143,"totalLoss":"87/4"},
+  "earlierKnowledge":{"totalPaid":133,"totalLoss":"77/4"},
+  "conflict":{"error":"conflicting episode"},
+  "shortHorizon":{"withdraw":100,"cashUsed":40,"draw":20,"sold":50,"proceeds":40,"fundingCost":1,"realized":10,"loss":11,"next":22,"totalPaid":100,"totalLoss":11},
+  "exhausted":{"totalPaid":80,"totalLoss":6,"depositsEnd":0,"next":0}
+}

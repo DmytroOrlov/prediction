@@ -1,0 +1,36 @@
+{
+  "case":"bank","on":"2026-12-10","days":5,"known":"2026-12-26T23:59:59Z",
+  "assume":{
+    "initialDeposits":[1000,"MU"],"initialCash":[40,"MU"],"initialLine":[20,"MU"],"initialAssets":[400,"MU"],
+    "feeRate":["1/20","ratio"],"price":["4/5","ratio"],"sensitivity":[2,"ratio"],"threshold":[6,"MU"],
+    "zero":[0,"MU"],"external":[0,"MU"]
+  },
+  "events":{
+    "initial":{"episode":"A","on":"2026-12-10","known":"2026-12-10T08:00:00Z","value":[100,"MU"]},
+    "repeat":{"episode":"A","on":"2026-12-10","known":"2026-12-10T09:00:00Z","value":[100,"MU"]},
+    "other":{"episode":"B","on":"2026-12-10","known":"2026-12-10T09:00:00Z","value":[100,"MU"]},
+    "delayed":{"episode":"A","on":"2026-12-10","known":"2026-12-11T12:00:00Z","value":[100,"MU"]},
+    "later":{"episode":"C","on":"2026-12-13","known":"2026-12-13T09:00:00Z","value":[10,"MU"]},
+    "conflict":{"episode":"A","on":"2026-12-10","known":"2026-12-10T10:00:00Z","value":[90,"MU"]}
+  },
+  "runs":{
+    "records":{"only":[]},
+    "quiet":{},
+    "fade":{"events":["initial"]},
+    "repeat":{"events":["initial","repeat","delayed"]},
+    "separate":{"events":["initial","other"]},
+    "strong":{"events":["initial"],"set":{"sensitivity":[12,"ratio"]}},
+    "persistent":{"events":["initial"],"set":{"sensitivity":[4,"ratio"]}},
+    "buffer":{"events":["initial"],"set":{"initialCash":[120,"MU"]}},
+    "increaseLine":{"events":["initial"],"set":{"initialLine":[60,"MU"]}},
+    "insufficient":{"events":["initial"],"set":{"initialAssets":[0,"MU"]}},
+    "noFeedback":{"events":["initial"],"set":{"sensitivity":[0,"ratio"]}},
+    "noModel":{"events":["initial"],"omit":["sensitivity"]},
+    "noPrice":{"events":["initial"],"omit":["price"]},
+    "later":{"events":["initial","later"]},
+    "earlierKnowledge":{"events":["initial","later"],"known":"2026-12-11T00:00:00Z"},
+    "conflict":{"events":["initial","conflict"]},
+    "shortHorizon":{"events":["initial"],"days":1},
+    "exhausted":{"events":["initial"],"set":{"initialDeposits":[80,"MU"]}}
+  }
+}

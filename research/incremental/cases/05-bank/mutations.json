@@ -1,0 +1,6 @@
+[
+  {"run":"fade","key":"step/bank/response","path":["p","params","days"],"from":1,"to":2,
+   "expect":{"totalPaid":133,"totalLoss":"77/4","withdraw":11,"response":11,"loss":"11/4"}},
+  {"run":"shortHorizon","key":"step/bank/potential","path":["roles","in.0",0],"from":"value/bank/loss","to":"value/bank/fundingCost",
+   "expect":{"loss":11,"next":0}}
+]
