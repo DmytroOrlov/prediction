@@ -1,0 +1,36 @@
+{
+  "case":"peru","on":"2023-02-20","days":1,"known":"2026-12-26T23:59:59Z",
+  "assume":{
+    "cvOre":[600,"ore_t"],"lbOre":[400,"ore_t"],"cvBase":[600,"ore_t"],"lbBase":[400,"ore_t"],
+    "cvRate":["1/10","TMH/ore_t"],"lbRate":["1/10","TMH/ore_t"],
+    "cvInitial":[0,"TMH"],"lbInitial":[0,"TMH"],"cvPort":[0,"TMH"],"lbPort":[0,"TMH"],
+    "road":[100,"TMH"],"transfer":[100,"TMH"],"train":[100,"TMH"],"cvTruck":[100,"TMH"],
+    "cvGate":[100,"TMH"],"lbGate":[100,"TMH"],"store":[200,"TMH"],"acceptance":[150,"TMH"],
+    "intakeFirst":[true,"bool"],"handling":[120,"TMH"],"window":[100,"TMH"],"extra":[0,"TMH"],
+    "cvFirst":[true,"bool"],"target":[100,"TMH"]
+  },
+  "runs":{
+    "records":{"only":[]},
+    "control":{},
+    "mine":{"set":{"cvOre":[300,"ore_t"]}},
+    "warehouse":{"set":{"cvOre":[300,"ore_t"],"cvPort":[30,"TMH"]}},
+    "otherMine":{"set":{"cvOre":[300,"ore_t"],"lbOre":[700,"ore_t"]}},
+    "mineMoreSlots":{"set":{"cvOre":[300,"ore_t"],"extra":[30,"TMH"]}},
+    "terminal":{"set":{"window":[70,"TMH"]}},
+    "reverse":{"set":{"window":[70,"TMH"],"cvFirst":[false,"bool"]}},
+    "unknownPriority":{"set":{"window":[70,"TMH"]},"omit":["cvFirst"]},
+    "moreOre":{"set":{"window":[70,"TMH"],"lbOre":[700,"ore_t"]}},
+    "extraWindow":{"set":{"window":[70,"TMH"],"extra":[30,"TMH"]}},
+    "unknownQuota":{"omit":["window"]},
+    "earlierQueue":{"set":{"acceptance":[70,"TMH"],"intakeFirst":[false,"bool"]}},
+    "blockedRoad":{"set":{"road":[0,"TMH"]}},
+    "scarceRail":{"set":{"train":[10,"TMH"]}},
+    "limitedStore":{"set":{"store":[80,"TMH"]}},
+    "notComparable":{"set":{"lbPort":[30,"Cu_t"]}},
+    "more":{"set":{"lbOre":[600,"ore_t"],"extra":[25,"TMH"]}},
+    "bufferRunsOut":{"days":2,"set":{"cvOre":[300,"ore_t"],"cvPort":[30,"TMH"]}},
+    "congestion":{"days":4,"set":{"window":[70,"TMH"],"store":[150,"TMH"]}},
+    "outsideRoadEvidence":{"on":"2023-03-11"},
+    "beforeEvidence":{"known":"2026-12-26T01:59:43Z"}
+  }
+}
