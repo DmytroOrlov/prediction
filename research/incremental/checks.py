@@ -12,10 +12,12 @@ from research.transfer.storage import index, load, stamp, write
 from .audit import audit
 from .balances import balances, terminal_grid, reactions
 from .compile import BASE, CASES, HERE, upgrade
+from .comparison import compare_sources
 from .network import Network
 from .play import play
 from .review import audit_measurements
 from .runtime import numbers, scenario
+from .transmission import inspect_transmission
 
 
 def original(data):
@@ -87,6 +89,7 @@ def experiments():
 def verify(net, requests, traces, expected, mutations):
     check(len(requests) == len(traces) and set(net.questions) == set(expected), "missing runs")
     results = {case: dict(runs={}, mutations=[]) for case in expected}
+    copies = {case: [] for case in expected}
     for req, trace in zip(requests, traces):
         case, name = req["case"], req["run"]
         check(req == trace["request"] and play(net, req) == trace, ("isolated replay", case, name))
@@ -100,7 +103,8 @@ def verify(net, requests, traces, expected, mutations):
             outcome = compare(after, change["expect"], (case, "mutation", change["key"]))
             check(any(numbers(before).get(k) != v for k, v in outcome.items()), "ineffective mutation")
             results[case]["mutations"].append(dict(change=change, actual=outcome))
-    return results
+            copies[case].append(after)
+    return results, copies
 
 
 def run(folder, base=None):
@@ -118,8 +122,11 @@ def run(folder, base=None):
     write(folder / "requests.json", requests)
     traces = isolated(folder)
     net = Network(load(folder / "G.json.gz"))
-    original(net.data)
-    results = verify(net, requests, traces, expected, mutations)
+    baseline = original(net.data)
+    results, copies = verify(net, requests, traces, expected, mutations)
+    write(folder / "mutations.json.gz", copies)
+    write(folder / "transmission.json", inspect_transmission(net, traces, copies))
+    write(folder / "comparison.json", compare_sources(net, baseline))
     report = audit(net, requests, modified)
     summary, transitions = audit_measurements(net)
     report.update(summary)

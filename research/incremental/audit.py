@@ -137,6 +137,11 @@ def check_line(net, requests, modified):
     newer = dict(order, known="2023-06-04T01:00:00Z")
     for messages in ([order, contradiction, newer], [newer, contradiction, order]):
         refuses(lambda: execute(net, dict(base, updates=messages)), "conflicting reports")
+    restored = dict(port="capacity", since="2023-06-02", until="2023-06-15",
+                    known="2023-06-02T00:00:00Z", value=[1200, "ccd"])
+    pulse = numbers(execute(net, dict(base, updates=[restored])))
+    check(pulse["total"] == 1400 and pulse["closing"] == 180 and pulse["firstMiss"] is None,
+          "temporary vs sustained constraint")
     options = {}
     for name, shortfall in (("s3", 20), ("heavy", 30)):
         req = next(r for r in requests if r["case"] == "chips" and r["run"] == name)
@@ -144,7 +149,8 @@ def check_line(net, requests, modified):
         expected = [min(1400, 200 + (100-shortfall)*14 + (15-i)*20) for i in range(1, 15)]
         check([v["total"] for v in plan["alternatives"].values()] == expected, ("schedule options", name))
     return dict(analytical=checks, R010_4=options, R010_5=intervals, delayed_in_transit=80,
-                exogenous_decision_override_rejected=True)
+                exogenous_decision_override_rejected=True,
+                one_day_only=dict(total=pulse["total"], closing=pulse["closing"]))
 
 
 def check_customers(net):
