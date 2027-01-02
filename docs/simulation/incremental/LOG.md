@@ -35,3 +35,7 @@ cmp "$work/before.json" docs/simulation/transfer/review/X008_observations.json
 ## Первая проба 1 · V0, b56d10c
 
 `python -m research.incremental.probes.canal "$work/baseline"` из корня с [пробой](../../../research/incremental/probes/canal.py). [Ответ](../../../research/incremental/probes/01-before.json) и [вопрос до изменений](01-canal.md). Верно найдены путь, нижняя граница 1 и три исхода contrast. У slot отдельный вход free=7 даёт eligible=true при общем пределе 6, роль first не принимается. Бронь, длительность и выбор маршрута не выводятся. Следующий шаг — соединить расписание с локальной проверкой, сохранив отсутствие брони.
+
+### 1а · после e720317
+
+Введена проверка одной версии и одного пула в `Knowledge.apply`, без подмены исходной программы X-008. Повтор исходного slot с requested=7, остальными флагами true и free = неизвестно/0/6/7 на 05.12.2023 дал неизвестно/нет/нет/отказ. `python -m unittest research.incremental.test_contracts` — 2/2. Без free или явно заданной недоступной части даже известный предел не даёт свободные окна. Осталось передать один бюджет двум заявкам.
