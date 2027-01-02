@@ -9,6 +9,7 @@ def search(obj, request, history, simulate):
     days = len(history)
     duration = history[0][lead]
     check(duration is None or (duration >= 0 and duration.denominator == 1), "whole preparation days")
+    check(all(step[lead] == duration for step in history), "one preparation time required")
     prep = int(duration) if duration is not None else None
 
     def score(series):
@@ -24,7 +25,10 @@ def search(obj, request, history, simulate):
 
     def trial(day):
         assumptions = {**request["assumptions"], port: [day, "day"]}
-        return score(simulate(dict(request, assumptions=assumptions)))
+        history = simulate(dict(request, assumptions=assumptions))
+        check(all(t[start] == day and t[lead] == duration for t in history),
+              "decision date or preparation overridden")
+        return score(history)
 
     def clean(result):
         return {key: canonical_number(v) for key, v in result.items()}

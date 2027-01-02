@@ -48,6 +48,11 @@ def audit(net, requests, modified):
         check(different, ("false identity", field))
     change = dict(key="step/canal/announced", path=["roles", "resource", 0])
     refuses(lambda: modified(net, {**change, "from": "object/NEO", "to": "object/GATUN"}), "unconfirmed")
+    doc, = step["roles"]["document"]
+    hidden = modified(net, dict(key=doc, path=["p", "known"],
+                               **{"from": net.rows[doc]["p"]["known"], "to": "2026-12-27T00:00:00Z"}))
+    answer = numbers(execute(hidden, base))
+    check(answer["announced"] is None and answer["limit"] is None, "future evidence")
     injected = dict(base, assumptions=dict(base["assumptions"], limit=[7, "slots/day"]))
     refuses(lambda: execute(net, injected), "intermediate")
     link = net.rows["L/L01053"]
@@ -58,7 +63,7 @@ def audit(net, requests, modified):
     check(numbers(execute(net, base)) == numbers(execute(downgraded, base)), "match activated")
     return dict(**check_line(net, requests, modified), R010_7=check_customers(net),
                 R010_6=rejection, address_fields=8, distinct_booking=True,
-                blocked_wrong_resource=True, input_injection_rejected=True, match_inert=True)
+                blocked_wrong_resource=True, input_injection_rejected=True, match_inert=True, future_evidence_hidden=True)
 
 
 def check_line(net, requests, modified):
@@ -121,13 +126,25 @@ def check_line(net, requests, modified):
            numbers(changed, 4)["receipt"]) == (60, 80, 60), "dispatch and receipt are distinct")
     late = dict(order, known="2023-06-05T01:00:00Z")
     check(delayed["days"] == execute(lag, dict(base, updates=[late]))["days"], "future information")
+    forced = dict(order, port="start", value=[5, "day"])
+    refuses(lambda: execute(net, dict(base, updates=[forced])), "overridden")
+    different = dict(forced, port="prep")
+    refuses(lambda: execute(net, dict(base, updates=[different])), "one preparation time")
+    future = dict(forced, since="2023-06-15", until="2023-06-16")
+    check(execute(net, dict(base, updates=[future]))["plan"] == execute(net, base)["plan"],
+          "decision outside horizon")
+    contradiction = dict(order, value=[10, "part"])
+    newer = dict(order, known="2023-06-04T01:00:00Z")
+    for messages in ([order, contradiction, newer], [newer, contradiction, order]):
+        refuses(lambda: execute(net, dict(base, updates=messages)), "conflicting reports")
     options = {}
     for name, shortfall in (("s3", 20), ("heavy", 30)):
         req = next(r for r in requests if r["case"] == "chips" and r["run"] == name)
         plan = options[name] = execute(net, req)["plan"]
         expected = [min(1400, 200 + (100-shortfall)*14 + (15-i)*20) for i in range(1, 15)]
         check([v["total"] for v in plan["alternatives"].values()] == expected, ("schedule options", name))
-    return dict(analytical=checks, R010_4=options, R010_5=intervals, delayed_in_transit=80)
+    return dict(analytical=checks, R010_4=options, R010_5=intervals, delayed_in_transit=80,
+                exogenous_decision_override_rejected=True)
 
 
 def check_customers(net):

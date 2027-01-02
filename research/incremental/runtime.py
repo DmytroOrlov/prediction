@@ -26,7 +26,7 @@ def scenario(book, name):
 
 def current_inputs(net, keys, request, on):
     """Scenario revisions are causal. A later report cannot rewrite an earlier tick."""
-    given, selected = dict(request["assumptions"]), {}
+    given, selected, observations = dict(request["assumptions"]), {}, {}
     cutoff = min(request["known"], on + "T23:59:59Z")
     for update in request.get("updates", []):
         check(set(update) == {"port", "since", "until", "known", "value"}, "update contract")
@@ -36,9 +36,9 @@ def current_inputs(net, keys, request, on):
             continue
         name = update["port"]
         check(name in keys and keys[name] not in net.producer, ("update port", name))
+        check(observations.setdefault((name, update["known"]), update) == update,
+              ("conflicting reports", name))
         previous = selected.get(name)
-        if previous and previous["known"] == update["known"]:
-            check(previous == update, ("conflicting reports", name))
         if previous is None or previous["known"] < update["known"]:
             selected[name] = update
             given[name] = update["value"]
@@ -98,8 +98,8 @@ def evaluate(net, step, args, on, known, tick):
     proof, missing = {}, []
     if "need" in step["roles"]:
         key = one(step, "need")
-        if net.latest(key, known) != key:
-            return dict.fromkeys(step["p"]["outputs"]), proof, ["need not known or superseded"]
+        if not net.visible_need(key, known):
+            return dict.fromkeys(step["p"]["outputs"]), proof, ["need or evidence not known or superseded"]
         proof["need"] = net.witness(key, on, known)
         if op == "notice":
             doc = one(step, "document")

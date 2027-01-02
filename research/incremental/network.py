@@ -50,6 +50,7 @@ class Network(Knowledge):
         self.data = data
         self.values, self.steps, self.order = defaultdict(dict), defaultdict(dict), {}
         self.producer, self.consumers, self.questions, self.objectives = {}, defaultdict(list), {}, {}
+        self.issuers = {}
         self.episodes = defaultdict(dict)
         for key, row in self.rows.items():
             if row["p"].get("origin") != "X009":
@@ -69,6 +70,8 @@ class Network(Knowledge):
                 self.questions[case] = key
                 continue
             check(len(name) == 1 and one(row, "question") == "question/" + case, ("group", key))
+            if kind == "actor":
+                check(set(row["roles"]) == {"question"}, ("actor roles", key))
             if kind == "value":
                 self.values[case][name[0]] = key
             if kind == "step":
@@ -80,11 +83,16 @@ class Network(Knowledge):
         for case in sorted(self.questions):
             for key in self.values[case].values():
                 x = self.rows[key]
+                roles = {"question", "owner"}
+                if "template" in x["roles"]:
+                    roles.update(("template", "definition"))
                 if "pattern" in x["roles"]:
+                    roles.add("pattern")
                     pattern = one(x, "pattern")
                     check(pattern.startswith("E/") and self.rows[pattern]["raw"]["Node_Kind"] == "PRIMARY_EVENT"
                           and x["p"]["unit"] != "bool", ("episode source", key))
                     self.episodes[case][key.rsplit("/", 1)[1]] = pattern
+                check(set(x["roles"]) == roles, ("value roles", key))
                 check(x["p"]["domain"] in ("signed", "nonnegative", "count", "zero", "positive_fraction"),
                       ("domain", key))
                 sig = identity(self.rows, x, "day")
@@ -132,6 +140,7 @@ class Network(Knowledge):
                 else:
                     self.consumers[x].append(key)
         if "need" in roles:
+            check(op != "lag", ("a lag cannot silently bypass a need", key))
             required.update(("user", "need", "resource"))
             need = self.rows[one(r, "need")]
             check(need["op"] == "needs" and need["p"]["status"] == "confirmed" and
@@ -177,5 +186,11 @@ class Network(Knowledge):
             validate_application(self, r, inputs, outputs)
         else:
             check_units(op, inputs, outputs, params)
+        if op in ("capacity", "pool"):
+            # An unlimited number of steps can *read* this X. Only one step
+            # can partition it. A later allocation needs its own residual.
+            budget = ins["limit" if op == "capacity" else "budget"]
+            check(budget not in self.issuers, ("multiple issuers", budget, key))
+            self.issuers[budget] = key
         check(set(roles) == required and (op in ("notice", "documented") or p["mode"] == "scenario"),
               ("roles", key))

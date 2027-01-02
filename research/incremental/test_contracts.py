@@ -71,3 +71,53 @@ class Delay(unittest.TestCase):
             self.make(0)
         with self.assertRaisesRegex(ValueError, "lag contract"):
             self.make(-1)
+
+    def test_lag_cannot_bypass_a_guard(self):
+        from .network import Network
+        data = self.make().data
+        data["facts"]["step/test/start"]["roles"]["need"] = ["actor/test/a"]
+        with self.assertRaisesRegex(ValueError, "a lag cannot"):
+            Network(data)
+
+    def test_untyped_role(self):
+        from .network import Network
+        data = self.make().data
+        data["facts"]["value/test/start"]["roles"]["unused"] = ["actor/test/a"]
+        with self.assertRaisesRegex(ValueError, "value roles"):
+            Network(data)
+
+
+class Issuance(unittest.TestCase):
+    @staticmethod
+    def model():
+        from .compile import extend
+        data = {"schema": "X009/1", "facts": {}, "snapshot": "2026-12-26T23:59:59Z"}
+        values = {k: ["slot", k] for k in ("budget", "a", "b", "firstA", "firstB", "againA", "againB")}
+        values["order"] = ["bool", "priority"]
+        extend(data["facts"], dict(case="example", actors={"owner": "operator"}, owner="owner",
+              question="allocation", version="1", context=["actor/example/owner"], place="port", base="day",
+              values=values, rules=[{"do": "pool", "in": {"budget": "budget", "a": "a", "b": "b", "first": "order"},
+                                     "out": {"a": prefix+"A", "b": prefix+"B"}} for prefix in ("first", "again")]))
+        return data
+
+    def test_one_budget_one_issue(self):
+        from .network import Network
+        with self.assertRaisesRegex(ValueError, "multiple issuers"):
+            Network(self.model())
+
+    def test_two_writers(self):
+        from .network import Network
+        data = self.model()
+        data["facts"]["step/example/againA"]["roles"]["out.a"] = ["value/example/firstA"]
+        with self.assertRaisesRegex(ValueError, "multiple writers"):
+            Network(data)
+
+    def test_same_pool_different_key(self):
+        from .network import Network
+        from copy import deepcopy
+        data = self.model()
+        rows = data["facts"]
+        rows["value/example/alias"] = deepcopy(rows["value/example/budget"])
+        rows["step/example/againA"]["roles"]["in.budget"] = ["value/example/alias"]
+        with self.assertRaisesRegex(ValueError, "duplicate series"):
+            Network(data)

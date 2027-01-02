@@ -68,11 +68,15 @@ class Knowledge:
         return next((k for k in self.versions.get(stable(key), ())
                      if self.rows[k]["p"]["known"] <= known), None)
 
-    def active(self, key, on, known):
+    def visible_need(self, key, known):
         r = self.rows[key]
         return (self.latest(key, known) == key and r["op"] == "needs" and
-                r["p"]["status"] == "confirmed" and r["p"]["since"] <= on < r["p"]["until"]
+                r["p"]["status"] == "confirmed"
                 and all(self.rows[d]["p"]["known"] <= known for d in r["roles"]["evidence"]))
+
+    def active(self, key, on, known):
+        p = self.rows[key]["p"]
+        return self.visible_need(key, known) and p["since"] <= on < p["until"]
 
     def witness(self, key, on, known):
         r = self.rows[key]
