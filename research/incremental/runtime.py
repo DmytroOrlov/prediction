@@ -1,5 +1,6 @@
 """Execute typed mechanisms on the persisted rows alone. Keep a value-level audit trail."""
 from datetime import timedelta
+import re
 
 from research.transfer.algebra import canonical_number, check, utc
 from research.transfer.reader import one
@@ -30,7 +31,7 @@ def substitute(net, step, args, on, known):
     return {port: raw[port] for port in step["p"]["outputs"]}
 
 
-def evaluate(net, step, args, on, known):
+def evaluate(net, step, args, on, known, tick):
     op, params = step["p"]["operator"], step["p"]["params"]
     proof, missing = {}, []
     if "need" in step["roles"]:
@@ -52,6 +53,19 @@ def evaluate(net, step, args, on, known):
             return {"public": reported, "value": value}, proof, missing
         if not proof["need"]["active"]:
             return dict.fromkeys(step["p"]["outputs"]), proof, ["inactive need"]
+        if op == "documented":
+            doc = one(step, "document")
+            quote = net.rows[key]["raw"]["evidence"][doc.split("/", 1)[1]]
+            pattern = re.escape(params["before"]) + r"(\d+)" + re.escape(params["after"])
+            hits = re.findall(pattern, quote)
+            proof.update(document=doc, quote=quote)
+            if len(hits) != 1:
+                return {"result": None}, proof, ["missing or ambiguous document quantity"]
+            return {"result": int(hits[0])}, proof, missing
+    if op == "started":
+        t = args["start"]
+        check(t is None or (t >= 1 and t.denominator == 1), "positive start day required")
+        return {"result": None if t is None else tick >= t}, {"tick": tick}, missing
     if op == "apply":
         proof["program"] = one(step, "program")
         if known < net.snapshot:
@@ -83,7 +97,7 @@ def delayed(step, current, history, on, start):
     return {"result": value}, dict(source=key, from_day=at, to_day=on, lag=days), missing
 
 
-def execute(net, request):
+def trajectory(net, request, detail=True):
     case, known = request["case"], request["known"]
     start = day(request["on"])
     utc(known)
@@ -113,7 +127,7 @@ def execute(net, request):
                 result, proof, missing = delayed(step, current, history, on, start)
             else:
                 values = {port: current[x] for port, x in ins.items()}
-                result, proof, missing = evaluate(net, step, values, on, known)
+                result, proof, missing = evaluate(net, step, values, on, known, offset + 1)
             check(result.keys() == outs.keys(), ("output", mechanism))
             for port, x in outs.items():
                 current[x] = checked(net.rows[x], result[port])
@@ -121,15 +135,34 @@ def execute(net, request):
                 if current[x] is None:
                     causes = sorted({why for k in ins.values() for why in reasons.get(k, [])})
                     reasons[x] = missing or causes or ["undefined at " + mechanism]
-            steps.append(dict(key=mechanism, operator=step["p"]["operator"], inputs=ins, outputs=outs,
-                              mode=step["p"]["mode"], proof=proof))
+            if detail:
+                steps.append(dict(key=mechanism, operator=step["p"]["operator"], inputs=ins, outputs=outs,
+                                  mode=step["p"]["mode"], proof=proof))
         history.append((current, reasons))
+        if not detail:
+            continue
         trace.append(dict(on=on, steps=steps, values={
             name: dict(key=k, address=identity(net.rows, net.rows[k], on), source=sources[k],
                        unit=net.rows[k]["p"]["unit"], n=canonical_number(current[k]),
                        missing=reasons.get(k, [])) for name, k in sorted(keys.items())}))
-    return dict(request=request, days=trace, activated_links=[], probability=None)
+    return trace, [values for values, _ in history]
+
+
+def execute(net, request):
+    trace, history = trajectory(net, request)
+    result = dict(request=request, days=trace, activated_links=[], probability=None)
+    objective = net.objectives.get(request["case"])
+    if objective:
+        from .planning import search
+        result["objective"] = objective
+        result["plan"] = search(net.rows[objective], request, history,
+                                lambda variant: trajectory(net, variant, detail=False)[1])
+    return result
 
 
 def numbers(trace, tick=-1):
-    return {name: x["n"] for name, x in trace["days"][tick]["values"].items()}
+    values = {name: x["n"] for name, x in trace["days"][tick]["values"].items()}
+    if tick == -1 and "plan" in trace:
+        check(not values.keys() & trace["plan"].keys(), "ambiguous summary name")
+        values.update(trace["plan"])
+    return values

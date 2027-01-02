@@ -29,7 +29,7 @@ def isolated(folder):
     with TemporaryDirectory() as tmp:
         root = Path(tmp)
         for module, files in (
-            ("incremental", "contracts operations network runtime play"),
+            ("incremental", "contracts operations network runtime planning play"),
             ("transfer", "algebra reader storage"),
         ):
             dest = root / "research" / module

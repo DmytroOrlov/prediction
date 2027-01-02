@@ -68,6 +68,9 @@ def extend(rows, source):
         put(key("step", name), "step", roles, operator=r.pop("do"), inputs=list(inputs),
             outputs=list(outputs), params=r.pop("params", {}), mode=r.pop("mode", "scenario"))
         check(not r, ("unknown rule property", name, r))
+    if "objective" in source:
+        roles = {role: [key("value", x)] for role, x in source["objective"].items()}
+        put(key("objective", "plan"), "objective", dict(roles, question=[root]), rule="full_plan/1")
 
 
 def upgrade(data, models=None):

@@ -1,0 +1,4 @@
+[
+  {"run":"s3","key":"step/chips/receipt","path":["p","params","days"],"from":0,"to":1,
+   "expect":{"total":1240,"firstMiss":7,"closing":0}}
+]

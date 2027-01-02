@@ -46,13 +46,13 @@ class Network(Knowledge):
         super().__init__(data["facts"], data["snapshot"])
         self.data = data
         self.values, self.steps, self.order = defaultdict(dict), defaultdict(dict), {}
-        self.producer, self.consumers, self.questions = {}, defaultdict(list), {}
+        self.producer, self.consumers, self.questions, self.objectives = {}, defaultdict(list), {}, {}
         for key, row in self.rows.items():
             if row["p"].get("origin") != "X009":
                 continue
             kind, case, *name = key.split("/")
-            check(kind in ("question", "actor", "value", "step") and
-                  row["op"] == (kind if kind in ("value", "step") else "ref"), ("type", key))
+            check(kind in ("question", "actor", "value", "step", "objective") and
+                  row["op"] == ("ref" if kind in ("actor", "question") else kind), ("type", key))
             for role, targets in row["roles"].items():
                 check(isinstance(targets, list) and targets and len(set(targets)) == len(targets)
                       and (role == "context" or len(targets) == 1)
@@ -66,6 +66,9 @@ class Network(Knowledge):
                 self.values[case][name[0]] = key
             if kind == "step":
                 self.steps[case][name[0]] = key
+            if kind == "objective":
+                check(case not in self.objectives, ("multiple objectives", case))
+                self.objectives[case] = key
         addresses = {}
         for case in sorted(self.questions):
             for key in self.values[case].values():
@@ -84,6 +87,18 @@ class Network(Knowledge):
                     del sources["value"]
                 dependencies[k] = sorted({self.producer[x] for x in sources.values() if x in self.producer})
             self.order[case] = tuple(TopologicalSorter(dependencies).static_order())
+            if case in self.objectives:
+                obj = self.rows[self.objectives[case]]
+                check(obj["p"]["rule"] == "full_plan/1" and
+                      set(obj["roles"]) == {"question", "actual", "target", "start", "lead"}, "plan roles")
+                units = {}
+                for port in ("actual", "target", "start", "lead"):
+                    x = one(obj, port)
+                    check(x in self.values[case].values(), ("objective binding", port))
+                    units[port] = self.rows[x]["p"]["unit"]
+                check(units["actual"] == units["target"] != "bool" and units["start"] == units["lead"] == "day"
+                      and one(obj, "start") not in self.producer and one(obj, "actual") in self.producer,
+                      "objective units or binding")
 
     def validate_step(self, key, case):
         r = self.rows[key]
@@ -117,6 +132,15 @@ class Network(Knowledge):
             check(outputs == {"public": "bool", "value": schedule["unit"]} and
                   one(self.rows[outs["value"]], "owner") == one(r, "resource") and
                   params == {k: schedule[k] for k in ("pool", "category")}, ("schedule scope", key))
+        elif op == "documented":
+            required.add("document")
+            check("need" in roles and not inputs and p["mode"] == "record" and
+                  one(r, "document") in need["roles"]["evidence"] and
+                  set(params) == {"before", "after", "unit"} and outputs == {"result": params["unit"]}
+                  and params["before"] and params["after"], ("quoted parameter", key))
+        elif op == "started":
+            check(not params and inputs == {"start": "day"} and outputs == {"result": "bool"},
+                  ("start day", key))
         elif op == "lag":
             check(set(inputs) == {"value", "initial"} and set(outputs) == {"result"}
                   and inputs["value"] == inputs["initial"] == outputs["result"]
@@ -128,4 +152,5 @@ class Network(Knowledge):
             validate_application(self.rows, r, inputs, outputs)
         else:
             check_units(op, inputs, outputs, params)
-        check(set(roles) == required and (op == "notice" or p["mode"] == "scenario"), ("roles", key))
+        check(set(roles) == required and (op in ("notice", "documented") or p["mode"] == "scenario"),
+              ("roles", key))
