@@ -47,6 +47,19 @@ def balances(traces):
                       v["train"] * (v["railFee"] + v["price"]), "transport costs")
                 check(v["unitCost"] is None if not v["delivered"] else
                       v["unitCost"] * v["delivered"] == v["cost"], "zero denominator")
+            elif case == "bank" and v["loss"] is not None:
+                check(v["loss"] == v["fundingCost"] + v["sold"] - v["proceeds"], "cost is not principal")
+                check(v["cashUsed"] + v["draw"] + v["proceeds"] == v["paid"] and
+                      v["paid"] + v["unpaid"] == v["withdraw"] <= v["deposits"], "liquidity")
+                for field, debit in (("cash", "cashUsed"), ("line", "draw"),
+                                     ("assets", "sold"), ("deposits", "paid")):
+                    if v[field] is None:
+                        check(v[debit] == 0, "unknown available amount")
+                        continue
+                    close = field + "End"
+                    check(v[field] == v[close] + v[debit], ("stock flow", field))
+                    if i:
+                        check(Fraction(numbers(trace, i - 1)[close]) == v[field], ("reused stock", field))
             else:
                 continue
             checks[case] += 1
@@ -69,3 +82,32 @@ def terminal_grid(net, requests):
             peru(v)
         count += 1
     return count
+
+
+def reactions(traces):
+    by_name = {t["request"]["run"]: t for t in traces if t["request"]["case"] == "bank" and "error" not in t}
+
+    def series(name, field):
+        trace = by_name[name]
+        return [numbers(trace, i)[field] for i in range(len(trace["days"]))]
+
+    for run, withdrawals in {
+        "fade": [100, 22, 11, 0, 0], "strong": [100, 132, 396, 0, 0],
+        "persistent": [100, 44, 44, 44, 44], "separate": [200, 72, 36, 18, 9],
+        "repeat": [100, 22, 11, 0, 0], "later": [100, 22, 11, 10, 0],
+        "noModel": [100, None, None, None, None], "noFeedback": [100, 0, 0, 0, 0],
+    }.items():
+        check(series(run, "withdraw") == withdrawals, ("response trajectory", run))
+    # Compare full traces including provenance, with and without messages lying in the future.
+    fade = by_name["fade"]["days"]
+    early = by_name["earlyControl"]["days"]
+    check(by_name["later"]["days"][:3] == fade[:3] and
+          by_name["earlierKnowledge"]["days"] == early and
+          by_name["shortHorizon"]["days"] == fade[:1], "future leakage")
+    for earlier, full in zip(early, fade):
+        differing = {k for k, val in earlier["values"].items() if val != full["values"][k]}
+        check(differing == {"moreCost", "moreLoss"}, ("snapshot availability", differing))
+    # Reordering reports and narrative labels is not how episodes are counted.
+    first = by_name["repeat"]["days"][0]["values"]["external"]["source"]
+    check(len(first["episodes"]) == 1 and len(first["episodes"]["A"]["reports"]) == 2, "episode count")
+    return {"tested_trajectories": 8, "prefix": True, "distinct_reports": 2, "one_withdrawal": True}

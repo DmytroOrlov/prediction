@@ -79,7 +79,8 @@ class Network(Knowledge):
                     check(pattern.startswith("E/") and self.rows[pattern]["raw"]["Node_Kind"] == "PRIMARY_EVENT"
                           and x["p"]["unit"] != "bool", ("episode source", key))
                     self.episodes[case][key.rsplit("/", 1)[1]] = pattern
-                check(x["p"]["domain"] in ("signed", "nonnegative", "count"), ("domain", key))
+                check(x["p"]["domain"] in ("signed", "nonnegative", "count", "zero", "positive_fraction"),
+                      ("domain", key))
                 sig = identity(self.rows, x, "day")
                 check(addresses.setdefault(sig, key) == key, ("duplicate series", key, addresses[sig]))
             for key in self.steps[case].values():

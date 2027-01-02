@@ -10,7 +10,7 @@ from tempfile import TemporaryDirectory
 from research.transfer.algebra import check
 from research.transfer.storage import index, load, stamp, write
 from .audit import audit
-from .balances import balances, terminal_grid
+from .balances import balances, terminal_grid, reactions
 from .compile import BASE, CASES, HERE, upgrade
 from .network import Network
 from .play import play
@@ -120,7 +120,8 @@ def run(folder, base=None):
     original(net.data)
     results = verify(net, requests, traces, expected, mutations)
     report = audit(net, requests, modified)
-    report.update(balances=balances(traces), terminal_grid=terminal_grid(net, requests))
+    report.update(balances=balances(traces), terminal_grid=terminal_grid(net, requests),
+                  feedback=reactions(traces))
     write(folder / "audit.json", report)
     write(folder / "traces.json.gz", traces)
     write(folder / "results.json", results)

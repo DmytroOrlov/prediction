@@ -12,8 +12,13 @@
   "noFeedback":{"totalPaid":100,"totalLoss":11,"next":0},
   "noModel":{"totalPaid":null,"totalLoss":null,"next":null},
   "noPrice":{"totalLoss":null,"totalPaid":null},
+  "irrelevant":{"totalPaid":100,"totalLoss":0,"next":0,"cashEnd":20,"lineEnd":null,"assetsEnd":null},
+  "noSale":{"totalPaid":100,"totalLoss":3,"next":0},
+  "incomplete":{"totalPaid":null,"totalLoss":null},
+  "invalidPrice":{"error":"expected fraction in (0,1]"},
   "later":{"totalPaid":143,"totalLoss":"87/4"},
   "earlierKnowledge":{"totalPaid":133,"totalLoss":"77/4"},
+  "earlyControl":{"totalPaid":133,"totalLoss":"77/4","moreCost":null,"moreLoss":null},
   "conflict":{"error":"conflicting episode"},
   "shortHorizon":{"withdraw":100,"cashUsed":40,"draw":20,"sold":50,"proceeds":40,"fundingCost":1,"realized":10,"loss":11,"next":22,"totalPaid":100,"totalLoss":11},
   "exhausted":{"totalPaid":80,"totalLoss":6,"depositsEnd":0,"next":0}

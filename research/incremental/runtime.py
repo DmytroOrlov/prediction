@@ -158,6 +158,10 @@ def checked(row, raw):
     check(value is None or p["domain"] == "signed" or value >= 0, ("negative", p["measure"]))
     if value is not None and p["domain"] == "count":
         check(type(value) is not bool and value.denominator == 1, ("indivisible count", p["unit"]))
+    if value is not None and p["domain"] == "positive_fraction":
+        check(0 < value <= 1, "expected fraction in (0,1]")
+    if value is not None and p["domain"] == "zero":
+        check(value == 0, "expected zero baseline")
     return value
 
 

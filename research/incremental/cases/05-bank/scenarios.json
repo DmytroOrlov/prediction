@@ -3,7 +3,7 @@
   "assume":{
     "initialDeposits":[1000,"MU"],"initialCash":[40,"MU"],"initialLine":[20,"MU"],"initialAssets":[400,"MU"],
     "feeRate":["1/20","ratio"],"price":["4/5","ratio"],"sensitivity":[2,"ratio"],"threshold":[6,"MU"],
-    "zero":[0,"MU"],"external":[0,"MU"]
+    "zero":[0,"MU"],"external":[0,"MU"],"fundingCostBase":[0,"MU"],"realizedBase":[0,"MU"]
   },
   "events":{
     "initial":{"episode":"A","on":"2026-12-10","known":"2026-12-10T08:00:00Z","value":[100,"MU"]},
@@ -27,8 +27,13 @@
     "noFeedback":{"events":["initial"],"set":{"sensitivity":[0,"ratio"]}},
     "noModel":{"events":["initial"],"omit":["sensitivity"]},
     "noPrice":{"events":["initial"],"omit":["price"]},
+    "irrelevant":{"events":["initial"],"set":{"initialCash":[120,"MU"]},"omit":["price","feeRate","sensitivity","threshold","initialAssets","initialLine"]},
+    "noSale":{"events":["initial"],"set":{"initialLine":[60,"MU"]},"omit":["price"]},
+    "incomplete":{"events":["initial"],"omit":["initialCash"]},
+    "invalidPrice":{"events":["initial"],"set":{"price":[0,"ratio"]}},
     "later":{"events":["initial","later"]},
     "earlierKnowledge":{"events":["initial","later"],"known":"2026-12-11T00:00:00Z"},
+    "earlyControl":{"events":["initial"],"known":"2026-12-11T00:00:00Z"},
     "conflict":{"events":["initial","conflict"]},
     "shortHorizon":{"events":["initial"],"days":1},
     "exhausted":{"events":["initial"],"set":{"initialDeposits":[80,"MU"]}}
