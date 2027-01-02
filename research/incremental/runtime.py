@@ -11,13 +11,16 @@ from .operations import operate
 
 def scenario(book, name):
     variant = book["runs"][name]
-    check(variant.keys() <= {"only", "omit", "set", "on", "known", "days", "updates"}, ("scenario", name))
+    check(variant.keys() <= {"only", "omit", "set", "on", "known", "days", "updates", "events"},
+          ("scenario", name))
     given = book["assume"]
     selected = {k: given[k] for k in variant.get("only", given)}
     for k in variant.get("omit", []):
         del selected[k]
     selected.update(variant.get("set", {}))
+    reports = [dict(book["events"][key], report=key) for key in variant.get("events", [])]
     return dict(case=book["case"], run=name, assumptions=selected, updates=variant.get("updates", []),
+                reports=reports,
                 **{k: variant.get(k, book[k]) for k in ("known", "on", "days")})
 
 
@@ -40,6 +43,38 @@ def current_inputs(net, keys, request, on):
             selected[name] = update
             given[name] = update["value"]
     return given, selected
+
+
+def episodes(net, request, on):
+    """Reports about one episode are evidence for a single flow, not extra flows."""
+    case = request["case"]
+    available = net.episodes[case]
+    cutoff = min(request["known"], on + "T23:59:59Z")
+    seen, current = {}, {}
+    for report in request.get("reports", []):
+        check(set(report) in ({"report", "episode", "known", "on", "value"},
+                              {"report", "episode", "known", "on", "value", "port"}), "report contract")
+        utc(report["known"])
+        day(report["on"])
+        if report["on"] > on or report["known"] > cutoff:
+            continue
+        port = report.get("port")
+        if port is None:
+            check(len(available) == 1, "explicit episode port required")
+            port, = available
+        check(port in available and all(isinstance(report[k], str) and report[k]
+                                        for k in ("episode", "report")), "unbound episode")
+        key = net.values[case][port]
+        row = net.rows[key]
+        amount = checked(row, quantity(report["value"], row["p"]["unit"]))
+        uid = report["episode"]
+        token = (key, uid)
+        check(seen.setdefault(token, (report["on"], amount)) == (report["on"], amount),
+              "conflicting episode")
+        if report["on"] == on:
+            item = current.setdefault(port, {}).setdefault(uid, dict(n=canonical_number(amount), reports=[]))
+            item["reports"].append(report["report"])
+    return current
 
 
 def substitute(net, step, args, on, known):
@@ -156,6 +191,7 @@ def trajectory(net, request, detail=True):
     for offset in range(request["days"]):
         on = (start + timedelta(days=offset)).isoformat()
         given, revisions = current_inputs(net, keys, request, on)
+        pulses = episodes(net, request, on)
         current, sources, reasons, steps = {}, {}, {}, []
         for name, key in sorted(keys.items()):
             if key in net.producer:
@@ -166,6 +202,12 @@ def trajectory(net, request, detail=True):
             sources[key] = "scenario" if value is not None else "unknown"
             if name in revisions:
                 sources[key] = revisions[name]
+            if name in pulses:
+                sources[key] = dict(mode="scenario", pattern=net.episodes[case][name],
+                                    background=canonical_number(value), episodes=pulses[name])
+                amounts = [scalar(item["n"], row["p"]["unit"]) for item in pulses[name].values()]
+                value = None if value is None or None in amounts else value + sum(amounts)
+                current[key] = checked(row, value)
             if value is None:
                 reasons[key] = [key]
         for mechanism in net.order[case]:

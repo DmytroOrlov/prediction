@@ -40,6 +40,8 @@ def extend(rows, source):
         roles = dict(question=[root], owner=[owner if "/" in owner else key("actor", owner)])
         props = dict(unit=unit, measure=measure, window="day", place=source["place"],
                      base=source["base"], version=source["version"], domain="nonnegative")
+        if "episode" in options:
+            roles["pattern"] = [options.pop("episode")]
         if "bind" in options:
             definition, part = options.pop("bind")
             template = one(rows[definition], "quantity." + part)

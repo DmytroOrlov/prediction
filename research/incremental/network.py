@@ -47,6 +47,7 @@ class Network(Knowledge):
         self.data = data
         self.values, self.steps, self.order = defaultdict(dict), defaultdict(dict), {}
         self.producer, self.consumers, self.questions, self.objectives = {}, defaultdict(list), {}, {}
+        self.episodes = defaultdict(dict)
         for key, row in self.rows.items():
             if row["p"].get("origin") != "X009":
                 continue
@@ -73,11 +74,18 @@ class Network(Knowledge):
         for case in sorted(self.questions):
             for key in self.values[case].values():
                 x = self.rows[key]
+                if "pattern" in x["roles"]:
+                    pattern = one(x, "pattern")
+                    check(pattern.startswith("E/") and self.rows[pattern]["raw"]["Node_Kind"] == "PRIMARY_EVENT"
+                          and x["p"]["unit"] != "bool", ("episode source", key))
+                    self.episodes[case][key.rsplit("/", 1)[1]] = pattern
                 check(x["p"]["domain"] in ("signed", "nonnegative", "count"), ("domain", key))
                 sig = identity(self.rows, x, "day")
                 check(addresses.setdefault(sig, key) == key, ("duplicate series", key, addresses[sig]))
             for key in self.steps[case].values():
                 self.validate_step(key, case)
+            check(not any(self.values[case][x] in self.producer for x in self.episodes[case]),
+                  "episode cannot replace a calculated result")
             dependencies = {}
             for k in sorted(self.steps[case].values()):
                 r = self.rows[k]
